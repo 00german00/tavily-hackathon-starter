@@ -73,4 +73,4 @@ python3 -m http.server 8765   # run this from the repo root
 open http://localhost:8765/frontend/claude-app/cards.html
 ```
 
-When the page isn't inside Claude, it renders `shared/sample_events.json`. Add `?view=onboarding` or `?view=update` to see the other screens.
+When the page isn't inside Claude, it renders `shared/sample_events.json`. Add `?data=real` to render Sondra's `shared/events.json` instead, and `?view=onboarding` or `?view=update` to see the other screens.
