@@ -60,6 +60,7 @@ We work in parallel and merge through pull requests.
 **Discover (swipe)**
 - [ ] As a user, I see one suggestion at a time with the key facts: what, when, where, travel time, price, how social it is, and why it fits me.
 - [ ] As a user, I swipe right to save or go, and left to pass.
+- [ ] As a user, I can save something for later (German is building this), especially movies and exhibitions that run for weeks.
 - [ ] As a user, I can filter by time (tonight, this weekend), goal and budget.
 - [ ] As a user, I can see when an event was last checked and where the info came from.
 
@@ -77,7 +78,7 @@ We work in parallel and merge through pull requests.
 - [ ] Later: as a business, I can add or update my own events.
 
 ### Next (after the hackathon demo)
-- [ ] "Save for later" swipe for `ongoing` items (movies, exhibitions), with a reminder before they end.
+- [ ] Reminders before a saved `ongoing` item ends.
 - [ ] Timeliness boosts in ranking: opening weekend, one time only, last chance.
 - [ ] Search for new movie releases and special screenings.
 

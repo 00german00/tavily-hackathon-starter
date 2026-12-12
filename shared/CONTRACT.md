@@ -98,7 +98,9 @@ Full value lists: [`taxonomy.json`](taxonomy.json).
 
 ## Swipe
 
-`{ event_id, action: "like" | "pass" | "going", at }`
+`{ event_id, action: "like" | "pass" | "going" | "save", at }`
+
+`save` = save for later (built by German). Mostly for `ongoing` items like movies and exhibitions.
 
 ## Feedback
 
