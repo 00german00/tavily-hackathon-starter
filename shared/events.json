@@ -455,16 +455,16 @@
       "venue": {
         "name": "Miccosukee Casino & Resort",
         "address": "500 SW 177th Ave, Miami, FL 33194",
-        "neighborhood": null,
+        "neighborhood": "West Miami-Dade",
         "lat": null,
         "lng": null
       },
       "other_venues": [],
       "price": {
-        "min": null,
-        "max": null
+        "min": 0,
+        "max": 0
       },
-      "price_level": "unknown",
+      "price_level": "free",
       "payment": "unknown",
       "planning": "unknown",
       "signup": {
@@ -510,13 +510,14 @@
       "source": {
         "name": "debrisfreeoceans.org",
         "url": "https://debrisfreeoceans.org/events/december-everglades-cleanup-2026",
-        "last_checked": "2026-12-12T14:20:40.579667-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
-      "completeness": 0.75,
+      "completeness": 1.0,
       "enriched_from": [
+        "https://debrisfreeoceans.org/events/december-everglades-cleanup-2026",
         "https://debrisfreeoceans.org/events/december-everglades-cleanup-2026"
       ],
       "image_expires": false,
@@ -1248,13 +1249,14 @@
       "source": {
         "name": "themiamiguide.com",
         "url": "https://themiamiguide.com/miami-this-week",
-        "last_checked": "2026-12-12T14:21:32.803194-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
       "completeness": 0.35,
       "enriched_from": [
+        "https://themiamiguide.com/miami-this-week",
         "https://themiamiguide.com/miami-this-week",
         "https://themiamiguide.com/miami-this-week"
       ],
@@ -1329,13 +1331,14 @@
       "source": {
         "name": "instagram.com",
         "url": "https://www.instagram.com/p/DgsXy9DpyWX",
-        "last_checked": "2026-12-12T14:21:32.803194-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
       "completeness": 0.35,
       "enriched_from": [
+        "https://www.instagram.com/p/DgsXy9DpyWX",
         "https://www.instagram.com/p/DgsXy9DpyWX"
       ],
       "image_expires": false,
@@ -1415,13 +1418,14 @@
       "source": {
         "name": "instagram.com",
         "url": "https://www.instagram.com/reel/DgGCeSZBsCM",
-        "last_checked": "2026-12-12T14:21:32.803194-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": "http://static1.squarespace.com/static/69f10ac3f27fe92a25b18323/t/6b1211ae95593873df4c83cb/1796346286088/GTS_social_share_1200x630.jpg?format=1500w",
       "why": null,
       "also_seen_at": [],
       "completeness": 0.25,
       "enriched_from": [
+        "https://www.instagram.com/reel/DgGCeSZBsCM",
         "https://www.instagram.com/reel/DgGCeSZBsCM",
         "https://www.instagram.com/reel/DgGCeSZBsCM"
       ],
@@ -1988,13 +1992,14 @@
       "source": {
         "name": "fundopshq.com",
         "url": "https://fundopshq.com/events/miami",
-        "last_checked": "2026-12-12T14:21:32.803194-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
       "completeness": 0.25,
       "enriched_from": [
+        "https://fundopshq.com/events/miami",
         "https://fundopshq.com/events/miami",
         "https://fundopshq.com/events/miami"
       ],
@@ -2386,13 +2391,14 @@
       "source": {
         "name": "sodacitizen.com",
         "url": "https://www.sodacitizen.com/miami-events-december-2026",
-        "last_checked": "2026-12-12T14:21:32.803194-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
       "completeness": 0.4,
       "enriched_from": [
+        "https://www.sodacitizen.com/miami-events-december-2026",
         "https://www.sodacitizen.com/miami-events-december-2026",
         "https://www.sodacitizen.com/miami-events-december-2026"
       ],
@@ -2863,13 +2869,14 @@
       "source": {
         "name": "sodacitizen.com",
         "url": "https://www.sodacitizen.com/miami-events-december-2026",
-        "last_checked": "2026-12-12T14:21:32.803194-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
       "completeness": 0.25,
       "enriched_from": [
+        "https://www.sodacitizen.com/miami-events-december-2026",
         "https://www.sodacitizen.com/miami-events-december-2026",
         "https://www.sodacitizen.com/miami-events-december-2026"
       ],
@@ -2934,13 +2941,14 @@
       "source": {
         "name": "sodacitizen.com",
         "url": "https://www.sodacitizen.com/miami-events-december-2026",
-        "last_checked": "2026-12-12T14:21:32.803194-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
       "completeness": 0.4,
       "enriched_from": [
+        "https://www.sodacitizen.com/miami-events-december-2026",
         "https://www.sodacitizen.com/miami-events-december-2026",
         "https://www.sodacitizen.com/miami-events-december-2026"
       ],
@@ -3336,13 +3344,14 @@
       "source": {
         "name": "themiamiguide.com",
         "url": "https://themiamiguide.com/miami-events/december",
-        "last_checked": "2026-12-12T14:20:40.579667-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
       "completeness": 0.6,
       "enriched_from": [
+        "https://themiamiguide.com/miami-events/december",
         "https://themiamiguide.com/miami-events/december"
       ],
       "image_expires": false,
@@ -4649,13 +4658,14 @@
       "source": {
         "name": "themiamiguide.com",
         "url": "https://themiamiguide.com/miami-events/december",
-        "last_checked": "2026-12-12T14:21:32.803194-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
       "completeness": 0.35,
       "enriched_from": [
+        "https://themiamiguide.com/miami-events/december",
         "https://themiamiguide.com/miami-events/december",
         "https://themiamiguide.com/miami-events/december"
       ],
@@ -4843,7 +4853,7 @@
         "morning"
       ],
       "venue": {
-        "name": null,
+        "name": "North Beach Senior Center",
         "address": null,
         "neighborhood": "North Beach",
         "lat": null,
@@ -4887,15 +4897,16 @@
       "source": {
         "name": "events.miamibeachfl.gov",
         "url": "https://events.miamibeachfl.gov/events/month/2026-12",
-        "last_checked": "2026-12-12T14:18:01.781450-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
       "completeness": 0.85,
       "image_expires": false,
-      "flags": [
-        "no_venue"
+      "flags": [],
+      "enriched_from": [
+        "https://events.miamibeachfl.gov/events/month/2026-12"
       ]
     },
     {
@@ -5447,13 +5458,14 @@
       "source": {
         "name": "facebook.com",
         "url": "https://www.facebook.com/groups/357839617985801/posts/2667873590315714",
-        "last_checked": "2026-12-12T14:21:32.803194-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
       "completeness": 0.25,
       "enriched_from": [
+        "https://www.facebook.com/groups/357839617985801/posts/2667873590315714",
         "https://www.facebook.com/groups/357839617985801/posts/2667873590315714",
         "https://www.facebook.com/groups/357839617985801/posts/2667873590315714"
       ],
@@ -5704,13 +5716,14 @@
       "source": {
         "name": "ma.to",
         "url": "https://ma.to/venue/zeyzeymiami",
-        "last_checked": "2026-12-12T14:21:32.803194-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
       "completeness": 0.25,
       "enriched_from": [
+        "https://ma.to/venue/zeyzeymiami",
         "https://ma.to/venue/zeyzeymiami",
         "https://ma.to/venue/zeyzeymiami"
       ],
@@ -6812,13 +6825,14 @@
       "source": {
         "name": "devhunt.org",
         "url": "https://devhunt.org/hackathons/fintech",
-        "last_checked": "2026-12-12T14:21:32.803194-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": "https://devhunt.org/api/og/page/hackathons",
       "why": null,
       "also_seen_at": [],
       "completeness": 0.35,
       "enriched_from": [
+        "https://devhunt.org/hackathons/fintech",
         "https://devhunt.org/hackathons/fintech",
         "https://devhunt.org/hackathons/fintech"
       ],
@@ -6988,13 +7002,14 @@
       "source": {
         "name": "southmiamichessclub.com",
         "url": "https://www.southmiamichessclub.com/chess-tournaments-miami",
-        "last_checked": "2026-12-12T14:21:32.803194-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
       "completeness": 0.5,
       "enriched_from": [
+        "https://www.southmiamichessclub.com/chess-tournaments-miami",
         "https://www.southmiamichessclub.com/chess-tournaments-miami",
         "https://www.southmiamichessclub.com/chess-tournaments-miami"
       ],
@@ -7766,7 +7781,7 @@
       "venue": {
         "name": "DC Lab",
         "address": "4310 SW 73rd Ave., Miami",
-        "neighborhood": null,
+        "neighborhood": "Bird Road / Tropical Park area",
         "lat": null,
         "lng": null
       },
@@ -7813,13 +7828,14 @@
       "source": {
         "name": "miaminewtimes.com",
         "url": "https://www.miaminewtimes.com/arts-culture/best-art-exhibitions-to-see-in-miami-in-december-2026-40599966",
-        "last_checked": "2026-12-12T14:20:40.579667-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [],
       "completeness": 0.6,
       "enriched_from": [
+        "https://www.miaminewtimes.com/arts-culture/best-art-exhibitions-to-see-in-miami-in-december-2026-40599966",
         "https://www.miaminewtimes.com/arts-culture/best-art-exhibitions-to-see-in-miami-in-december-2026-40599966"
       ],
       "image_expires": false,
@@ -8103,7 +8119,10 @@
       "price_level": "unknown",
       "payment": "unknown",
       "planning": "drop_in",
-      "signup": null,
+      "signup": {
+        "type": "ticket",
+        "url": "https://dice.fm/venue/zeyzey-lkox"
+      },
       "interaction": "connect",
       "good_for": [
         "friends",
@@ -8142,13 +8161,14 @@
       "source": {
         "name": "ra.co",
         "url": "https://ra.co/events/2570591",
-        "last_checked": "2026-12-12T14:20:40.579667-05:00"
+        "last_checked": "2026-12-12T14:50:35.384749-05:00"
       },
       "image_url": "https://dice.fm/static/images/dice-fan-social.png",
       "why": null,
       "also_seen_at": [],
       "completeness": 0.5,
       "enriched_from": [
+        "https://dice.fm/venue/zeyzey-lkox",
         "https://dice.fm/venue/zeyzey-lkox"
       ],
       "image_expires": false,
