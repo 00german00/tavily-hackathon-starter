@@ -168,18 +168,22 @@ const GOAL = {
   give_back: ["🌱", "#2f8f5b"],
 };
 const SOCIAL = { solo_friendly: "Solo friendly", bring_a_friend: "Bring a friend", meet_people: "Meet people", big_crowd: "Big crowd" };
+const GOOD_FOR = { solo: "Good solo", date: "Date", friends: "Friends", group: "Groups", family: "Family", meeting_new_people: "Meet people" };
+const INTERACTION = { watch: "Watch", participate: "Hands-on", connect: "Social" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function when(e) {
+  const fmt = (iso) => new Date(iso).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+  if (e.kind === "ongoing" && e.available_until) return `Through ${fmt(e.available_until)}`;
   if (!e.start) return e.recurring || "Anytime";
-  const d = new Date(e.start);
-  const day = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
-  const t = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-  return `${day} · ${t}`;
+  if (/T00:00(:00)?([+-]\d\d:\d\d|Z)?$/.test(e.start)) return fmt(e.start);  // date known, time not
+  const t = new Date(e.start).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  return `${fmt(e.start)} · ${t}`;
 }
-function price(p) {
-  if (!p || p.is_free) return ["Free", "free"];
-  if (p.min == null && p.max == null) return ["Price varies", ""];
+function price(e) {
+  const p = e.price;
+  if (e.price_level === "free" || p?.is_free) return ["Free", "free"];
+  if (!p || (p.min == null && p.max == null)) return e.price_level && e.price_level !== "unknown" ? [e.price_level, ""] : ["", ""];
   return [p.max && p.max !== p.min ? `$${p.min ?? 0}–$${p.max}` : `$${p.min ?? p.max}`, ""];
 }
 function ago(iso) {
@@ -208,7 +212,9 @@ function render(data) {
 let events = [];
 function cardHtml(e, i) {
   const [icon, color] = GOAL[e.goals?.[0]] || ["📍", "#e4572e"];
-  const [ptxt, pcls] = price(e.price);
+  const [ptxt, pcls] = price(e);
+  const tags = [INTERACTION[e.interaction], ...(e.good_for || []).slice(0, 2).map((g) => GOOD_FOR[g])].filter(Boolean);
+  const setting = [].concat(e.setting || []).filter((x) => x !== "indoor" && x !== "outdoor")[0] || [].concat(e.setting || [])[0];
   const status = e.status && e.status !== "scheduled" ? `<span class="badge status ${esc(e.status)}">${esc(e.status.replace("_", " "))}</span>` : "";
   // Real image first; if it's missing or fails to load, the pre-generated one for its format/setting/goal.
   const fb = e.fallback_image ? esc(e.fallback_image) : "";
@@ -217,13 +223,13 @@ function cardHtml(e, i) {
   const img = src ? `<img src="${src}" alt="" onerror="${onerr}">` : "";
   return `<article class="card" data-i="${i}">
     <div class="hero" style="background:linear-gradient(135deg, ${color}, color-mix(in srgb, ${color} 55%, #000))">${icon}${img}
-      <span class="badge">${e.kind === "place" ? "Place" : "Event"}</span>${status}</div>
+      <span class="badge">${{ place: "Place", ongoing: "Now on" }[e.kind] || "Event"}</span>${status}</div>
     <div class="body">
       <h2 class="title">${esc(e.title)}</h2>
       <div class="meta">${esc(when(e))}<br>${esc(e.venue?.name)}${e.venue?.neighborhood ? " · " + esc(e.venue.neighborhood) : ""}</div>
-      <div class="chips"><span class="chip ${pcls}">${esc(ptxt)}</span>
-        ${e.social_level ? `<span class="chip">${esc(SOCIAL[e.social_level] || e.social_level)}</span>` : ""}
-        ${e.setting ? `<span class="chip">${esc(e.setting)}</span>` : ""}</div>
+      <div class="chips">${ptxt ? `<span class="chip ${pcls}">${esc(ptxt)}</span>` : ""}
+        ${tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}
+        ${setting ? `<span class="chip">${esc(setting.replaceAll("_", " "))}</span>` : ""}</div>
       ${e.why ? `<div class="why"><b>Why you:</b> ${esc(e.why)}</div>` : `<div class="meta">${esc(e.description)}</div>`}
       <div class="src">${e.source?.url ? `<a href="#" data-link="${esc(e.source.url)}">${esc(e.source.name || "Source")}</a>` : esc(e.source?.name || "")} ${esc(ago(e.source?.last_checked))}</div>
     </div>
@@ -374,16 +380,18 @@ document.addEventListener("click", (ev) => {
   }
 });
 
-// Inside Claude: talk to the host. Opened directly: preview with sample data (?view=onboarding|update|cards).
+// Inside Claude: talk to the host. Opened directly: preview with sample data (?view=onboarding|update|cards, ?data=real).
 if (window.parent !== window) connect();
 else {
-  const view = new URLSearchParams(location.search).get("view") || "cards";
-  fetch("../../shared/sample_events.json").then((r) => r.json()).then((d) => {
+  const params = new URLSearchParams(location.search);
+  const view = params.get("view") || "cards";
+  const file = params.get("data") === "real" ? "events.json" : "sample_events.json";  // ?data=real: Sondra's events
+  fetch(`../../shared/${file}`).then((r) => r.json()).then((d) => {
     if (view === "onboarding") render({ view, profile: {}, questions: PREVIEW_QUESTIONS });
     else if (view === "update") render({ view, notify: true, heading: "Your city update",
       changes: [{ title: d.events[0].title, changes: ["start time moved to 9:00 AM"], alternative: { title: d.events[1].title } }],
       checkins: [d.events[2]], events: d.events.slice(3) });
-    else render({ heading: "Preview", subheading: "sample data", events: d.events });
+    else render({ heading: "Preview", subheading: file, events: d.events });
   });
 }
 const PREVIEW_QUESTIONS = [
