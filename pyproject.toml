@@ -15,6 +15,7 @@ dependencies = [
     "rich>=15.0.0",
     "jupyterlab>=4.4",
     "ipykernel>=6.29",
+    "mcp>=1.20",
 ]
 
 [tool.uv]
