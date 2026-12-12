@@ -77,6 +77,7 @@
   .facts dd.hot { color: var(--teal); font-weight: 600; }
   .desc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--soft); }
   .src { font-size: 11.5px; color: var(--faint); }
+  .detail .media .map { aspect-ratio: 4 / 3; border: 0; border-radius: 14px; width: 100%; display: block; background: var(--line); }
   .maplinks { display: flex; gap: 8px; flex-wrap: wrap; }
   .maplinks button { height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--night); color: var(--teal); font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
   .close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--night); color: var(--soft); display: grid; place-items: center; }
@@ -259,6 +260,8 @@ function renderDetail(i) {
     <button class="close" data-act="back" aria-label="Back to picks">${ICON.close}</button>
     <div class="media">
       <div class="pic">${img(e)}</div>
+      <iframe class="map" title="Map of ${esc(e.venue?.name || "the venue")}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=${encodeURIComponent(mapQuery(e))}&z=15&output=embed"></iframe>
       <div class="maplinks">
         <button data-act="map">${ICON.pin} Open in Google Maps</button>
         <button data-act="directions">${ICON.route} Directions</button>

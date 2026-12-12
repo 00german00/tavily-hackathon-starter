@@ -359,6 +359,8 @@ def cards_result(events: list[dict], heading: str, subheading: str) -> CallToolR
 
 # ---- Server -----------------------------------------------------------------
 FONT_DOMAINS = ["https://fonts.googleapis.com", "https://fonts.gstatic.com"]
+# The detail view embeds a Google Map in an iframe; maps.google.com redirects to www.google.com.
+MAP_FRAME_DOMAINS = ["https://maps.google.com", "https://www.google.com"]
 
 
 def image_domains() -> list[str]:
@@ -379,7 +381,7 @@ apps.add_html_resource(
     (Path(__file__).parent / os.getenv("CITY_PICKS_CARDS", "cards-vice.html")).read_text(),
     title="Date Your City",
     prefers_border=False,
-    csp=ResourceCsp(resource_domains=FONT_DOMAINS + image_domains()),
+    csp=ResourceCsp(resource_domains=FONT_DOMAINS + image_domains(), frame_domains=MAP_FRAME_DOMAINS),
 )
 apps.add_html_resource(
     ONBOARDING_URI,
