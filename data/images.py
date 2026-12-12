@@ -47,6 +47,28 @@ META = [
 ]
 
 
+def usable_image(url: str | None) -> str | None:
+    """The https address of an image that actually loads, or None.
+    Claude's cards only load https images (http is blocked), so http addresses are upgraded
+    and kept only if the https version works. Expired or refused links fail here too."""
+    if not url:
+        return None
+    if url.startswith("//"):
+        url = "https:" + url
+    if url.startswith("http://"):
+        url = "https://" + url[len("http://"):]
+    if not url.startswith("https://"):
+        return None
+    try:
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            ok = resp.status == 200 and resp.headers.get_content_type().startswith("image/")
+            resp.read(2048)
+    except Exception:
+        return None
+    return url if ok else None
+
+
 def preview_image(url: str) -> tuple[str | None, str]:
     """Return (image URL or None, outcome)."""
     try:
@@ -60,7 +82,8 @@ def preview_image(url: str) -> tuple[str | None, str]:
             img = urljoin(url, html.unescape(m.group(1).strip()))
             if GENERIC_IMAGE.search(img):
                 return None, "only a logo / default image"
-            return img, "found"
+            img = usable_image(img)
+            return (img, "found") if img else (None, "image doesn't load over https")
     return None, "no preview image on page"
 
 
