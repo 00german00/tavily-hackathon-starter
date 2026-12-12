@@ -30,10 +30,10 @@
       },
       "other_venues": [],
       "price": {
-        "min": null,
-        "max": null
+        "min": 0,
+        "max": 0
       },
-      "price_level": "unknown",
+      "price_level": "free",
       "payment": "unknown",
       "planning": "drop_in",
       "signup": null,
@@ -69,15 +69,19 @@
         "website": "https://mitraniart.org"
       },
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "miaminewtimes.com",
         "url": "https://www.miaminewtimes.com/arts-culture/best-art-exhibitions-to-see-in-miami-in-december-2026-40599966",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85,
+      "enriched_from": [
+        "https://www.miaminewtimes.com/arts-culture/best-art-exhibitions-to-see-in-miami-in-december-2026-40599966"
+      ]
     },
     {
       "id": "ongoing_nightgarden-at-fairchild_2026-12-01",
@@ -155,7 +159,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.6
     },
     {
       "id": "ongoing_nights-of-lights-at-pinecrest-gardens_2026-12-11",
@@ -230,7 +235,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.6
     },
     {
       "id": "ongoing_miami-city-ballet-the-nutcracker_2026-12-11",
@@ -253,22 +259,22 @@
       "time_of_day": [],
       "venue": {
         "name": "Adrienne Arsht Center",
-        "address": null,
+        "address": "1300 Biscayne Blvd, Miami, FL 33132",
         "neighborhood": "Downtown",
         "lat": null,
         "lng": null
       },
       "other_venues": [],
       "price": {
-        "min": null,
+        "min": 98,
         "max": null
       },
-      "price_level": "unknown",
+      "price_level": "$$$",
       "payment": "ticketed",
       "planning": "book_ahead",
       "signup": {
         "type": "ticket",
-        "url": null
+        "url": "https://www.eventticketscenter.com/miami-city-ballet-the-nutcracker-miami-12-11-2026/7846660/t"
       },
       "interaction": "watch",
       "good_for": [
@@ -308,11 +314,15 @@
       "source": {
         "name": "instagram.com",
         "url": "https://www.instagram.com/p/DgX5FXciLvH",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 1.0,
+      "enriched_from": [
+        "https://www.eventticketscenter.com/miami-city-ballet-the-nutcracker-miami-12-11-2026/7846660/t"
+      ]
     },
     {
       "id": "ongoing_december-s-laser-evening-at-frost-planetarium_2026-12-12",
@@ -389,7 +399,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.6
     },
     {
       "id": "ongoing_miami-beach-holiday-festival-of-lights_2026-12-12",
@@ -404,7 +415,7 @@
         "community"
       ],
       "start": null,
-      "end": null,
+      "end": "2026-12-12T21:00:00-05:00",
       "available_from": "2026-12-12",
       "available_until": "2026-12-20",
       "recurring": "Dec. 12–13 and 19–20, 6 PM–9 PM",
@@ -465,12 +476,16 @@
       "source": {
         "name": "events.miamibeachfl.gov",
         "url": "https://events.miamibeachfl.gov/events/month/2026-12",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
       "also_seen_at": [
         "https://www.instagram.com/p/DgX5FXciLvH"
+      ],
+      "completeness": 0.6,
+      "enriched_from": [
+        "https://events.miamibeachfl.gov/events/month/2026-12"
       ]
     },
     {
@@ -552,7 +567,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85
     },
     {
       "id": "event_armour-dance-theatre-the-nutcracker-ballet-2-pm_2026-12-12",
@@ -633,7 +649,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_december-everglades-cleanup_2026-12-12",
@@ -657,8 +674,8 @@
       ],
       "venue": {
         "name": "Miccosukee Casino & Resort",
-        "address": null,
-        "neighborhood": null,
+        "address": "500 SW 177th Ave, Miami, FL 33194",
+        "neighborhood": "Miami",
         "lat": null,
         "lng": null
       },
@@ -712,11 +729,15 @@
       "source": {
         "name": "debrisfreeoceans.org",
         "url": "https://debrisfreeoceans.org/events/december-everglades-cleanup-2026",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75,
+      "enriched_from": [
+        "https://debrisfreeoceans.org/events/december-everglades-cleanup-2026"
+      ]
     },
     {
       "id": "event_chess-club_2026-12-12",
@@ -730,7 +751,7 @@
         "gaming"
       ],
       "start": "2026-12-12T16:00:00-05:00",
-      "end": null,
+      "end": "2026-12-12T17:30:00-05:00",
       "available_from": null,
       "available_until": null,
       "recurring": null,
@@ -738,18 +759,18 @@
         "afternoon"
       ],
       "venue": {
-        "name": null,
+        "name": "Kendale Lakes Branch Library",
         "address": "Southwest 88th Street, Miami, FL 33196",
-        "neighborhood": null,
+        "neighborhood": "Kendall",
         "lat": null,
         "lng": null
       },
       "other_venues": [],
       "price": {
-        "min": null,
-        "max": null
+        "min": 0,
+        "max": 0
       },
-      "price_level": "unknown",
+      "price_level": "free",
       "payment": "unknown",
       "planning": "unknown",
       "signup": null,
@@ -760,7 +781,7 @@
       ],
       "crowd_size": "small",
       "energy": "chill",
-      "duration": "unknown",
+      "duration": "1_3h",
       "dress": "casual",
       "language": "unknown",
       "format": [
@@ -783,11 +804,15 @@
       "source": {
         "name": "venunite.com",
         "url": "https://venunite.com/events/chess-club-9871957603",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85,
+      "enriched_from": [
+        "https://freebles.app/miami/events/chess-club"
+      ]
     },
     {
       "id": "event_free-salsa-class-happy-hour-little-havana_2026-12-12",
@@ -870,7 +895,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 1.0
     },
     {
       "id": "event_miami-beach-holiday-extravaganza_2026-12-12",
@@ -944,7 +970,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.6
     },
     {
       "id": "event_armour-dance-theatre-the-nutcracker-ballet-7-pm_2026-12-12",
@@ -1026,7 +1053,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_arts-ballet-theatre-of-florida-the-nutcracker_2026-12-12",
@@ -1107,7 +1135,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_miami-heat-vs-new-york-knicks_2026-12-12",
@@ -1187,7 +1216,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_salsa-saturdays-wynwood-free-classes-after-party-with-rsvp_2026-12-12",
@@ -1268,7 +1298,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 1.0
     },
     {
       "id": "event_chicago-bears-at-miami-dolphins_2026-12-13",
@@ -1288,9 +1319,9 @@
       "recurring": null,
       "time_of_day": [],
       "venue": {
-        "name": null,
+        "name": "Hard Rock Stadium",
         "address": null,
-        "neighborhood": null,
+        "neighborhood": "Miami Gardens",
         "lat": null,
         "lng": null
       },
@@ -1336,15 +1367,20 @@
       "organizer": "major_promoter",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "themiamiguide.com",
         "url": "https://themiamiguide.com/miami-this-week",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.35,
+      "enriched_from": [
+        "https://themiamiguide.com/miami-this-week",
+        "https://themiamiguide.com/miami-this-week"
+      ]
     },
     {
       "id": "event_farmers-market-at-vizcaya_2026-12-13",
@@ -1413,11 +1449,15 @@
       "source": {
         "name": "instagram.com",
         "url": "https://www.instagram.com/p/DgsXy9DpyWX",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.35,
+      "enriched_from": [
+        "https://www.instagram.com/p/DgsXy9DpyWX"
+      ]
     },
     {
       "id": "event_global-tech-summit-miami-2026_2026-12-13",
@@ -1489,11 +1529,15 @@
       "source": {
         "name": "instagram.com",
         "url": "https://www.instagram.com/reel/DgGCeSZBsCM",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.25,
+      "enriched_from": [
+        "https://www.instagram.com/reel/DgGCeSZBsCM"
+      ]
     },
     {
       "id": "event_comedy-night-at-heyday_2026-12-13",
@@ -1506,16 +1550,16 @@
       "topics": [
         "comedy"
       ],
-      "start": "2026-12-13T00:00:00-05:00",
-      "end": null,
+      "start": "2026-12-13T20:30:00-05:00",
+      "end": "2026-12-13T23:00:00-05:00",
       "available_from": null,
       "available_until": null,
       "recurring": "Weekly on Sundays",
       "time_of_day": [],
       "venue": {
         "name": "Heyday Miami",
-        "address": null,
-        "neighborhood": null,
+        "address": "Harrison Street, Hollywood, FL 33020",
+        "neighborhood": "Hollywood",
         "lat": null,
         "lng": null
       },
@@ -1535,7 +1579,7 @@
       ],
       "crowd_size": "unknown",
       "energy": "unknown",
-      "duration": "unknown",
+      "duration": "1_3h",
       "dress": "unknown",
       "language": "unknown",
       "format": [
@@ -1559,11 +1603,15 @@
       "source": {
         "name": "instagram.com",
         "url": "https://www.instagram.com/p/DgCFoSbuayY",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:38.126170-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.6,
+      "enriched_from": [
+        "https://www.cambriahotelfortlauderdalebeach.com/events/hollywood/sunday-night-comedy-at-heyday-miami-13039012"
+      ]
     },
     {
       "id": "event_free-screening-the-angry-birds-movie-3_2026-12-13",
@@ -1641,7 +1689,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85
     },
     {
       "id": "event_miami-dolphins-vs-chicago-bears_2026-12-13",
@@ -1723,7 +1772,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_american-top-team-open-gym-free-classes_2026-12-13",
@@ -1800,7 +1850,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85
     },
     {
       "id": "event_promenade-series-festival-of-light_2026-12-13",
@@ -1876,7 +1927,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85
     },
     {
       "id": "event_miami-language-exchange-salsa-bachata-party-in-brickell-free_2026-12-13",
@@ -1959,7 +2011,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.9
     },
     {
       "id": "event_ax-and-the-hatchetmen-at-zeyzey-miami_2026-12-13",
@@ -1981,7 +2034,7 @@
       "venue": {
         "name": "ZeyZey Miami",
         "address": null,
-        "neighborhood": null,
+        "neighborhood": "Miami",
         "lat": null,
         "lng": null
       },
@@ -2002,7 +2055,7 @@
         "friends",
         "date"
       ],
-      "crowd_size": "unknown",
+      "crowd_size": "large",
       "energy": "moderate",
       "duration": "1_3h",
       "dress": "casual",
@@ -2020,15 +2073,19 @@
       "organizer": "unknown",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "partiful.com",
         "url": "https://partiful.com/explore/l/mia/live-music",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75,
+      "enriched_from": [
+        "https://partiful.com/explore/l/mia/live-music"
+      ]
     },
     {
       "id": "event_miami-women-in-tech-founders-professionals-networking-night_2026-12-14",
@@ -2053,8 +2110,8 @@
       ],
       "venue": {
         "name": null,
-        "address": null,
-        "neighborhood": null,
+        "address": "169 NW 23rd St #101, Miami, FL 33127",
+        "neighborhood": "Wynwood",
         "lat": null,
         "lng": null
       },
@@ -2075,7 +2132,7 @@
         "solo",
         "meeting_new_people"
       ],
-      "crowd_size": "unknown",
+      "crowd_size": "small",
       "energy": "moderate",
       "duration": "1_3h",
       "dress": "smart",
@@ -2095,15 +2152,19 @@
       "organizer": "local_independent",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "eventbrite.com",
         "url": "https://www.eventbrite.com/e/miami-women-in-tech-founders-professionals-networking-night-tickets-2004430918836",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75,
+      "enriched_from": [
+        "https://www.eventbrite.com/e/miami-women-in-tech-founders-professionals-networking-night-tickets-2004430918836"
+      ]
     },
     {
       "id": "event_women-s-business-network-luncheon_2026-12-15",
@@ -2164,15 +2225,19 @@
       "organizer": "nonprofit",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "miamibusinessnews.com",
         "url": "https://miamibusinessnews.com/miami-dade-area-chamber-events-december-2026",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.35,
+      "enriched_from": [
+        "https://miamibusinessnews.com/miami-dade-area-chamber-events-december-2026"
+      ]
     },
     {
       "id": "event_network-night-chambersouth_2026-12-15",
@@ -2231,15 +2296,19 @@
       "organizer": "nonprofit",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "miamibusinessnews.com",
         "url": "https://miamibusinessnews.com/miami-dade-area-chamber-events-december-2026",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0,
+      "enriched_from": [
+        "https://miamibusinessnews.com/miami-dade-area-chamber-events-december-2026"
+      ]
     },
     {
       "id": "event_acg-miami-network-coffee-connections-december-2026_2026-12-15",
@@ -2301,15 +2370,19 @@
       "organizer": "nonprofit",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "fundopshq.com",
         "url": "https://fundopshq.com/events/miami",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.25,
+      "enriched_from": [
+        "https://fundopshq.com/events/miami"
+      ]
     },
     {
       "id": "event_miami-tech-startups-investors-experts-networking-pitch-event_2026-12-15",
@@ -2331,8 +2404,8 @@
       "time_of_day": [],
       "venue": {
         "name": "Miami Mojito Company",
-        "address": null,
-        "neighborhood": null,
+        "address": "169 NW 23rd St #101, Miami, FL 33127",
+        "neighborhood": "Wynwood",
         "lat": null,
         "lng": null
       },
@@ -2355,7 +2428,7 @@
       ],
       "crowd_size": "unknown",
       "energy": "moderate",
-      "duration": "unknown",
+      "duration": "1_3h",
       "dress": "smart",
       "language": "en",
       "format": [
@@ -2373,15 +2446,19 @@
       "organizer": "local_independent",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "eventbrite.com",
         "url": "https://www.eventbrite.com/e/miami-tech-startups-investors-experts-networking-pitch-event-tickets-2004582934519",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.5,
+      "enriched_from": [
+        "https://www.eventbrite.com/e/miami-tech-startups-investors-experts-networking-pitch-event-tickets-2004582934519"
+      ]
     },
     {
       "id": "event_hello-miami-hack-night-wynwood_2026-12-15",
@@ -2461,7 +2538,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85
     },
     {
       "id": "event_tech-startups-investors-professionals-pitch-networking-miami_2026-12-15",
@@ -2476,7 +2554,7 @@
         "tech"
       ],
       "start": "2026-12-15T19:00:00-05:00",
-      "end": null,
+      "end": "2026-12-15T22:00:00-05:00",
       "available_from": null,
       "available_until": null,
       "recurring": null,
@@ -2485,20 +2563,23 @@
       ],
       "venue": {
         "name": "Miami Mojito Company",
-        "address": null,
-        "neighborhood": null,
+        "address": "169 Northwest 23rd Street, Miami",
+        "neighborhood": "Wynwood",
         "lat": null,
         "lng": null
       },
       "other_venues": [],
       "price": {
-        "min": null,
-        "max": null
+        "min": 11,
+        "max": 42
       },
-      "price_level": "unknown",
+      "price_level": "$$",
       "payment": "unknown",
       "planning": "book_ahead",
-      "signup": null,
+      "signup": {
+        "type": "ticket",
+        "url": "https://allevents.in/miami/miami-tech-startups-investors-experts-networking-and-pitch-event/100002003197399346"
+      },
       "interaction": "connect",
       "good_for": [
         "solo",
@@ -2506,7 +2587,7 @@
       ],
       "crowd_size": "unknown",
       "energy": "moderate",
-      "duration": "unknown",
+      "duration": "1_3h",
       "dress": "smart",
       "language": "en",
       "format": [
@@ -2532,11 +2613,15 @@
       "source": {
         "name": "eventbrite.com",
         "url": "https://www.eventbrite.com/d/fl--miami--brickell/startup-event?page=0",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 1.0,
+      "enriched_from": [
+        "https://allevents.in/miami/miami-tech-startups-investors-experts-networking-and-pitch-event/100002003197399346"
+      ]
     },
     {
       "id": "event_nicole-henry-at-miami-beach-bandshell_2026-12-16",
@@ -2568,7 +2653,10 @@
       "price_level": "unknown",
       "payment": "unknown",
       "planning": "unknown",
-      "signup": null,
+      "signup": {
+        "type": "ticket",
+        "url": "https://miamibeachbandshell.com/event/nicole-henry/"
+      },
       "interaction": "watch",
       "good_for": [],
       "crowd_size": "unknown",
@@ -2587,15 +2675,19 @@
       "organizer": "unknown",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "sodacitizen.com",
         "url": "https://www.sodacitizen.com/miami-events-december-2026",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.4,
+      "enriched_from": [
+        "https://www.sodacitizen.com/miami-events-december-2026"
+      ]
     },
     {
       "id": "event_acg-miami-network-year-end-social_2026-12-16",
@@ -2615,9 +2707,9 @@
       "recurring": null,
       "time_of_day": [],
       "venue": {
-        "name": null,
-        "address": null,
-        "neighborhood": null,
+        "name": "Bayshore Club (Sand Lounge)",
+        "address": "3385 Pan American Drive, Miami, FL",
+        "neighborhood": "Coconut Grove",
         "lat": null,
         "lng": null
       },
@@ -2660,15 +2752,19 @@
       "organizer": "nonprofit",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "fundopshq.com",
         "url": "https://fundopshq.com/events/miami",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.5,
+      "enriched_from": [
+        "https://fundopshq.com/events/miami"
+      ]
     },
     {
       "id": "event_soundscape-cinema-series-matilda_2026-12-16",
@@ -2747,7 +2843,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85
     },
     {
       "id": "event_jodeci-35th-anniversary-tour-of-forever-my-lady_2026-12-16",
@@ -2821,7 +2918,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_lincoln-road-art-walk_2026-12-17",
@@ -2884,15 +2982,19 @@
       "organizer": "unknown",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "sodacitizen.com",
         "url": "https://www.sodacitizen.com/miami-events-december-2026",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.25,
+      "enriched_from": [
+        "https://www.sodacitizen.com/miami-events-december-2026"
+      ]
     },
     {
       "id": "event_mr-pauer-friends-north-beach-social_2026-12-17",
@@ -2945,15 +3047,19 @@
       "organizer": "unknown",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "sodacitizen.com",
         "url": "https://www.sodacitizen.com/miami-events-december-2026",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.25,
+      "enriched_from": [
+        "https://www.sodacitizen.com/miami-events-december-2026"
+      ]
     },
     {
       "id": "event_yung-bleu-at-zeyzey_2026-12-17",
@@ -2987,7 +3093,10 @@
       "price_level": "unknown",
       "payment": "unknown",
       "planning": "unknown",
-      "signup": null,
+      "signup": {
+        "type": "ticket",
+        "url": "https://calendar.zeyzeymiami.com/"
+      },
       "interaction": "watch",
       "good_for": [
         "friends"
@@ -3010,15 +3119,19 @@
       "organizer": "unknown",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "sodacitizen.com",
         "url": "https://www.sodacitizen.com/miami-events-december-2026",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.4,
+      "enriched_from": [
+        "https://www.sodacitizen.com/miami-events-december-2026"
+      ]
     },
     {
       "id": "event_the-expanding-man-a-tribute-to-steely-dan_2026-12-17",
@@ -3052,7 +3165,10 @@
       "price_level": "unknown",
       "payment": "unknown",
       "planning": "unknown",
-      "signup": null,
+      "signup": {
+        "type": "ticket",
+        "url": "https://www.browardcenter.org/events/venue/aventura-arts-cultural-center"
+      },
       "interaction": "watch",
       "good_for": [
         "date",
@@ -3076,15 +3192,19 @@
       "organizer": "unknown",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "sodacitizen.com",
         "url": "https://www.sodacitizen.com/miami-events-december-2026",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.4,
+      "enriched_from": [
+        "https://www.sodacitizen.com/miami-events-december-2026"
+      ]
     },
     {
       "id": "event_village-kids-book-club_2026-12-17",
@@ -3161,7 +3281,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_yung-bleu-live-at-zeyzey_2026-12-17",
@@ -3184,8 +3305,8 @@
       ],
       "venue": {
         "name": "ZeyZey",
-        "address": null,
-        "neighborhood": null,
+        "address": "353 NE 61 St, Miami, FL",
+        "neighborhood": "Little Haiti",
         "lat": null,
         "lng": null
       },
@@ -3224,15 +3345,19 @@
       "organizer": "local_independent",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "ma.to",
         "url": "https://ma.to/venue/zeyzeymiami",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.5,
+      "enriched_from": [
+        "https://ma.to/venue/zeyzeymiami"
+      ]
     },
     {
       "id": "event_miso-vice-city-miami-icons-inaugural-concert_2026-12-17",
@@ -3269,7 +3394,10 @@
       "price_level": "unknown",
       "payment": "unknown",
       "planning": "unknown",
-      "signup": null,
+      "signup": {
+        "type": "ticket",
+        "url": "https://www.eventbrite.es/e/miami-icons-is-presented-by-the-miami-symphony-orchestra-miso-tickets-2005664220675"
+      },
       "interaction": "watch",
       "good_for": [
         "friends",
@@ -3307,11 +3435,15 @@
       "source": {
         "name": "themiso.org",
         "url": "https://themiso.org",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75,
+      "enriched_from": [
+        "https://themiso.org"
+      ]
     },
     {
       "id": "event_miami-worldcenter-night-market_2026-12-18",
@@ -3381,15 +3513,19 @@
       "organizer": "unknown",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "themiamiguide.com",
         "url": "https://themiamiguide.com/miami-events/december",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.6,
+      "enriched_from": [
+        "https://themiamiguide.com/miami-events/december"
+      ]
     },
     {
       "id": "event_miami-heat-vs-la-clippers_2026-12-18",
@@ -3423,7 +3559,10 @@
       "price_level": "unknown",
       "payment": "ticketed",
       "planning": "book_ahead",
-      "signup": null,
+      "signup": {
+        "type": "ticket",
+        "url": "https://kaseyacenter.com/"
+      },
       "interaction": "watch",
       "good_for": [
         "friends",
@@ -3453,15 +3592,19 @@
       "organizer": "major_promoter",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "sodacitizen.com",
         "url": "https://www.sodacitizen.com/miami-events-december-2026",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.5,
+      "enriched_from": [
+        "https://www.sodacitizen.com/miami-events-december-2026"
+      ]
     },
     {
       "id": "event_miami-art-culture-community-festival_2026-12-18",
@@ -3551,7 +3694,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_sidepiece-live-at-club-space_2026-12-18",
@@ -3589,7 +3733,7 @@
       "planning": "book_ahead",
       "signup": {
         "type": "ticket",
-        "url": null
+        "url": "https://partiful.com/e/993vuzpHjpOOuBaZrWYK"
       },
       "interaction": "watch",
       "good_for": [
@@ -3622,15 +3766,19 @@
       "organizer": "major_promoter",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "partiful.com",
         "url": "https://partiful.com/explore/l/mia/trivia",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75,
+      "enriched_from": [
+        "https://partiful.com/explore/l/mia/trivia"
+      ]
     },
     {
       "id": "event_the-knights-open-december-2026_2026-12-18",
@@ -3702,7 +3850,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.65
     },
     {
       "id": "event_r-b-only-live-miami_2026-12-19",
@@ -3766,15 +3915,19 @@
       "organizer": "major_promoter",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "ticketmaster.com",
         "url": "https://www.ticketmaster.com/discover/miami?date=thismonth&categoryId=KZFzniwnSyZfZ7v7nJ",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.5,
+      "enriched_from": [
+        "https://www.ticketmaster.com/discover/miami?date=thismonth&categoryId=KZFzniwnSyZfZ7v7nJ"
+      ]
     },
     {
       "id": "event_pinecrest-christmas-open-chess-tournament_2026-12-19",
@@ -3851,11 +4004,15 @@
       "source": {
         "name": "southmiamichessclub.com",
         "url": "https://www.southmiamichessclub.com/chess-tournaments-miami",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.4,
+      "enriched_from": [
+        "https://www.southmiamichessclub.com/chess-tournaments-miami"
+      ]
     },
     {
       "id": "event_potter-s-wheel-try-it-class_2026-12-19",
@@ -3937,7 +4094,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.25
     },
     {
       "id": "event_free-coffee-cupping-at-heady-cup-coffee-roasters_2026-12-19",
@@ -4013,7 +4171,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.35
     },
     {
       "id": "event_merry-makers-artisan-market_2026-12-19",
@@ -4095,7 +4254,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85
     },
     {
       "id": "event_miami-beach-pull-up-jam-with-chris-heria_2026-12-19",
@@ -4172,7 +4332,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.6
     },
     {
       "id": "event_wynwood-holiday-lights-makers-market-2026_2026-12-19",
@@ -4260,7 +4421,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 1.0
     },
     {
       "id": "event_miami-beach-holiday-extravaganza_2026-12-19",
@@ -4344,7 +4506,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85
     },
     {
       "id": "event_david-bisbal-at-james-l-knight-center_2026-12-19",
@@ -4422,7 +4585,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.6
     },
     {
       "id": "event_david-bisbal-tour-eternos-2026_2026-12-19",
@@ -4499,7 +4663,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_elvis-in-person-starring-matt-stone-the-tec-band_2026-12-19",
@@ -4574,7 +4739,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_ryan-castro-presents-los-chorros-con-richy-tour_2026-12-19",
@@ -4650,7 +4816,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_joel-corry-at-liv_2026-12-19",
@@ -4728,7 +4895,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_the-tenors-season-of-hope-tour_2026-12-20",
@@ -4750,7 +4918,7 @@
       "recurring": null,
       "time_of_day": [],
       "venue": {
-        "name": null,
+        "name": "Adrienne Arsht Center",
         "address": null,
         "neighborhood": "Downtown",
         "lat": null,
@@ -4797,15 +4965,19 @@
       "organizer": "major_promoter",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "themiamiguide.com",
         "url": "https://themiamiguide.com/miami-events/december",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.35,
+      "enriched_from": [
+        "https://themiamiguide.com/miami-events/december"
+      ]
     },
     {
       "id": "event_uptown-a-very-soulful-christmas_2026-12-20",
@@ -4881,7 +5053,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_ocean-drive-promenade-music-series_2026-12-20",
@@ -4954,7 +5127,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85
     },
     {
       "id": "event_the-ocean-drive-promenade-music-series_2026-12-20",
@@ -5031,7 +5205,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85
     },
     {
       "id": "event_tai-chi-for-seniors_2026-12-21",
@@ -5101,7 +5276,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85
     },
     {
       "id": "event_board-game-night_2026-12-22",
@@ -5179,7 +5355,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 1.0
     },
     {
       "id": "event_miami-blabla-language-exchange_2026-12-22",
@@ -5255,7 +5432,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.6
     },
     {
       "id": "event_floating-sound-journey-with-kanekshun_2026-12-23",
@@ -5328,7 +5506,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_full-moon-yoga-sound-healing-potluck_2026-12-23",
@@ -5406,7 +5585,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.65
     },
     {
       "id": "event_soundscape-cinema-series-elf_2026-12-23",
@@ -5486,7 +5666,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85
     },
     {
       "id": "event_morning-alchemy-sound-stillness-by-the-sea_2026-12-25",
@@ -5561,7 +5742,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_free-holiday-family-yoga-guided-meditation_2026-12-25",
@@ -5637,7 +5819,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_december-run-club-cold-plunge-at-the-standard-spa_2026-12-26",
@@ -5662,7 +5845,7 @@
       "venue": {
         "name": "The Standard Spa",
         "address": "40 Island",
-        "neighborhood": null,
+        "neighborhood": "Miami Beach",
         "lat": null,
         "lng": null
       },
@@ -5676,10 +5859,10 @@
         }
       ],
       "price": {
-        "min": null,
-        "max": null
+        "min": 0,
+        "max": 0
       },
-      "price_level": "unknown",
+      "price_level": "free",
       "payment": "unknown",
       "planning": "unknown",
       "signup": null,
@@ -5715,11 +5898,15 @@
       "source": {
         "name": "miamiandbeaches.com",
         "url": "https://www.miamiandbeaches.com/event/december-run-club-and-cold-plunge-at-the-standard-spa/44373",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85,
+      "enriched_from": [
+        "https://www.miamiandbeaches.com/event/december-run-club-and-cold-plunge-at-the-standard-spa/44373"
+      ]
     },
     {
       "id": "event_boba-and-board-games_2026-12-26",
@@ -5742,8 +5929,8 @@
       ],
       "venue": {
         "name": "specialTEA Lounge & Café",
-        "address": null,
-        "neighborhood": null,
+        "address": "10766 Coral Way, Miami, FL 33165",
+        "neighborhood": "Westchester",
         "lat": null,
         "lng": null
       },
@@ -5789,15 +5976,19 @@
       "organizer": "local_independent",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "eventbrite.com",
         "url": "https://www.eventbrite.com/e/boba-and-board-games-tickets-2005827467952?aff=ebdssbcategorybrowse",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75,
+      "enriched_from": [
+        "https://www.eventbrite.com/e/boba-and-board-games-tickets-2005827467952?aff=ebdssbcategorybrowse"
+      ]
     },
     {
       "id": "event_bebeshito-en-concierto-el-comboy-tour-usa_2026-12-26",
@@ -5873,7 +6064,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_roy-davis-jr-at-zeyzey-free-rsvp_2026-12-26",
@@ -5896,8 +6088,8 @@
       ],
       "venue": {
         "name": "ZeyZey",
-        "address": null,
-        "neighborhood": null,
+        "address": "353 NE 61 St, Miami, FL",
+        "neighborhood": "Little Haiti",
         "lat": null,
         "lng": null
       },
@@ -5939,15 +6131,19 @@
       "organizer": "local_independent",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "ma.to",
         "url": "https://ma.to/venue/zeyzeymiami",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75,
+      "enriched_from": [
+        "https://ma.to/venue/zeyzeymiami"
+      ]
     },
     {
       "id": "event_nic-fanciulli-at-club-space_2026-12-26",
@@ -6025,7 +6221,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.6
     },
     {
       "id": "event_rambling-string-band-on-ocean-drive_2026-12-27",
@@ -6089,11 +6286,15 @@
       "source": {
         "name": "facebook.com",
         "url": "https://www.facebook.com/groups/357839617985801/posts/2667873590315714",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.5,
+      "enriched_from": [
+        "https://www.facebook.com/groups/357839617985801/posts/2667873590315714"
+      ]
     },
     {
       "id": "event_sip-make-your-own-mug_2026-12-27",
@@ -6170,7 +6371,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.35
     },
     {
       "id": "event_chromeo-live-at-zeyzey-miami_2026-12-30",
@@ -6208,7 +6410,7 @@
       "planning": "book_ahead",
       "signup": {
         "type": "ticket",
-        "url": null
+        "url": "https://partiful.com/e/7gtRz0xQmfi41UUfSNJ9"
       },
       "interaction": "watch",
       "good_for": [
@@ -6237,15 +6439,19 @@
       "organizer": "major_promoter",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "partiful.com",
         "url": "https://partiful.com/explore/l/mia/trivia",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.5,
+      "enriched_from": [
+        "https://partiful.com/explore/l/mia/trivia"
+      ]
     },
     {
       "id": "event_jamie-xx-at-club-space_2026-12-30",
@@ -6325,7 +6531,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.6
     },
     {
       "id": "event_jamie-xx-live-at-club-space_2026-12-30",
@@ -6363,7 +6570,7 @@
       "planning": "book_ahead",
       "signup": {
         "type": "ticket",
-        "url": null
+        "url": "https://partiful.com/e/1qhddmhFU7osqS11YqEt?source=discover"
       },
       "interaction": "watch",
       "good_for": [
@@ -6398,15 +6605,19 @@
       "organizer": "major_promoter",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "partiful.com",
         "url": "https://partiful.com/explore/l/mia/trivia",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75,
+      "enriched_from": [
+        "https://partiful.com/explore/l/mia/trivia"
+      ]
     },
     {
       "id": "event_new-year-s-eve-with-dabeull-feder-at-zeyzey_2026-12-31",
@@ -6429,8 +6640,8 @@
       ],
       "venue": {
         "name": "ZeyZey",
-        "address": null,
-        "neighborhood": null,
+        "address": "353 NE 61 St, Miami, FL",
+        "neighborhood": "Little Haiti",
         "lat": null,
         "lng": null
       },
@@ -6470,15 +6681,19 @@
       "organizer": "local_independent",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "ma.to",
         "url": "https://ma.to/venue/zeyzeymiami",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:38.126170-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.25,
+      "enriched_from": [
+        "https://ma.to/venue/zeyzeymiami"
+      ]
     },
     {
       "id": "event_epic-nye-27-ft-chus-ceballos_2026-12-31",
@@ -6564,7 +6779,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_miami-new-year-s-eve-at-the-pool-at-the-goodtime-hotel_2026-12-31",
@@ -6649,7 +6865,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_catalog-cupping-counter-culture-coffee-miami_2027-01-04",
@@ -6729,7 +6946,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_soundscape-cinema-series-hamnet_2027-01-06",
@@ -6808,7 +7026,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85
     },
     {
       "id": "event_mia-crochet-workshop-t-shirt-yarn_2027-01-09",
@@ -6892,7 +7111,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_happy-startup-connecting-startups-investors-universities_2027-01-15",
@@ -6916,7 +7136,7 @@
       ],
       "venue": {
         "name": "Trump National Doral Miami",
-        "address": null,
+        "address": "4400 Northwest 87th Avenue, Miami, FL 33178",
         "neighborhood": "Doral",
         "lat": null,
         "lng": null
@@ -6929,7 +7149,10 @@
       "price_level": "unknown",
       "payment": "unknown",
       "planning": "book_ahead",
-      "signup": null,
+      "signup": {
+        "type": "ticket",
+        "url": "https://www.eventbrite.com/e/happy-startuptm-connecting-startups-investors-universities-miami-tickets-2000128285544"
+      },
       "interaction": "connect",
       "good_for": [
         "solo",
@@ -6937,7 +7160,7 @@
       ],
       "crowd_size": "unknown",
       "energy": "moderate",
-      "duration": "unknown",
+      "duration": "multi_session",
       "dress": "smart",
       "language": "en",
       "format": [
@@ -6962,11 +7185,15 @@
       "source": {
         "name": "eventbrite.com",
         "url": "https://www.eventbrite.com/d/fl--miami--brickell/startup-event?page=0",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75,
+      "enriched_from": [
+        "https://www.eventbrite.com/e/happy-startuptm-connecting-startups-investors-universities-miami-tickets-2000128285544?aff=ebdssbdestsearch"
+      ]
     },
     {
       "id": "event_pinecrest-open-chess-tournament-january_2027-01-16",
@@ -7042,11 +7269,15 @@
       "source": {
         "name": "southmiamichessclub.com",
         "url": "https://www.southmiamichessclub.com/chess-tournaments-miami",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.4,
+      "enriched_from": [
+        "https://www.southmiamichessclub.com/chess-tournaments-miami"
+      ]
     },
     {
       "id": "event_vision-vino-a-women-s-networking-vision-board-party_2027-01-20",
@@ -7071,8 +7302,8 @@
       ],
       "venue": {
         "name": "Total Wine",
-        "address": null,
-        "neighborhood": null,
+        "address": "11960 Mills Drive, Miami, FL 33183",
+        "neighborhood": "Kendall",
         "lat": null,
         "lng": null
       },
@@ -7124,15 +7355,19 @@
       "organizer": "local_independent",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "eventbrite.com",
         "url": "https://www.eventbrite.com/e/vision-vino-a-womens-networking-vision-board-party-event-tickets-2005579689841",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75,
+      "enriched_from": [
+        "https://www.eventbrite.com/e/vision-vino-a-womens-networking-vision-board-party-event-tickets-2005579689841"
+      ]
     },
     {
       "id": "event_moad-moves-salsa-workshop-with-michelle-gonzalez-de-la-cruz_2027-01-24",
@@ -7208,7 +7443,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.5
     },
     {
       "id": "event_miami-marathon-half-marathon_2027-01-31",
@@ -7221,7 +7457,7 @@
       "topics": [
         "sports"
       ],
-      "start": "2027-01-31T00:00:00-05:00",
+      "start": "2027-01-31T06:00:00-05:00",
       "end": null,
       "available_from": null,
       "available_until": null,
@@ -7230,9 +7466,9 @@
         "morning"
       ],
       "venue": {
-        "name": null,
+        "name": "Bayfront Park (finish line)",
         "address": null,
-        "neighborhood": null,
+        "neighborhood": "Downtown",
         "lat": null,
         "lng": null
       },
@@ -7241,10 +7477,13 @@
         "min": null,
         "max": null
       },
-      "price_level": "unknown",
+      "price_level": "$$$$",
       "payment": "unknown",
       "planning": "book_ahead",
-      "signup": null,
+      "signup": {
+        "type": "ticket",
+        "url": "https://www.themiamimarathon.com/registration/"
+      },
       "interaction": "participate",
       "good_for": [
         "solo",
@@ -7252,7 +7491,7 @@
       ],
       "crowd_size": "massive",
       "energy": "active",
-      "duration": "unknown",
+      "duration": "half_day",
       "dress": "casual",
       "language": "unknown",
       "format": [
@@ -7273,16 +7512,21 @@
       ],
       "organizer": "unknown",
       "business": null,
-      "status": "scheduled",
+      "status": "sold_out",
       "confidence": "low",
       "source": {
         "name": "facebook.com",
         "url": "https://www.facebook.com/CerveraRE/posts/discover-the-best-miami-dade-events-for-december-2026/1681456377343971",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 1.0,
+      "enriched_from": [
+        "https://www.nbcmiami.com/news/local/the-2027-life-time-miami-marathon-and-half-is-sold-out/3841808",
+        "https://www.nbcmiami.com/news/local/the-2027-life-time-miami-marathon-and-half-is-sold-out/3841808"
+      ]
     },
     {
       "id": "event_startup-pitch-networking-night_2027-02-04",
@@ -7297,7 +7541,7 @@
         "tech"
       ],
       "start": "2027-02-04T18:30:00-05:00",
-      "end": null,
+      "end": "2027-02-04T21:30:00-05:00",
       "available_from": null,
       "available_until": null,
       "recurring": null,
@@ -7305,9 +7549,9 @@
         "evening"
       ],
       "venue": {
-        "name": null,
-        "address": null,
-        "neighborhood": null,
+        "name": "Candela Bar Brickell",
+        "address": "900 S. Miami Ave #180, Miami, FL",
+        "neighborhood": "Brickell",
         "lat": null,
         "lng": null
       },
@@ -7354,15 +7598,19 @@
       "organizer": "local_independent",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "meetup.com",
         "url": "https://www.meetup.com/startup-valley-miami/events/317396493",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75,
+      "enriched_from": [
+        "https://www.meetup.com/startup-valley-miami/events/317396493"
+      ]
     },
     {
       "id": "event_tech-networking-event-pitch-night-by-startup-valley_2027-02-04",
@@ -7440,7 +7688,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "event_university-of-miami-ai-hackathon_2027-02-06",
@@ -7514,7 +7763,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.35
     },
     {
       "id": "ongoing_coconut-grove-arts-festival_2027-02-11",
@@ -7529,14 +7779,14 @@
         "art"
       ],
       "start": null,
-      "end": null,
+      "end": "2027-02-15T17:00:00-05:00",
       "available_from": "2027-02-11",
       "available_until": "2027-02-15",
       "recurring": null,
       "time_of_day": [],
       "venue": {
-        "name": null,
-        "address": null,
+        "name": "Waterfront near Regatta Park and Dinner Key Marina",
+        "address": "2700 S. Bayshore Drive, Miami, FL 33133",
         "neighborhood": "Coconut Grove",
         "lat": null,
         "lng": null
@@ -7558,7 +7808,7 @@
       ],
       "crowd_size": "massive",
       "energy": "moderate",
-      "duration": "unknown",
+      "duration": "multi_session",
       "dress": "casual",
       "language": "unknown",
       "format": [
@@ -7587,11 +7837,15 @@
       "source": {
         "name": "facebook.com",
         "url": "https://www.facebook.com/CerveraRE/posts/discover-the-best-miami-dade-events-for-december-2026/1681456377343971",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.6,
+      "enriched_from": [
+        "https://www.miamifinder.com/articles/coconut-grove-arts-festival"
+      ]
     },
     {
       "id": "event_pinecrest-open-chess-tournament-february_2027-02-13",
@@ -7667,11 +7921,15 @@
       "source": {
         "name": "southmiamichessclub.com",
         "url": "https://www.southmiamichessclub.com/chess-tournaments-miami",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.4,
+      "enriched_from": [
+        "https://www.southmiamichessclub.com/chess-tournaments-miami"
+      ]
     },
     {
       "id": "ongoing_miami-e-prix_2027-02-14",
@@ -7691,18 +7949,18 @@
       "recurring": null,
       "time_of_day": [],
       "venue": {
-        "name": null,
+        "name": "Hard Rock Stadium",
         "address": null,
-        "neighborhood": null,
+        "neighborhood": "Miami Gardens",
         "lat": null,
         "lng": null
       },
       "other_venues": [],
       "price": {
-        "min": null,
-        "max": null
+        "min": 41.25,
+        "max": 82.45
       },
-      "price_level": "unknown",
+      "price_level": "$$",
       "payment": "ticketed",
       "planning": "book_ahead",
       "signup": null,
@@ -7713,7 +7971,7 @@
       ],
       "crowd_size": "massive",
       "energy": "moderate",
-      "duration": "unknown",
+      "duration": "full_day",
       "dress": "casual",
       "language": "unknown",
       "format": [
@@ -7737,11 +7995,15 @@
       "source": {
         "name": "facebook.com",
         "url": "https://www.facebook.com/CerveraRE/posts/discover-the-best-miami-dade-events-for-december-2026/1681456377343971",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85,
+      "enriched_from": [
+        "https://www.planomato.com/en/miami/p/miami-e-prix-2027"
+      ]
     },
     {
       "id": "ongoing_miami-international-boat-show_2027-02-19",
@@ -7753,24 +8015,24 @@
       ],
       "topics": [],
       "start": null,
-      "end": null,
+      "end": "2027-02-14T17:00:00-05:00",
       "available_from": "2027-02-19",
       "available_until": "2027-02-22",
       "recurring": null,
       "time_of_day": [],
       "venue": {
-        "name": null,
+        "name": "Miami Beach Convention Center",
         "address": null,
-        "neighborhood": null,
+        "neighborhood": "Miami Beach",
         "lat": null,
         "lng": null
       },
       "other_venues": [],
       "price": {
-        "min": null,
-        "max": null
+        "min": 0,
+        "max": 350
       },
-      "price_level": "unknown",
+      "price_level": "$$",
       "payment": "ticketed",
       "planning": "unknown",
       "signup": null,
@@ -7781,7 +8043,7 @@
       ],
       "crowd_size": "massive",
       "energy": "moderate",
-      "duration": "unknown",
+      "duration": "multi_session",
       "dress": "casual",
       "language": "unknown",
       "format": [
@@ -7806,11 +8068,15 @@
       "source": {
         "name": "facebook.com",
         "url": "https://www.facebook.com/CerveraRE/posts/discover-the-best-miami-dade-events-for-december-2026/1681456377343971",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.85,
+      "enriched_from": [
+        "https://www.yachtbuyer.com/en/boat-shows/miami-international-boat-show/2027"
+      ]
     },
     {
       "id": "event_white-lies-t-shirt-party-at-club-m2-miami_2027-03-11",
@@ -7880,15 +8146,19 @@
       "organizer": "unknown",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "feverup.com",
         "url": "https://feverup.com/m/843878",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.5,
+      "enriched_from": [
+        "https://feverup.com/m/843878"
+      ]
     },
     {
       "id": "ongoing_luminosa-at-jungle-island",
@@ -7964,7 +8234,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.35
     },
     {
       "id": "ongoing_freedom-tower-beyond-time",
@@ -8034,7 +8305,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.35
     },
     {
       "id": "place_las-rosas",
@@ -8059,8 +8331,8 @@
       ],
       "venue": {
         "name": "Las Rosas",
-        "address": null,
-        "neighborhood": null,
+        "address": "2898 NW 7th Ave, Miami, FL",
+        "neighborhood": "Allapattah",
         "lat": null,
         "lng": null
       },
@@ -8105,15 +8377,19 @@
         "website": null
       },
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "ma.to",
         "url": "https://ma.to/venue/lasrosasmiami",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.4,
+      "enriched_from": [
+        "https://ma.to/venue/lasrosasmiami"
+      ]
     },
     {
       "id": "place_the-ground-miami",
@@ -8199,7 +8475,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.25
     },
     {
       "id": "place_caf-du-bey",
@@ -8274,7 +8551,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.5
     },
     {
       "id": "place_dancearts-miami",
@@ -8355,7 +8633,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "place_panther-coffee",
@@ -8429,7 +8708,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "place_anhinga-clay-studio",
@@ -8451,15 +8731,15 @@
       "time_of_day": [],
       "venue": {
         "name": "Anhinga Clay Studio",
-        "address": null,
-        "neighborhood": null,
+        "address": "4600 SW 75 Avenue, Unit C, Miami, FL 33155",
+        "neighborhood": "Glenvar Heights",
         "lat": null,
         "lng": null
       },
       "other_venues": [],
       "price": {
-        "min": null,
-        "max": null
+        "min": 65,
+        "max": 300
       },
       "price_level": "$",
       "payment": "unknown",
@@ -8500,11 +8780,15 @@
       "source": {
         "name": "yelp.com",
         "url": "https://www.yelp.com/search?find_desc=Mosaic+Classes&find_loc=Miami%2C+FL",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75,
+      "enriched_from": [
+        "https://www.cultureowl.com/cultural-news/where-to-take-pottery-classes-in-miami-a-guide-to-local-ceramics-studios"
+      ]
     },
     {
       "id": "place_oolite-arts",
@@ -8577,7 +8861,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.75
     },
     {
       "id": "ongoing_chroma-at-lucid-art-gallery",
@@ -8591,7 +8876,7 @@
         "art"
       ],
       "start": null,
-      "end": null,
+      "end": "2026-12-16T23:59:00-05:00",
       "available_from": null,
       "available_until": "2026-12-16",
       "recurring": null,
@@ -8639,15 +8924,19 @@
       "organizer": "unknown",
       "business": null,
       "status": "scheduled",
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "name": "essence.com",
         "url": "https://www.essence.com/entertainment/miami-art-week-2026",
-        "last_checked": "2026-12-12T14:00:42.167773-05:00"
+        "last_checked": "2026-12-12T14:15:58.333157-05:00"
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.6,
+      "enriched_from": [
+        "https://www.essence.com/entertainment/miami-art-week-2026"
+      ]
     },
     {
       "id": "place_miami-art-club",
@@ -8725,7 +9014,8 @@
       },
       "image_url": null,
       "why": null,
-      "also_seen_at": []
+      "also_seen_at": [],
+      "completeness": 0.5
     }
   ]
 }
