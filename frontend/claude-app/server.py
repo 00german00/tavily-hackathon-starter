@@ -49,6 +49,15 @@ BUDGETS = ["free", "under_25", "under_75", "any"]
 BUDGET_MAX = {"free": 0, "under_25": 25, "under_75": 75, "any": float("inf")}
 SOCIAL = ["solo_friendly", "bring_a_friend", "meet_people", "big_crowd"]
 AVAILABILITY = ["weekday_mornings", "weeknights", "weekend_days", "weekend_nights"]
+# Lowest likely price per price_level (shared/taxonomy.json), for the budget filter when price.min is missing.
+LEVEL_FLOOR = {"free": 0, "$": 1, "$$": 20, "$$$": 60, "$$$$": 150}
+# How each "How social do you feel?" answer maps onto the event tags.
+SOCIAL_MATCH = {
+    "solo_friendly": lambda e: "solo" in e.get("good_for", []),
+    "bring_a_friend": lambda e: bool({"friends", "date"} & set(e.get("good_for", []))),
+    "meet_people": lambda e: e.get("interaction") == "connect" or "meeting_new_people" in e.get("good_for", []),
+    "big_crowd": lambda e: e.get("crowd_size") in ("large", "massive"),
+}
 WATCHED_FIELDS = ["start", "end", "status", "venue", "price"]
 
 # Onboarding questions. Short enough to read aloud in voice mode; the card shows the same list as a form.
@@ -99,7 +108,7 @@ class Source(BaseModel):
 
 class Event(BaseModel):
     id: str | None = None
-    kind: str = "event"  # event | place
+    kind: str = "event"  # event | ongoing | place
     title: str
     description: str | None = None
     goals: list[str] = []
@@ -107,13 +116,18 @@ class Event(BaseModel):
     end: str | None = None
     recurring: str | None = None
     venue: Venue = Venue()
+    available_until: str | None = None  # for kind "ongoing"
     price: Price = Price()
-    social_level: str | None = None
-    setting: str | None = None
+    price_level: str | None = None  # free | $ | $$ | $$$ | $$$$ | unknown
+    interaction: str | None = None  # watch | participate | connect
+    good_for: list[str] = []  # solo, date, friends, group, family, meeting_new_people
+    crowd_size: str | None = None
+    setting: list[str] | str = []  # a list in shared/events.json; live results may send one value
     signup: Signup | None = None
     status: str = "scheduled"
     source: Source = Source()
     image_url: str | None = None
+    image_expires: bool = False
     why: str | None = None
 
 
@@ -178,13 +192,27 @@ def is_over(e: dict) -> bool:
     return bool(end) and datetime.fromisoformat(end) < now()
 
 
+def is_free(e: dict) -> bool:
+    return e.get("price_level") == "free" or bool((e.get("price") or {}).get("is_free"))
+
+
+def lowest_price(e: dict) -> float:
+    """Lowest likely price: price.min, else the floor of price_level, else 0 (unknown passes)."""
+    if is_free(e):
+        return 0
+    pr = e.get("price") or {}
+    if pr.get("min") is not None:
+        return pr["min"]
+    return LEVEL_FLOOR.get(e.get("price_level"), 0)
+
+
 def why_for(e: dict, p: dict) -> str:
     hits = [g.replace("_", " ") for g in e.get("goals", []) if g in p.get("goals", [])]
     parts = [f"Fits your {' + '.join(hits)} goal" if hits else "Something new to try"]
     hood = p.get("home_neighborhood", "")
     if hood and (e.get("venue") or {}).get("neighborhood", "").lower() == hood.lower():
         parts.append(f"right in {hood}")
-    if (e.get("price") or {}).get("is_free"):
+    if is_free(e):
         parts.append("and it's free")
     return ", ".join(parts) + "."
 
@@ -209,8 +237,7 @@ def rank(pool: list[dict], p: dict, u: dict, when: str) -> list[dict]:
     for e in pool:
         if e.get("id") in passed | going or e.get("status") == "cancelled" or not in_window(e, when) or is_over(e):
             continue
-        pr = e.get("price") or {}
-        if not pr.get("is_free") and (pr.get("min") or 0) > cap:
+        if lowest_price(e) > cap or (cap == 0 and not is_free(e)):  # "free" means known to be free
             continue
         text = f"{e.get('title', '')} {e.get('description', '')}".lower()
         score = 3 * len(set(e.get("goals", [])) & set(p.get("goals", [])))
@@ -218,7 +245,7 @@ def rank(pool: list[dict], p: dict, u: dict, when: str) -> list[dict]:
         score += sum(1 for i in interests if i in text)
         hood = p.get("home_neighborhood", "").lower()
         score += 1 if hood and (e.get("venue") or {}).get("neighborhood", "").lower() == hood else 0
-        score += 0.5 if p.get("social") and e.get("social_level") == p["social"] else 0
+        score += 0.5 if p.get("social") in SOCIAL_MATCH and SOCIAL_MATCH[p["social"]](e) else 0
         scored.append((score, e))
     return [dict(e, why=e.get("why") or why_for(e, p)) for _, e in sorted(scored, key=lambda x: -x[0])]
 
