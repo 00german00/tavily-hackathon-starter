@@ -154,14 +154,25 @@ const ICON = {
   route: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></svg>',
 };
 
+const DATE_ONLY = /T00:00(:00)?([+-]\d\d:\d\d|Z)?$/;  // date known, time not
 function when(e, long) {
+  const fmt = (x) => new Date(x.length === 10 ? x + "T12:00:00" : x).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+  const t = (x) => new Date(x).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  if (e.kind === "ongoing") {  // films, exhibitions: runs for weeks
+    const from = e.available_from && new Date(e.available_from.slice(0, 10) + "T12:00:00") > new Date() ? `From ${fmt(e.available_from.slice(0, 10))}` : "";
+    const until = e.available_until ? `Through ${fmt(e.available_until.slice(0, 10))}` : "";
+    return [from, until].filter(Boolean).join(" · ") || e.recurring || "Now on";
+  }
   if (!e.start) return e.recurring || "Anytime";
   const d = new Date(e.start);
-  const day = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
-  const t = (x) => new Date(x).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
   const today = new Date().toDateString() === d.toDateString();
-  return `${today ? "Tonight" : day} · ${t(e.start)}${long && e.end ? " – " + t(e.end) : ""}`;
+  const day = today ? (DATE_ONLY.test(e.start) || d.getHours() < 17 ? "Today" : "Tonight") : fmt(e.start);
+  if (DATE_ONLY.test(e.start)) return day;
+  const times = (e.showtimes || []).length > 1 ? e.showtimes : [e.start];
+  if (times.length > 1) return `${day} · ${times.length > 2 ? times.length + " showtimes" : times.map(t).join(" & ")}`;
+  return `${day} · ${t(e.start)}${long && e.end ? " – " + t(e.end) : ""}`;
 }
+const KIND = { place: "Place", ongoing: "Now on" };
 function price(p) {
   if (!p || p.is_free || (p.min === 0 && !p.max)) return "Free";
   if (p.min == null && p.max == null) return "Price varies";
@@ -209,7 +220,7 @@ function cardHtml(e, i) {
   const saved = marks.saved.has(e.id), going = marks.going.has(e.id);
   return `<article class="card ${marks.passed.has(e.id) ? "passed" : ""} ${going ? "going" : ""}" data-i="${i}" tabindex="0" aria-label="${esc(e.title)}: open details">
     <div class="hero">${img(e)}
-      <span class="tag">${esc(GOAL[e.goals?.[0]] || (e.kind === "place" ? "Place" : "Event"))}</span>${alertTag(e)}
+      <span class="tag">${esc(e.kind === "ongoing" ? "Now on" : GOAL[e.goals?.[0]] || KIND[e.kind] || "Event")}</span>${alertTag(e)}
       <button class="save ${saved ? "on" : ""}" data-act="save" aria-label="${saved ? "Saved" : "Save for later"}" aria-pressed="${saved}">${ICON.bookmark}</button>
     </div>
     <div class="body">
@@ -235,12 +246,13 @@ function renderCards(data) {
 function renderDetail(i) {
   const e = events[i];
   const saved = marks.saved.has(e.id), going = marks.going.has(e.id);
-  const tags = [GOAL[e.goals?.[0]], e.kind === "place" ? "Place" : "Event"].filter(Boolean).join(" · ");
+  const tags = [GOAL[e.goals?.[0]], KIND[e.kind] || "Event"].filter(Boolean).join(" · ");
   const facts = [
     ["When", when(e, true), "hot"],
     ["Where", [e.venue?.name, e.venue?.address].filter(Boolean).join(", ") || e.venue?.neighborhood],
     ["Cost", price(e.price)],
-    ["Vibe", nice([...list(e.vibe), e.crowd_size && e.crowd_size !== "unknown" ? `${e.crowd_size} crowd` : null, SOCIAL[e.social_level]])],
+    ["Vibe", nice([...list(e.vibe), e.crowd_size && e.crowd_size !== "unknown" ? `${e.crowd_size} crowd` : null])],
+    ["Good for", nice(list(e.good_for))],
     ["Setting", nice(list(e.setting))],
   ].filter(([, v]) => v);
   app.innerHTML = `<section class="detail" data-i="${i}" aria-label="${esc(e.title)} details">
