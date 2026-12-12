@@ -1,6 +1,8 @@
-# Date Your City
+# Dale
 
-> Working title. The app helps you **date your city**: it gets to know you, then suggests local things to do, one swipe at a time.
+> **Dale. Date your city.** The app gets to know you, then suggests local things to do, one swipe at a time.
+
+**Why "Dale":** in Miami, *¡dale!* means "let's go, go for it", which is exactly what we want people to say to their city. It's also a person's name, which fits the idea of dating your city.
 
 Built for the Tavily Build Day, **Open lane**: Claude + Tavily, applied to a local problem in Miami.
 
@@ -58,6 +60,7 @@ We work in parallel and merge through pull requests.
 **Discover (swipe)**
 - [ ] As a user, I see one suggestion at a time with the key facts: what, when, where, travel time, price, how social it is, and why it fits me.
 - [ ] As a user, I swipe right to save or go, and left to pass.
+- [ ] As a user, I can save something for later (German is building this), especially movies and exhibitions that run for weeks.
 - [ ] As a user, I can filter by time (tonight, this weekend), goal and budget.
 - [ ] As a user, I can see when an event was last checked and where the info came from.
 
@@ -73,6 +76,11 @@ We work in parallel and merge through pull requests.
 - [ ] As a business, I'm included in recommendations when I'm a good fit for someone.
 - [ ] As a business, I receive ratings and reviews from people who actually attended.
 - [ ] Later: as a business, I can add or update my own events.
+
+### Next (after the hackathon demo)
+- [ ] Reminders before a saved `ongoing` item ends.
+- [ ] Timeliness boosts in ranking: opening weekend, one time only, last chance.
+- [ ] Search for new movie releases and special screenings.
 
 ### Later / TBD
 - [ ] A personal agent that plans for you ("plan my Saturday", "find a date night under $80").
@@ -104,7 +112,8 @@ We work in parallel and merge through pull requests.
 
 ## Open questions
 
-- [ ] Final name (Offscript, Dale, Date Your City, Sidequest…)
+- [x] Name: **Dale**
+- [ ] Check that the name is free: app stores, domain, Instagram handle
 - [ ] Frontend stack (web app is the fastest to demo)
 - [ ] How the frontend gets data: a static JSON file first, then a small API
 - [ ] Personal agent: in scope or not?
