@@ -80,7 +80,8 @@ Full value lists: [`taxonomy.json`](taxonomy.json).
 | `status` | enum | scheduled · changed · sold_out · cancelled |
 | `confidence` | one | high (official page) · medium (listing/article) · low (social post, unclear details) |
 | `source` | object | `{ name, url, last_checked }` |
-| `image_url` | string \| null | |
+| `image_url` | string \| null | Preview image from the event's own page. Null: show a placeholder by `format` |
+| `image_expires` | boolean | true for Instagram/Facebook images (links stop working after about a day) |
 | `why` | string \| null | Filled per user by the recommender: "Good if you want to meet people without small talk" |
 
 ## UserProfile
