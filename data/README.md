@@ -15,6 +15,18 @@ Output must match [`../shared/CONTRACT.md`](../shared/CONTRACT.md). The frontend
 6. Refresh      re-check upcoming events for changes (stretch)
 ```
 
+## Run it
+
+```bash
+uv run data/collect.py      # 1. ~61 Tavily searches -> data/raw/<time>/ (about 1 min, ~61 credits)
+uv run data/extract.py      # 2. Claude reads the top 200 pages -> shared/events.json (about 3 min)
+uv run data/enrich.py       # 3. fills missing time/place/price from full pages (about 1 min)
+uv run data/recommend.py --demo    # 4. watch the feed adapt for two made-up users
+uv run data/recommend.py --serve   #    or run the API for the frontend on :8787
+```
+
+Every script has `--help`. Raw search results stay local (`data/raw/` is ignored by git); `data/events.json` has drop reasons for debugging.
+
 ## Tasks
 
 - [ ] List and test sources (see [`sources.md`](sources.md))
