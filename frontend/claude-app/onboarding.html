@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get to know you</title>
+<style>
+  :root {
+    --bg: var(--color-background-primary, #ffffff);
+    --card: var(--color-background-secondary, #f7f6f3);
+    --text: var(--color-text-primary, #1a1a19);
+    --muted: var(--color-text-secondary, #6b6a66);
+    --border: var(--color-border-primary, #e6e4de);
+    --accent: #e4572e;
+    --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+    --good: #2f8f5b;
+    --font: var(--font-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: var(--color-background-primary, #1c1c1b); --card: var(--color-background-secondary, #262624);
+      --text: var(--color-text-primary, #f3f2ee); --muted: var(--color-text-secondary, #a3a19b);
+      --border: var(--color-border-primary, #3a3936);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: var(--color-background-primary, #1c1c1b); --card: var(--color-background-secondary, #262624);
+    --text: var(--color-text-primary, #f3f2ee); --muted: var(--color-text-secondary, #a3a19b);
+    --border: var(--color-border-primary, #3a3936);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+  .layout { display: flex; gap: 16px; }
+  .wrap { flex: 1; max-width: 620px; padding: 14px 16px 16px; }
+  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .bar { flex: 1; height: 5px; border-radius: 99px; background: var(--border); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .35s ease; }
+  .step-n { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .icon-btn { border: 1px solid var(--border); background: transparent; color: var(--muted); border-radius: 8px; font-size: 12px; padding: 4px 8px; cursor: pointer; }
+  h1 { font-size: 20px; line-height: 1.25; margin: 0 0 4px; font-weight: 700; letter-spacing: -.01em; }
+  .lede { font-size: 13.5px; color: var(--muted); margin: 0 0 16px; line-height: 1.45; }
+  .stage { min-height: 300px; animation: in .3s ease; }
+  @keyframes in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .tile {
+    border: 1.5px solid var(--border); background: var(--card); border-radius: 14px; padding: 12px; cursor: pointer;
+    text-align: left; font: inherit; color: var(--text); transition: transform .12s, border-color .15s, background .15s;
+  }
+  .tile:hover { transform: translateY(-1px); }
+  .tile .e { font-size: 24px; display: block; margin-bottom: 6px; }
+  .tile b { font-size: 13.5px; display: block; }
+  .tile small { font-size: 11.5px; color: var(--muted); }
+  .tile.on { border-color: var(--accent); background: var(--accent-soft); }
+  /* This or that */
+  .versus { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; }
+  .versus .tile { text-align: center; padding: 22px 12px; }
+  .versus .tile .e { font-size: 42px; }
+  .or { align-self: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .pairs-n { display: flex; gap: 5px; justify-content: center; margin: 12px 0 4px; }
+  .pairs-n i { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
+  .pairs-n i.done { background: var(--accent); }
+  .skip { display: block; margin: 8px auto 0; border: none; background: none; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; text-decoration: underline; }
+  /* Sliders */
+  .slider { margin-bottom: 18px; }
+  .slider .lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .slider .q { font-size: 13.5px; font-weight: 600; display: flex; justify-content: space-between; }
+  .slider .q span { color: var(--accent); }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  input[type=text] {
+    width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font: inherit; font-size: 12.5px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .loc { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .note { font-size: 12px; color: var(--muted); }
+  .section-q { font-size: 13.5px; font-weight: 600; margin: 14px 0 8px; }
+  /* Week grid */
+  .week { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 6px; align-items: center; }
+  .week .h { font-size: 11.5px; color: var(--muted); text-align: center; }
+  .week .r { font-size: 12.5px; color: var(--muted); }
+  .slot { height: 54px; border-radius: 12px; border: 1.5px dashed var(--border); background: transparent; cursor: pointer; font-size: 20px; }
+  .slot.on { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+  /* Footer */
+  .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 8px; }
+  .btn { font: inherit; font-size: 13.5px; font-weight: 600; border-radius: 10px; cursor: pointer; padding: 9px 16px; border: 1px solid var(--border); background: transparent; color: var(--text); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .saved { font-size: 11.5px; color: var(--good); opacity: 0; transition: opacity .3s; }
+  .saved.show { opacity: 1; }
+  /* Reveal */
+  .persona { border-radius: 18px; padding: 20px; color: #fff; background: linear-gradient(135deg, var(--accent), #8e2de2); margin-bottom: 14px; }
+  .persona .e { font-size: 40px; }
+  .persona h2 { margin: 6px 0 4px; font-size: 22px; }
+  .persona p { margin: 0; font-size: 13.5px; opacity: .92; line-height: 1.45; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .fact { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+  .fact small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+  .fact b { font-size: 13px; font-weight: 600; }
+  .cta { display: flex; flex-direction: column; gap: 8px; }
+  .cta .btn { width: 100%; padding: 11px; }
+  /* Live summary + preview log */
+  .live { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .live b { color: var(--text); font-weight: 600; }
+  .hostlog { width: 330px; flex: none; background: #111; color: #bdf5c9; font: 11px/1.45 ui-monospace, Menlo, monospace; padding: 12px; height: 100vh; overflow: auto; position: sticky; top: 0; }
+  .hostlog h3 { color: #fff; font: 600 12px var(--font); margin: 0 0 8px; }
+  .hostlog div { border-bottom: 1px solid #222; padding: 6px 0; white-space: pre-wrap; word-break: break-word; }
+  .hostlog .m { color: #ffcf6e; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="wrap">
+    <div class="top">
+      <button class="icon-btn" id="back" title="Back">←</button>
+      <div class="bar"><i id="progress"></i></div>
+      <span class="step-n" id="stepn"></span>
+      <span class="saved" id="saved">Saved ✓</span>
+      <button class="icon-btn" id="fs" title="Full screen">⤢</button>
+    </div>
+    <div id="stage" class="stage"></div>
+    <div class="foot" id="foot">
+      <span class="note" id="hint">You can also just talk to me. I'll keep up.</span>
+      <button class="btn primary" id="next">Next</button>
+    </div>
+    <div class="live" id="live"></div>
+  </div>
+</div>
+
+<script>
+// ---- MCP Apps bridge (JSON-RPC over postMessage) ----------------------------
+const IN_HOST = window.parent !== window;
+const pending = new Map();
+let nextId = 1;
+const post = (msg) => IN_HOST ? window.parent.postMessage(msg, "*") : previewHost(msg);
+const rpc = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = nextId++;
+  pending.set(id, { resolve, reject });
+  post({ jsonrpc: "2.0", id, method, params });
+});
+const notify = (method, params = {}) => post({ jsonrpc: "2.0", method, params });
+window.addEventListener("message", (e) => {
+  const m = e.data;
+  if (!m || m.jsonrpc !== "2.0") return;
+  if (m.id != null && pending.has(m.id)) {
+    const p = pending.get(m.id); pending.delete(m.id);
+    m.error ? p.reject(m.error) : p.resolve(m.result);
+    return;
+  }
+  if (m.method === "ui/notifications/tool-result") prefill(m.params?.structuredContent?.profile);
+  else if (m.method === "ui/notifications/host-context-changed") applyContext(m.params);
+  else if (m.method === "ui/resource-teardown") post({ jsonrpc: "2.0", id: m.id, result: {} });
+});
+function applyContext(ctx = {}) {
+  if (ctx.theme) document.documentElement.dataset.theme = ctx.theme;
+  for (const [k, v] of Object.entries(ctx.styles?.variables || {})) if (v) document.documentElement.style.setProperty(k, v);
+  if (ctx.displayMode) displayMode = ctx.displayMode;
+}
+let displayMode = "inline";
+async function connect() {
+  const res = await rpc("ui/initialize", {
+    protocolVersion: "2026-01-26",
+    appInfo: { name: "city-picks-onboarding", version: "0.1.0" },
+    appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
+  });
+  applyContext(res?.hostContext);
+  notify("ui/notifications/initialized");
+  new ResizeObserver(() => notify("ui/notifications/size-changed", {
+    width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight,
+  })).observe(document.body);
+}
+
+// What the card can do inside the host:
+const saveProfile = (args) => rpc("tools/call", { name: "save_profile", arguments: args });            // talk to our server, no chat turn
+const tellModel = (text) => rpc("ui/update-model-context", { content: [{ type: "text", text }] });     // model sees it on its next turn
+const say = (text) => rpc("ui/message", { role: "user", content: [{ type: "text", text }] });          // post into the chat
+const goFullscreen = () => rpc("ui/request-display-mode", { mode: displayMode === "fullscreen" ? "inline" : "fullscreen" })
+  .then((r) => { displayMode = r?.mode || displayMode; });
+
+// ---- Content -------------------------------------------------------------------
+const GOALS = [
+  ["date_night", "🌅", "Date nights", "Dinner, sunsets, live music"],
+  ["give_back", "🌱", "Give back", "Cleanups, food banks, gardens"],
+  ["get_cultured", "🎨", "Get cultured", "Galleries, museums, film"],
+  ["pure_fun", "🎉", "Pure fun", "Concerts, trivia, festivals"],
+  ["learn_skill", "🧠", "Learn something", "Classes, clubs, workshops"],
+  ["grow_professionally", "💼", "Grow my career", "Talks, meetups, networking"],
+  ["local_gems", "☕", "Local gems", "Roasters, indie shops, hidden spots"],
+];
+const PAIRS = [
+  [["🌇", "Rooftop at sunset", { interests: ["rooftops", "cocktails"], goals: ["date_night"] }],
+   ["🎷", "Jazz in a basement", { interests: ["jazz", "live music"], goals: ["get_cultured"] }]],
+  [["🏃", "Sunrise run club", { interests: ["running"], goals: ["learn_skill"], availability: ["weekday_mornings"] }],
+   ["🥞", "Long Sunday brunch", { interests: ["brunch", "food"], goals: ["local_gems"], availability: ["weekend_days"] }]],
+  [["🖼️", "Gallery opening", { interests: ["art"], goals: ["get_cultured"] }],
+   ["🎤", "Comedy night", { interests: ["comedy"], goals: ["pure_fun"] }]],
+  [["🌮", "Food truck crawl", { interests: ["street food"], goals: ["local_gems"] }],
+   ["🍷", "Chef's tasting menu", { interests: ["fine dining", "wine"], goals: ["date_night"] }]],
+  [["🌊", "Beach cleanup", { interests: ["ocean", "outdoors"], goals: ["give_back"] }],
+   ["🎧", "Warehouse DJ set", { interests: ["electronic music", "dancing"], goals: ["pure_fun"] }]],
+];
+const HOODS = {
+  Brickell: [25.7617, -80.1918], Downtown: [25.7743, -80.1937], Wynwood: [25.801, -80.1994],
+  "Design District": [25.813, -80.193], Edgewater: [25.797, -80.188], "Little Havana": [25.7656, -80.2194],
+  "Little Haiti": [25.83, -80.195], "Miami Beach": [25.7907, -80.13], "Coconut Grove": [25.728, -80.243],
+  "Coral Gables": [25.7215, -80.2684],
+};
+const SOCIAL = [["solo_friendly", "Just me"], ["bring_a_friend", "Me + a friend"], ["meet_people", "Meet new people"], ["big_crowd", "The bigger the better"]];
+const BUDGET = [["free", "Free"], ["under_25", "Under $25"], ["under_75", "Under $75"], ["any", "Treat myself"]];
+const TRAVEL = [10, 20, 30, 45];
+const SLOTS = [["weekday_mornings", "Weekdays", "☀️ Mornings"], ["weeknights", "Weekdays", "🌙 Evenings"],
+               ["weekend_days", "Weekends", "☀️ Days"], ["weekend_nights", "Weekends", "🌙 Nights"]];
+
+// ---- State -------------------------------------------------------------------------
+const p = { name: "", language: "en", goals: [], interests: [], availability: [], social: "bring_a_friend",
+            budget: "under_25", home_neighborhood: "", max_travel_minutes: 20 };
+let pairIdx = 0;
+const answered = new Set();
+const pairsPicked = [];
+function prefill(profile) {
+  if (!profile) return;
+  Object.assign(p, Object.fromEntries(Object.entries(profile).filter(([, v]) => v != null && v !== "")));
+  draw();
+}
+
+// ---- Steps -----------------------------------------------------------------------------
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const STEPS = [
+  { id: "hello", save: ["name", "language"], view: () => `
+      <h1>Let's date your city 💘</h1>
+      <p class="lede">Six quick taps so I can find things you'll actually love. Prefer to talk? Just answer out loud, I'll fill this in.</p>
+      <div class="section-q">What should I call you?</div>
+      <input type="text" id="name" placeholder="Your first name" value="${esc(p.name)}">
+      <div class="section-q">Language</div>
+      <div class="chips">${[["en", "English"], ["es", "Español"], ["both", "Both"]].map(([v, l]) =>
+        `<button class="chip ${p.language === v ? "on" : ""}" data-set="language" data-v="${v}">${l}</button>`).join("")}</div>` },
+  { id: "goals", save: ["goals"], valid: () => p.goals.length > 0, view: () => `
+      <h1>What do you want more of${p.name ? ", " + esc(p.name) : ""}?</h1>
+      <p class="lede">Pick as many as you like.</p>
+      <div class="grid">${GOALS.map(([v, e, t, s]) => `<button class="tile ${p.goals.includes(v) ? "on" : ""}" data-toggle="goals" data-v="${v}">
+        <span class="e">${e}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>` },
+  { id: "taste", save: ["interests"], view: () => {
+      if (pairIdx >= PAIRS.length) return `<h1>Got your taste 👌</h1><p class="lede">Anything else you love?</p>
+        <input type="text" id="extra" placeholder="e.g. salsa, vinyl, Cuban coffee">
+        <div class="section-q">So far</div><div class="chips">${p.interests.map((i) => `<span class="chip on">${esc(i)}</span>`).join("")}</div>`;
+      const [a, b] = PAIRS[pairIdx];
+      const tile = ([e, t], side) => `<button class="tile" data-pair="${side}"><span class="e">${e}</span><b>${t}</b></button>`;
+      return `<h1>This or that?</h1><p class="lede">Go with your gut.</p>
+        <div class="versus">${tile(a, 0)}<span class="or">OR</span>${tile(b, 1)}</div>
+        <div class="pairs-n">${PAIRS.map((_, i) => `<i class="${i < pairIdx ? "done" : ""}"></i>`).join("")}</div>
+        <button class="skip" data-pair="skip">Neither, skip</button>`;
+    }, valid: () => pairIdx >= PAIRS.length },
+  { id: "vibe", save: ["social", "budget"], view: () => {
+      const si = SOCIAL.findIndex(([v]) => v === p.social), bi = BUDGET.findIndex(([v]) => v === p.budget);
+      return `<h1>What's your vibe?</h1><p class="lede">Drag to set it. You can change it anytime.</p>
+        <div class="slider"><div class="q">Who's coming? <span id="sv">${SOCIAL[si][1]}</span></div>
+          <input type="range" min="0" max="3" value="${si}" data-range="social">
+          <div class="lbl"><span>Solo</span><span>Crowd</span></div></div>
+        <div class="slider"><div class="q">Usual budget <span id="bv">${BUDGET[bi][1]}</span></div>
+          <input type="range" min="0" max="3" value="${bi}" data-range="budget">
+          <div class="lbl"><span>Free</span><span>Treat myself</span></div></div>`;
+    } },
+  { id: "where", save: ["home_neighborhood", "max_travel_minutes"], valid: () => !!p.home_neighborhood, view: () => `
+      <h1>Where do you usually start from?</h1><p class="lede">I measure distance in minutes, not miles.</p>
+      <div class="loc"><button class="btn" id="geo">📍 Use my location</button><span class="note" id="geonote"></span></div>
+      <div class="chips">${Object.keys(HOODS).map((h) => `<button class="chip ${p.home_neighborhood === h ? "on" : ""}" data-set="home_neighborhood" data-v="${h}">${h}</button>`).join("")}</div>
+      <div class="section-q">How far will you go?</div>
+      <div class="chips">${TRAVEL.map((m) => `<button class="chip ${p.max_travel_minutes === m ? "on" : ""}" data-set="max_travel_minutes" data-v="${m}" data-num>${m} min</button>`).join("")}</div>` },
+  { id: "when", save: ["availability"], valid: () => p.availability.length > 0, view: () => `
+      <h1>When are you usually free?</h1><p class="lede">Tap the times that work. I'll time suggestions and reminders around them.</p>
+      <div class="week"><span></span><span class="h">Weekdays</span><span class="h">Weekends</span>
+        ${[["☀️ Daytime", "weekday_mornings", "weekend_days"], ["🌙 Evenings", "weeknights", "weekend_nights"]].map(([l, a, b]) =>
+          `<span class="r">${l}</span>${[a, b].map((v) => `<button class="slot ${p.availability.includes(v) ? "on" : ""}" data-toggle="availability" data-v="${v}">${p.availability.includes(v) ? "✓" : ""}</button>`).join("")}`).join("")}
+      </div>` },
+  { id: "reveal", view: () => {
+      const [title, emoji, blurb] = persona();
+      const goals = p.goals.map((g) => GOALS.find(([v]) => v === g)?.[2]).filter(Boolean).join(", ");
+      return `<div class="persona"><div class="e">${emoji}</div><h2>${esc(p.name ? p.name + ", " : "")}${title}</h2><p>${blurb}</p></div>
+        <div class="facts">
+          <div class="fact"><small>Into</small><b>${esc(goals)}</b></div>
+          <div class="fact"><small>Loves</small><b>${esc(p.interests.slice(0, 4).join(", ") || "Trying new things")}</b></div>
+          <div class="fact"><small>Home base</small><b>${esc(p.home_neighborhood)} · ${p.max_travel_minutes} min</b></div>
+          <div class="fact"><small>Vibe</small><b>${esc(SOCIAL.find(([v]) => v === p.social)[1])} · ${esc(BUDGET.find(([v]) => v === p.budget)[1])}</b></div>
+        </div>
+        <div class="cta">
+          <button class="btn primary" data-cta="picks">Show my first picks</button>
+          <button class="btn" data-cta="watch">Keep an eye out for me every week</button>
+        </div>`;
+    } },
+];
+function persona() {
+  const top = p.goals[0];
+  const night = p.availability.some((a) => a.endsWith("nights"));
+  const map = {
+    date_night: ["the Romantic", "🌅", "Golden hours, good tables, and the kind of night you talk about later."],
+    give_back: ["the Good Neighbor", "🌱", "You make the city better and meet great people doing it."],
+    get_cultured: ["the Culture Hunter", "🎨", "Openings, screenings, and whatever the city is making right now."],
+    pure_fun: [night ? "the Night Owl" : "the Fun Seeker", "🎉", "If there's a good time happening, you want in."],
+    learn_skill: ["the Lifelong Learner", "🧠", "Always picking up something new: a class, a club, a craft."],
+    grow_professionally: ["the Connector", "💼", "The right room, the right people, the next opportunity."],
+    local_gems: ["the Local Insider", "☕", "You find the spots before everyone else does."],
+  };
+  return map[top] || ["the Explorer", "🧭", "Open to anything. Let's see what the city has."];
+}
+
+// ---- Rendering + flow -----------------------------------------------------------------------
+let step = 0;
+const $ = (id) => document.getElementById(id);
+function draw() {
+  const s = STEPS[step];
+  $("stage").innerHTML = s.view();
+  $("stage").style.animation = "none"; void $("stage").offsetWidth; $("stage").style.animation = "";
+  $("progress").style.width = `${(step / (STEPS.length - 1)) * 100}%`;
+  $("stepn").textContent = step < STEPS.length - 1 ? `${step + 1} of ${STEPS.length - 1}` : "Done";
+  $("back").style.visibility = step ? "visible" : "hidden";
+  $("foot").style.display = s.id === "reveal" ? "none" : "flex";
+  $("next").textContent = step === STEPS.length - 2 ? "See my profile" : "Next";
+  $("next").disabled = s.valid ? !s.valid() : false;
+  $("hint").style.visibility = step === 0 ? "visible" : "hidden";
+  $("live").style.display = s.id === "reveal" ? "none" : "";
+  live();
+}
+function live() {
+  const bits = [p.name && `name <b>${esc(p.name)}</b>`, p.goals.length && `goals <b>${p.goals.length}</b>`,
+    p.interests.length && `interests <b>${esc(p.interests.join(", "))}</b>`, p.home_neighborhood && `from <b>${esc(p.home_neighborhood)}</b>`]
+    .filter(Boolean);
+  $("live").innerHTML = bits.length ? "What I know so far: " + bits.join(" · ") : "";
+}
+async function persist(fields) {
+  const at = step + 1;
+  fields.forEach((f) => answered.add(f));
+  const args = Object.fromEntries(fields.map((f) => [f, p[f]]).filter(([, v]) => v !== "" && !(Array.isArray(v) && !v.length)));
+  if (!Object.keys(args).length) return;
+  try {
+    await saveProfile(args);
+    $("saved").classList.add("show"); setTimeout(() => $("saved").classList.remove("show"), 1200);
+  } catch {}
+  // Keep the model in the loop, so the person can switch to talking at any point.
+  const known = Object.fromEntries([...answered].map((f) => [f, p[f]]));
+  tellModel(`City Picks onboarding: step ${at} of ${STEPS.length - 1} done in the card. Already answered: ${JSON.stringify(known)}. Don't re-ask these.`).catch(() => {});
+}
+function addUnique(key, vals) { p[key] = [...new Set([...p[key], ...vals])]; }
+
+document.addEventListener("click", async (ev) => {
+  const t = ev.target.closest("button");
+  if (!t) return;
+  if (t.id === "fs") return goFullscreen().catch(() => {});
+  if (t.id === "back") { step = Math.max(0, step - 1); if (STEPS[step].id === "taste") pairIdx = 0; return draw(); }
+  if (t.id === "next") {
+    const s = STEPS[step];
+    if (s.id === "hello") p.name = $("name").value.trim();
+    if (s.id === "taste") addUnique("interests", ($("extra")?.value || "").split(",").map((x) => x.trim()).filter(Boolean));
+    if (s.save) persist(s.save);
+    step++; return draw();
+  }
+  if (t.dataset.set) {
+    p[t.dataset.set] = "num" in t.dataset ? +t.dataset.v : t.dataset.v;
+    if (t.dataset.set === "home_neighborhood") $("geonote") && ($("geonote").textContent = "");
+    return draw();
+  }
+  if (t.dataset.toggle) {
+    const k = t.dataset.toggle, v = t.dataset.v;
+    p[k] = p[k].includes(v) ? p[k].filter((x) => x !== v) : [...p[k], v];
+    return draw();
+  }
+  if (t.dataset.pair) {
+    if (t.dataset.pair !== "skip") {
+      const [, label, tags] = PAIRS[pairIdx][+t.dataset.pair];
+      pairsPicked.push(label);
+      addUnique("interests", tags.interests || []);
+    }
+    pairIdx++;
+    if (pairIdx === PAIRS.length) persist(["interests"]);
+    return draw();
+  }
+  if (t.id === "geo") {
+    const note = $("geonote");
+    if (!navigator.geolocation) { note.textContent = "Location isn't available here. Pick one below."; return; }
+    note.textContent = "Finding you…";
+    navigator.geolocation.getCurrentPosition((pos) => {
+      const { latitude: a, longitude: b } = pos.coords;
+      const [hood] = Object.entries(HOODS).sort(([, x], [, y]) => Math.hypot(x[0] - a, x[1] - b) - Math.hypot(y[0] - a, y[1] - b))[0];
+      p.home_neighborhood = hood; draw(); $("geonote").textContent = `Looks like you're near ${hood}.`;
+    }, () => { note.textContent = "No permission. Pick one below."; }, { timeout: 8000 });
+    return;
+  }
+  if (t.dataset.cta === "picks") {
+    t.disabled = true; t.textContent = "On it…";
+    say(`I just finished my City Picks profile. Show me my first picks${p.availability.some((a) => a.startsWith("weekend")) ? " for this weekend" : ""}.`).catch(() => {});
+  }
+  if (t.dataset.cta === "watch") {
+    t.disabled = true; t.textContent = "Asked ✓";
+    say("Keep an eye out for me: set up the City Picks routines (get_routines) if you can schedule tasks.").catch(() => {});
+  }
+});
+document.addEventListener("input", (ev) => {
+  const r = ev.target.closest("[data-range]");
+  if (!r) return;
+  if (r.dataset.range === "social") { p.social = SOCIAL[+r.value][0]; $("sv").textContent = SOCIAL[+r.value][1]; }
+  if (r.dataset.range === "budget") { p.budget = BUDGET[+r.value][0]; $("bv").textContent = BUDGET[+r.value][1]; }
+});
+
+// ---- Preview outside Claude: a fake host that logs what the card would send --------------------
+function previewHost(msg) {
+  const log = document.querySelector(".hostlog") || (() => {
+    const el = document.createElement("aside");
+    el.className = "hostlog";
+    el.innerHTML = "<h3>Host log (preview: what Claude would receive)</h3>";
+    document.querySelector(".layout").append(el);
+    return el;
+  })();
+  if (!msg.method?.startsWith("ui/notifications")) {
+    const line = document.createElement("div");
+    line.innerHTML = `<span class="m">${esc(msg.method)}</span>\n${esc(JSON.stringify(msg.params, null, 1)).slice(0, 600)}`;
+    log.append(line); log.scrollTop = log.scrollHeight;
+  }
+  if (msg.id != null) {
+    const result = msg.method === "ui/request-display-mode" ? { mode: msg.params.mode } : {};
+    setTimeout(() => window.dispatchEvent(new MessageEvent("message", { data: { jsonrpc: "2.0", id: msg.id, result } })), 60);
+  }
+}
+
+draw();
+if (IN_HOST) connect();
+</script>
+</body>
+</html>

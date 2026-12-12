@@ -16,6 +16,7 @@ Run:
   uv run frontend/claude-app/server.py --http     # http://127.0.0.1:8000/mcp (claude.ai / ChatGPT via a tunnel)
 """
 
+import base64
 import json
 import os
 import sys
@@ -24,7 +25,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
-from mcp.server.apps import Apps
+from mcp.server.apps import Apps, ResourcePermissions
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import CallToolResult, TextContent
@@ -36,6 +37,7 @@ load_dotenv(ROOT / ".env")
 CITY = "Miami"
 TZ = ZoneInfo("America/New_York")
 UI_URI = "ui://city-picks/cards.html"
+ONBOARDING_URI = "ui://city-picks/onboarding.html"
 # The data side drops real events here; until then we use the shared mock file.
 POOL_FILES = [ROOT / "shared" / "events.json", ROOT / "data" / "events.json", ROOT / "shared" / "sample_events.json"]
 if os.getenv("CITY_PICKS_POOL"):  # point at another events file (tests, demos)
@@ -43,6 +45,8 @@ if os.getenv("CITY_PICKS_POOL"):  # point at another events file (tests, demos)
 # One profile per user id. Without auth we serve a single local user (CITY_PICKS_USER).
 STATE_FILE = Path(os.getenv("CITY_PICKS_STATE", Path(__file__).parent / "state" / "users.json"))
 USER_ID = os.getenv("CITY_PICKS_USER", "me")
+# Pre-generated illustrations for cards without an image (data/fallback_images.py).
+FALLBACK_DIR = ROOT / "shared" / "fallback_images"
 
 GOALS = ["grow_professionally", "learn_skill", "pure_fun", "get_cultured", "date_night", "local_gems", "give_back"]
 BUDGETS = ["free", "under_25", "under_75", "any"]
@@ -103,6 +107,7 @@ class Event(BaseModel):
     title: str
     description: str | None = None
     goals: list[str] = []
+    format: list[str] = []  # taxonomy `format` values; picks the fallback image when there's no image_url
     start: str | None = None
     end: str | None = None
     recurring: str | None = None
@@ -182,7 +187,7 @@ def why_for(e: dict, p: dict) -> str:
     hits = [g.replace("_", " ") for g in e.get("goals", []) if g in p.get("goals", [])]
     parts = [f"Fits your {' + '.join(hits)} goal" if hits else "Something new to try"]
     hood = p.get("home_neighborhood", "")
-    if hood and (e.get("venue") or {}).get("neighborhood", "").lower() == hood.lower():
+    if hood and ((e.get("venue") or {}).get("neighborhood") or "").lower() == hood.lower():
         parts.append(f"right in {hood}")
     if (e.get("price") or {}).get("is_free"):
         parts.append("and it's free")
@@ -217,7 +222,7 @@ def rank(pool: list[dict], p: dict, u: dict, when: str) -> list[dict]:
         score += sum(learned.get(g, 0) for g in e.get("goals", []))
         score += sum(1 for i in interests if i in text)
         hood = p.get("home_neighborhood", "").lower()
-        score += 1 if hood and (e.get("venue") or {}).get("neighborhood", "").lower() == hood else 0
+        score += 1 if hood and ((e.get("venue") or {}).get("neighborhood") or "").lower() == hood else 0
         score += 0.5 if p.get("social") and e.get("social_level") == p["social"] else 0
         scored.append((score, e))
     return [dict(e, why=e.get("why") or why_for(e, p)) for _, e in sorted(scored, key=lambda x: -x[0])]
@@ -245,7 +250,37 @@ def ui_result(view: str, text: str, **data) -> CallToolResult:
     )
 
 
+_fallbacks: dict | None = None
+
+
+def fallback_image(e: dict) -> str | None:
+    """Data URI of the pre-generated image for this event: format first, then setting, then goal."""
+    global _fallbacks
+    if _fallbacks is None:
+        f = FALLBACK_DIR / "manifest.json"
+        _fallbacks = json.loads(f.read_text()) if f.exists() else {"priority": [], "images": {}}
+        _fallbacks["uris"] = {}
+    m = _fallbacks
+    name = None
+    for field in m["priority"]:
+        vals = e.get(field) or []
+        for v in [vals] if isinstance(vals, str) else vals:
+            if f"{field}:{v}" in m["images"]:
+                name = m["images"][f"{field}:{v}"]
+                break
+        if name:
+            break
+    name = name or m["images"].get("default:default")
+    if not name:
+        return None
+    if name not in m["uris"]:
+        svg = (FALLBACK_DIR / name).read_bytes()
+        m["uris"][name] = "data:image/svg+xml;base64," + base64.b64encode(svg).decode()
+    return m["uris"][name]
+
+
 def cards_result(events: list[dict], heading: str, subheading: str) -> CallToolResult:
+    events = [dict(e, fallback_image=fallback_image(e)) for e in events]
     lines = [f"- [{e.get('id')}] {e['title']} ({(e.get('venue') or {}).get('neighborhood') or CITY})" for e in events]
     text = f"{heading}: showing {len(events)} cards to the user.\n" + "\n".join(lines)
     return ui_result("cards", text, heading=heading, subheading=subheading, events=events)
@@ -258,6 +293,13 @@ apps.add_html_resource(
     (Path(__file__).parent / "cards.html").read_text(),
     title="City Picks",
     prefers_border=False,
+)
+apps.add_html_resource(
+    ONBOARDING_URI,
+    (Path(__file__).parent / "onboarding.html").read_text(),
+    title="Get to know you",
+    prefers_border=False,
+    permissions=ResourcePermissions(geolocation={}),  # "Use my location"; hosts may decline
 )
 
 # Plain tools and prompts are collected here and registered on the server at the bottom, after every
@@ -291,7 +333,7 @@ def get_profile() -> dict:
 
 
 @apps.tool(
-    resource_uri=UI_URI,
+    resource_uri=ONBOARDING_URI,
     name="start_onboarding",
     description="Start getting to know the person. Shows an onboarding form card and returns the questions. "
     "In voice mode, ask them aloud one at a time instead and call save_profile with the answers.",

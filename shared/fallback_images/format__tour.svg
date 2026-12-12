@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="236" viewBox="0 0 528 236">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbd9a8"/>
+      <stop offset="1" stop-color="#fff4e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="528" height="236" fill="url(#sky)"/>
+  <circle cx="400" cy="70" r="34" fill="#f2a541"/>
+  <!-- background buildings -->
+  <g opacity="0.9">
+    <rect x="96" y="96" width="60" height="80" rx="4" fill="#8fd0d8"/>
+    <rect x="104" y="108" width="12" height="16" rx="2" fill="#fff4e0"/>
+    <rect x="136" y="108" width="12" height="16" rx="2" fill="#fff4e0"/>
+    <rect x="104" y="134" width="12" height="16" rx="2" fill="#fff4e0"/>
+    <rect x="136" y="134" width="12" height="16" rx="2" fill="#fff4e0"/>
+    <rect x="96" y="90" width="60" height="8" rx="3" fill="#1b9aaa"/>
+    <rect x="360" y="108" width="74" height="68" rx="4" fill="#f6b8a6"/>
+    <rect x="360" y="102" width="74" height="8" rx="3" fill="#e4572e"/>
+    <rect x="370" y="120" width="54" height="5" rx="2" fill="#fff4e0"/>
+    <rect x="370" y="134" width="54" height="5" rx="2" fill="#fff4e0"/>
+    <rect x="370" y="148" width="54" height="5" rx="2" fill="#fff4e0"/>
+  </g>
+  <!-- palms -->
+  <g>
+    <path d="M78 196 Q84 140 74 96" stroke="#9a6a3a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M74 96 Q52 84 34 96 Q54 90 74 100Z" fill="#2f8f5b"/>
+    <path d="M74 96 Q96 82 116 92 Q94 90 76 100Z" fill="#2f8f5b"/>
+    <path d="M74 96 Q66 74 48 70 Q64 82 72 100Z" fill="#3fa56b"/>
+    <path d="M74 96 Q86 74 104 72 Q88 84 76 100Z" fill="#3fa56b"/>
+    <path d="M452 196 Q446 146 458 106" stroke="#9a6a3a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M458 106 Q436 94 418 104 Q438 100 458 110Z" fill="#2f8f5b"/>
+    <path d="M458 106 Q480 94 498 104 Q478 100 460 110Z" fill="#2f8f5b"/>
+    <path d="M458 106 Q450 86 432 82 Q448 94 456 110Z" fill="#3fa56b"/>
+    <path d="M458 106 Q470 86 488 84 Q472 96 460 110Z" fill="#3fa56b"/>
+  </g>
+  <!-- ground & path -->
+  <rect x="0" y="176" width="528" height="60" fill="#2f8f5b"/>
+  <path d="M0 196 Q264 172 528 196 L528 236 L0 236Z" fill="#f7d9a6"/>
+  <ellipse cx="260" cy="200" rx="130" ry="6" fill="#1d2b53" opacity="0.12"/>
+  <!-- flag -->
+  <line x1="344" y1="44" x2="344" y2="120" stroke="#1d2b53" stroke-width="3" stroke-linecap="round"/>
+  <path d="M345 44 L380 54 L345 66Z" fill="#e4572e"/>
+  <!-- guide -->
+  <g>
+    <rect x="312" y="150" width="9" height="46" rx="4" fill="#1d2b53"/>
+    <rect x="326" y="150" width="9" height="46" rx="4" fill="#1d2b53"/>
+    <path d="M308 112 Q323 102 338 112 L340 156 L306 156Z" fill="#f2a541"/>
+    <path d="M334 112 L344 96" stroke="#f2a541" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="344" cy="95" r="5" fill="#b86a3c"/>
+    <circle cx="323" cy="94" r="11" fill="#b86a3c"/>
+    <path d="M308 90 Q323 76 338 90Z" fill="#fff4e0"/>
+    <rect x="304" y="88" width="38" height="4" rx="2" fill="#fff4e0"/>
+  </g>
+  <!-- follower 1 with camera -->
+  <g>
+    <rect x="262" y="158" width="8" height="38" rx="4" fill="#1d2b53"/>
+    <rect x="275" y="158" width="8" height="38" rx="4" fill="#1d2b53"/>
+    <path d="M258 124 Q272 116 286 124 L288 162 L256 162Z" fill="#1b9aaa"/>
+    <rect x="270" y="136" width="14" height="10" rx="2" fill="#1d2b53"/>
+    <circle cx="277" cy="141" r="3" fill="#fff4e0"/>
+    <circle cx="272" cy="108" r="10" fill="#e8a77b"/>
+    <path d="M262 104 Q272 92 282 104Z" fill="#1d2b53"/>
+  </g>
+  <!-- follower 2 -->
+  <g>
+    <rect x="215" y="160" width="8" height="36" rx="4" fill="#e4572e"/>
+    <rect x="228" y="160" width="8" height="36" rx="4" fill="#e4572e"/>
+    <path d="M211 128 Q225 120 239 128 L241 164 L209 164Z" fill="#fff4e0"/>
+    <path d="M220 124 L232 124 L236 160 L216 160Z" fill="#f2a541" opacity="0.5"/>
+    <circle cx="225" cy="112" r="10" fill="#7a4a2e"/>
+    <path d="M214 112 Q214 96 228 98 Q238 100 236 116 L234 124 Q230 110 222 108Z" fill="#1d2b53"/>
+  </g>
+  <!-- follower 3 -->
+  <g>
+    <rect x="171" y="162" width="8" height="34" rx="4" fill="#1d2b53"/>
+    <rect x="183" y="162" width="8" height="34" rx="4" fill="#1d2b53"/>
+    <path d="M167 132 Q181 124 195 132 L197 166 L165 166Z" fill="#2f8f5b"/>
+    <circle cx="181" cy="117" r="10" fill="#f0c49a"/>
+    <ellipse cx="181" cy="110" rx="16" ry="3" fill="#e4572e"/>
+    <path d="M172 110 Q181 98 190 110Z" fill="#e4572e"/>
+  </g>
+</svg>

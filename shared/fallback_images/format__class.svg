@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="236" viewBox="0 0 528 236">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4e0"/>
+      <stop offset="1" stop-color="#fbd9a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="528" height="236" fill="url(#bg)"/>
+  <circle cx="440" cy="58" r="30" fill="#f2a541" opacity="0.35"/>
+  <!-- palm accents -->
+  <path d="M0 40 Q40 20 70 50 Q35 40 0 60 Z" fill="#2f8f5b" opacity="0.8"/>
+  <path d="M0 70 Q30 60 55 85 Q25 78 0 90 Z" fill="#2f8f5b" opacity="0.6"/>
+  <path d="M528 120 Q490 100 462 128 Q495 118 528 140 Z" fill="#2f8f5b" opacity="0.7"/>
+  <!-- floor -->
+  <rect x="0" y="190" width="528" height="46" fill="#f6c27e"/>
+  <rect x="0" y="190" width="528" height="4" fill="#e9a55a"/>
+  <!-- board legs -->
+  <line x1="222" y1="138" x2="210" y2="194" stroke="#1d2b53" stroke-width="5" stroke-linecap="round"/>
+  <line x1="348" y1="138" x2="360" y2="194" stroke="#1d2b53" stroke-width="5" stroke-linecap="round"/>
+  <!-- board -->
+  <rect x="198" y="38" width="174" height="104" rx="6" fill="#f2a541"/>
+  <rect x="204" y="44" width="162" height="92" rx="4" fill="#1d2b53"/>
+  <circle cx="242" cy="78" r="16" fill="none" stroke="#f2a541" stroke-width="3"/>
+  <path d="M276 96 L296 60 L316 96 Z" fill="none" stroke="#e4572e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M222 116 Q236 106 250 116 T278 116 T306 116 T334 116" fill="none" stroke="#1b9aaa" stroke-width="3" stroke-linecap="round"/>
+  <path d="M334 96 L334 64 M334 64 Q322 58 316 66 M334 64 Q346 56 352 66 M334 64 Q328 52 320 54 M334 64 Q342 50 350 54" fill="none" stroke="#2f8f5b" stroke-width="3" stroke-linecap="round"/>
+  <!-- instructor -->
+  <rect x="146" y="148" width="10" height="44" rx="4" fill="#1d2b53"/>
+  <rect x="164" y="148" width="10" height="44" rx="4" fill="#1d2b53"/>
+  <path d="M145 88 Q160 80 175 88 L184 152 L136 152 Z" fill="#e4572e"/>
+  <path d="M170 92 L204 76" stroke="#c9773a" stroke-width="7" stroke-linecap="round"/>
+  <line x1="204" y1="76" x2="222" y2="68" stroke="#fff4e0" stroke-width="3" stroke-linecap="round"/>
+  <path d="M148 94 L142 124" stroke="#c9773a" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="160" cy="68" r="14" fill="#c9773a"/>
+  <path d="M146 66 Q148 50 162 52 Q176 54 175 68 Q168 58 146 66 Z" fill="#1d2b53"/>
+  <!-- students (backs) -->
+  <rect x="220" y="204" width="210" height="8" rx="4" fill="#1d2b53" opacity="0.85"/>
+  <path d="M232 212 Q232 174 250 174 Q268 174 268 212 Z" fill="#1b9aaa"/>
+  <circle cx="250" cy="160" r="13" fill="#a0612e"/>
+  <path d="M237 158 Q240 145 252 146 Q265 148 263 160 Q250 152 237 158 Z" fill="#1d2b53"/>
+  <path d="M312 212 Q312 176 330 176 Q348 176 348 212 Z" fill="#2f8f5b"/>
+  <circle cx="330" cy="162" r="13" fill="#d98a4a"/>
+  <path d="M316 164 Q314 146 330 148 Q346 146 344 164 L340 170 Q342 156 330 154 Q318 156 320 170 Z" fill="#e4572e"/>
+  <path d="M392 212 Q392 178 410 178 Q428 178 428 212 Z" fill="#f2a541"/>
+  <circle cx="410" cy="164" r="13" fill="#7a4a26"/>
+  <circle cx="410" cy="152" r="8" fill="#1d2b53"/>
+  <path d="M397 162 Q400 150 410 150 Q421 150 423 162 Q410 156 397 162 Z" fill="#1d2b53"/>
+</svg>
