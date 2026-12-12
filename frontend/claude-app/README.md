@@ -6,7 +6,7 @@ An [MCP App](https://modelcontextprotocol.io/extensions/apps): an MCP server who
 |---|---|
 | `server.py` | The MCP server. Tools + the `ui://city-picks/cards.html` resource |
 | `cards.html` | The card UI. Gets tool results from Claude, sends button taps back as chat messages |
-| `onboarding.html` | The first-run card: six steps (name, goals, this-or-that, vibe sliders, neighborhood with optional location, a free-time grid) and a profile reveal. Saves each step with `save_profile` and keeps the model updated, so the person can switch to talking at any point |
+| `onboarding.html` | The first-run card, in the same brand as the cards: five steps (name and language, goals, this-or-that, budget/times/company, neighborhood and travel time) and a profile summary where each answer can be edited. Returning people land on the summary. Saves each step with `save_profile` and keeps the model updated, so the person can switch to talking at any point |
 
 ## How it works
 
@@ -74,4 +74,4 @@ python3 -m http.server 8765   # run this from the repo root
 open http://localhost:8765/frontend/claude-app/cards.html
 ```
 
-When the page isn't inside Claude, it renders `shared/sample_events.json`. Add `?data=real` to render Sondra's `shared/events.json` instead, and `?view=onboarding` or `?view=update` to see the other screens. Open `onboarding.html` directly to step through the first-run flow; a side panel shows every message the card would send to Claude.
+When the page isn't inside Claude, it renders `shared/sample_events.json`. Add `?data=real` to render Sondra's `shared/events.json` instead, and `?view=onboarding` or `?view=update` to see the other screens. Open `onboarding.html` directly to step through the first-run flow; a side panel shows every message the card would send to Claude. Add `?returning` to see the summary a returning person gets, `?lang=es` to start in Spanish, or `?fail` to see what happens when a save fails.
