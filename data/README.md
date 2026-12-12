@@ -21,6 +21,7 @@ Output must match [`../shared/CONTRACT.md`](../shared/CONTRACT.md). The frontend
 uv run data/collect.py      # 1. ~61 Tavily searches -> data/raw/<time>/ (about 1 min, ~61 credits)
 uv run data/extract.py      # 2. Claude reads the top 200 pages -> shared/events.json (about 3 min)
 uv run data/enrich.py       # 3. fills missing time/place/price from full pages (about 1 min)
+uv run data/images.py       # 3b. preview images from each event's own page (about 20 s, no credits)
 uv run data/recommend.py --demo    # 4. watch the feed adapt for two made-up users
 uv run data/recommend.py --serve   #    or run the API for the frontend on :8787
 ```
