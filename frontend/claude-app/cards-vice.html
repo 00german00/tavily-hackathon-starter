@@ -59,6 +59,8 @@
   .btn.book.done { background: var(--teal); }
   .btn:disabled { opacity: .55; cursor: default; }
   .empty { padding: 8px 16px; font-size: 13px; color: var(--muted); }
+  .setup { margin: 0 16px; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; display: flex; flex-direction: column; gap: 10px; max-width: 420px; }
+  .setup .btn { flex: none; }
   .hint { padding: 4px 16px 0; font-size: 11.5px; color: var(--faint); }
 
   /* Detail view (tap a card) */
@@ -123,7 +125,7 @@ window.addEventListener("message", (e) => {
     m.error ? p.reject(m.error) : p.resolve(m.result);
     return;
   }
-  if (m.method === "ui/notifications/tool-result") render(m.params?.structuredContent);
+  if (m.method === "ui/notifications/tool-result") render(withPhotos(m.params));
   else if (m.method === "ui/resource-teardown") window.parent.postMessage({ jsonrpc: "2.0", id: m.id, result: {} }, "*");
 });
 
@@ -185,6 +187,13 @@ function ago(iso) {
   return h < 1 ? "checked just now" : h < 48 ? `checked ${h}h ago` : `checked ${Math.round(h / 24)}d ago`;
 }
 // Real photo first; if it's missing or blocked, the pre-generated illustration.
+// Photos from sites Claude doesn't allow arrive inlined in _meta (kept out of the model's context), by card position.
+function withPhotos(result) {
+  const data = result?.structuredContent;
+  const photos = result?._meta?.["dale/images"] || {};
+  (data?.events || []).forEach((e, i) => { if (photos[i]) e.image_url = photos[i]; });
+  return data;
+}
 function img(e) {
   const fb = e.fallback_image ? esc(e.fallback_image) : "";
   const src = e.image_url ? esc(e.image_url) : fb;
@@ -213,7 +222,23 @@ function render(data) {
   if (!data) return;
   lastData = data;
   if (data.view === "update") return renderUpdate(data);
+  if (data.view === "onboarding") return renderNeedProfile();
   renderCards(data);
+}
+
+// No profile yet: recommend_things_to_do can't rank anything, so point at the onboarding card.
+function renderNeedProfile() {
+  $("sub").textContent = "";
+  app.innerHTML = `<div class="setup">
+      <p class="title">First, let's get to know you</p>
+      <p class="why">Five quick steps (or just tell me in the chat) and your picks will fit you.</p>
+      <button class="btn book" data-setup>Set up my profile</button>
+    </div>`;
+  app.querySelector("[data-setup]").onclick = (ev) => {
+    ev.currentTarget.disabled = true;
+    ev.currentTarget.textContent = "Asked ✓";
+    say("Let's set up my City Picks profile first (start_onboarding).");
+  };
 }
 
 // ---- Cards --------------------------------------------------------------------
