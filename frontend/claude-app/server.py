@@ -184,21 +184,60 @@ def find_event(event_id: str, u: dict) -> dict | None:
     return u["live_events"].get(event_id) or (u["watching"].get(event_id) or {}).get("event")
 
 
-def in_window(e: dict, when: str) -> bool:
-    if when == "any" or not e.get("start"):
-        return True  # places and recurring spots are always available
-    start = datetime.fromisoformat(e["start"])
+def date_only(value: str | None) -> bool:
+    """A start at midnight means the date is known but the time isn't."""
+    return bool(value) and "T00:00:00" in value
+
+
+def window(when: str) -> tuple[datetime, datetime] | None:
+    """Start and end of a time window, in Miami time. None means no limit."""
+    t = now()
+    day_end = t.replace(hour=23, minute=59, second=59)
     if when == "tonight":
-        return start.date() == now().date()
+        return t, day_end
     if when == "this_weekend":
-        sat = (now() + timedelta(days=(5 - now().weekday()) % 7)).date()
-        return sat - timedelta(days=1) <= start.date() <= sat + timedelta(days=1)
-    return start >= now() - timedelta(hours=2)  # "upcoming"
+        if t.weekday() >= 4:  # Friday to Sunday: the weekend we're in
+            friday = t - timedelta(days=t.weekday() - 4)
+        else:
+            friday = t + timedelta(days=4 - t.weekday())
+        sunday_end = (friday + timedelta(days=2)).replace(hour=23, minute=59, second=59)
+        return max(t, friday.replace(hour=17, minute=0, second=0)), sunday_end
+    return None  # upcoming / any
+
+
+def ends_at(e: dict) -> datetime | None:
+    """When an event or ongoing item is over. None: never (places)."""
+    if e.get("kind") == "ongoing":
+        until = e.get("available_until")
+        return datetime.fromisoformat(until[:10]).replace(hour=23, minute=59, tzinfo=TZ) if until else None
+    if e.get("end"):
+        return datetime.fromisoformat(e["end"])
+    if not e.get("start"):
+        return None
+    start = datetime.fromisoformat(e["start"])
+    if date_only(e["start"]):
+        return start.replace(hour=23, minute=59)  # time unknown: keep it all day
+    return start + timedelta(hours=3)  # no end time: assume about 3 hours
+
+
+def in_window(e: dict, when: str) -> bool:
+    w = window(when)
+    if w is None or e.get("kind") == "place":
+        return True  # places and recurring spots are always available
+    lo, hi = w
+    if e.get("kind") == "ongoing":  # runs for weeks: overlaps the window?
+        frm, end = e.get("available_from"), ends_at(e)
+        starts = datetime.fromisoformat(frm[:10]).replace(tzinfo=TZ) if frm else lo
+        return starts <= hi and (end is None or end >= lo)
+    if not e.get("start"):
+        return True
+    start, end = datetime.fromisoformat(e["start"]), ends_at(e)
+    return start <= hi and (end or start) >= lo  # happening at some point in the window
 
 
 def is_over(e: dict) -> bool:
-    end = e.get("end") or e.get("start")
-    return bool(end) and datetime.fromisoformat(end) < now()
+    end = ends_at(e)
+    return end is not None and end < now()
 
 
 def is_free(e: dict) -> bool:
@@ -244,7 +283,7 @@ def rank(pool: list[dict], p: dict, u: dict, when: str) -> list[dict]:
     interests = [i.lower() for i in p.get("interests", [])]
     scored = []
     for e in pool:
-        if e.get("id") in passed | going or e.get("status") == "cancelled" or not in_window(e, when) or is_over(e):
+        if e.get("id") in passed | going or e.get("status") in ("cancelled", "sold_out") or not in_window(e, when) or is_over(e):
             continue
         if lowest_price(e) > cap or (cap == 0 and not is_free(e)):  # "free" means known to be free
             continue
