@@ -37,7 +37,7 @@ CITY = "Miami"
 TZ = ZoneInfo("America/New_York")
 UI_URI = "ui://city-picks/cards.html"
 # The data side drops real events here; until then we use the shared mock file.
-POOL_FILES = [ROOT / "data" / "events.json", ROOT / "shared" / "sample_events.json"]
+POOL_FILES = [ROOT / "shared" / "events.json", ROOT / "data" / "events.json", ROOT / "shared" / "sample_events.json"]
 if os.getenv("CITY_PICKS_POOL"):  # point at another events file (tests, demos)
     POOL_FILES.insert(0, Path(os.environ["CITY_PICKS_POOL"]))
 # One profile per user id. Without auth we serve a single local user (CITY_PICKS_USER).
