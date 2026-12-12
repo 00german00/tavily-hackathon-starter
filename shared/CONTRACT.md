@@ -77,10 +77,12 @@ Full value lists: [`taxonomy.json`](taxonomy.json).
 |---|---|---|
 | `organizer` | one | local_independent · chain · nonprofit · city_government · major_promoter |
 | `business` | object \| null | `{ name, website }` |
-| `status` | enum | scheduled · changed · sold_out · cancelled |
+| `status` | enum | scheduled · changed · sold_out · cancelled. Kept current by `data/monitor.py` |
 | `confidence` | one | high (official page) · medium (listing/article) · low (social post, unclear details) |
-| `source` | object | `{ name, url, last_checked }` |
-| `image_url` | string \| null | Preview image from the event's own page. Null: show a placeholder by `format` |
+| `source` | object | `{ name, url, last_checked }`. `last_checked`: the last time the page was read (monitor) |
+| `image_url` | string \| null | An https image that loads. Null: show a placeholder by `format` |
+| `image_source` | enum \| null | event_page · performer · venue_site · performer_commons · venue_commons |
+| `image_credit` | string \| null | For Wikimedia Commons photos: the file page with the license. Show "Photo: Wikimedia Commons" linked here |
 | `showtimes` | string[] | Optional. The same show at several times on one day (ISO 8601). `start` is the first |
 | `flags` | string[] | Data gaps found by `data/check.py`: `no_venue`, `no_neighborhood`, `no_signup_link`, `no_end_date`, `low_confidence` |
 | `image_expires` | boolean | true for Instagram/Facebook images (links stop working after about a day) |
