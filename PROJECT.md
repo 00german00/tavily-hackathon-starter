@@ -76,6 +76,11 @@ We work in parallel and merge through pull requests.
 - [ ] As a business, I receive ratings and reviews from people who actually attended.
 - [ ] Later: as a business, I can add or update my own events.
 
+### Next (after the hackathon demo)
+- [ ] "Save for later" swipe for `ongoing` items (movies, exhibitions), with a reminder before they end.
+- [ ] Timeliness boosts in ranking: opening weekend, one time only, last chance.
+- [ ] Search for new movie releases and special screenings.
+
 ### Later / TBD
 - [ ] A personal agent that plans for you ("plan my Saturday", "find a date night under $80").
 - [ ] Going with friends or meeting others who are going.
