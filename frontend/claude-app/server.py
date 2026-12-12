@@ -25,7 +25,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
-from mcp.server.apps import Apps, ResourcePermissions
+from mcp.server.apps import Apps, ResourceCsp, ResourcePermissions
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import CallToolResult, TextContent
@@ -35,6 +35,10 @@ ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
 
 CITY = "Miami"
+# Phrases that should make the host reach for City Picks. They go into tool descriptions, which is what
+# the model (and lazy tool search) matches against.
+TRIGGERS = ("what should I do, things to do, plans for tonight or the weekend, I'm bored, date night, "
+            "meet people, make friends, volunteer or give back, concerts, shows, food, events near me")
 TZ = ZoneInfo("America/New_York")
 UI_URI = "ui://city-picks/cards.html"
 ONBOARDING_URI = "ui://city-picks/onboarding.html"
@@ -288,11 +292,13 @@ def cards_result(events: list[dict], heading: str, subheading: str) -> CallToolR
 
 # ---- Server -----------------------------------------------------------------
 apps = Apps()
+# Card design: the "Miami Vice" brand by default; CITY_PICKS_CARDS=cards.html for the plain one.
 apps.add_html_resource(
     UI_URI,
-    (Path(__file__).parent / "cards.html").read_text(),
-    title="City Picks",
+    (Path(__file__).parent / os.getenv("CITY_PICKS_CARDS", "cards-vice.html")).read_text(),
+    title="Date Your City",
     prefers_border=False,
+    csp=ResourceCsp(resource_domains=["https://fonts.googleapis.com", "https://fonts.gstatic.com"]),
 )
 apps.add_html_resource(
     ONBOARDING_URI,
@@ -317,8 +323,8 @@ def prompt(**kw):
 
 
 # 1. Get to know you ----------------------------------------------------------
-@tool(description="Get this person's saved profile, whether onboarding is done, and a summary of their activity. "
-          "Call this first in any conversation about things to do.")
+@tool(description=f"City Picks ({CITY}): get this person's saved profile, whether onboarding is done, and their "
+          f"activity. Call this first whenever they ask about going out or free time: {TRIGGERS}.")
 def get_profile() -> dict:
     u = load_state()
     p = u["profile"]
@@ -380,7 +386,8 @@ def save_profile(
     resource_uri=UI_URI,
     name="recommend_things_to_do",
     description=f"Recommend things to do in {CITY} for this person, ranked with their profile and past swipes and "
-    "ratings, shown as swipeable cards. when: tonight | this_weekend | upcoming | any. "
+    f"ratings, shown as swipeable cards. Use for any ask like: {TRIGGERS}. "
+    "when: tonight | this_weekend | upcoming | any. "
     "goals/budget override the profile for this request only.",
 )
 def recommend_things_to_do(
@@ -423,7 +430,9 @@ def show_event_cards(events: list[Event], heading: str = "Picks for you", subhea
     return cards_result(out, heading, subheading or f"{len(out)} live finds")
 
 
-@tool(description=f"Search the web for current events, places and businesses in {CITY} (Tavily).")
+@tool(description=f"Search the web for current events, places and businesses in {CITY} (Tavily). Use when "
+          "the person wants something specific or recent that recommend_things_to_do doesn't cover, then show "
+          "the results with show_event_cards.")
 def search_city(query: str, max_results: int = 6) -> list[dict]:
     key = os.getenv("TAVILY_API_KEY")
     if not key:
@@ -598,6 +607,7 @@ mcp = MCPServer(
     "city-picks",
     instructions=(
         f"City Picks helps people date their city ({CITY}): it learns who they are, then suggests things to do.\n"
+        f"Use it whenever someone talks about free time or going out ({TRIGGERS}), even if they don't name it.\n"
         "1. At the start of a conversation about plans or things to do, call get_profile.\n"
         "2. If onboarding_complete is false, get to know them first: call start_onboarding. It shows a form card. "
         "In voice mode, or if they prefer talking, ask its questions one at a time, conversationally, and call "
@@ -620,8 +630,12 @@ for _fn, _kw in _prompts:
 if __name__ == "__main__":
     if "--http" in sys.argv:
         # Add your tunnel hostname (e.g. abc.trycloudflare.com) to MCP_ALLOWED_HOSTS.
+        # MCP_ALLOWED_HOSTS=* accepts any Host header: for tunnels whose hostname rotates (dev only).
         extra = [h for h in os.getenv("MCP_ALLOWED_HOSTS", "").split(",") if h]
-        security = TransportSecuritySettings(allowed_hosts=["127.0.0.1:*", "localhost:*", *extra])
+        security = TransportSecuritySettings(
+            enable_dns_rebinding_protection="*" not in extra,
+            allowed_hosts=["127.0.0.1:*", "localhost:*", *extra],
+        )
         mcp.run("streamable-http", host="127.0.0.1", port=int(os.getenv("PORT", 8000)), transport_security=security)
     else:
         mcp.run()

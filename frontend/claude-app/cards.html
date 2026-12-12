@@ -210,7 +210,11 @@ function cardHtml(e, i) {
   const [icon, color] = GOAL[e.goals?.[0]] || ["📍", "#e4572e"];
   const [ptxt, pcls] = price(e.price);
   const status = e.status && e.status !== "scheduled" ? `<span class="badge status ${esc(e.status)}">${esc(e.status.replace("_", " "))}</span>` : "";
-  const img = e.image_url ? `<img src="${esc(e.image_url)}" alt="" onerror="this.remove()">` : "";
+  // Real image first; if it's missing or fails to load, the pre-generated one for its format/setting/goal.
+  const fb = e.fallback_image ? esc(e.fallback_image) : "";
+  const src = e.image_url ? esc(e.image_url) : fb;
+  const onerr = e.image_url && fb ? `this.onerror=()=>this.remove();this.src='${fb}'` : "this.remove()";
+  const img = src ? `<img src="${src}" alt="" onerror="${onerr}">` : "";
   return `<article class="card" data-i="${i}">
     <div class="hero" style="background:linear-gradient(135deg, ${color}, color-mix(in srgb, ${color} 55%, #000))">${icon}${img}
       <span class="badge">${e.kind === "place" ? "Place" : "Event"}</span>${status}</div>
