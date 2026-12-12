@@ -22,6 +22,7 @@ import os
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
@@ -357,6 +358,20 @@ def cards_result(events: list[dict], heading: str, subheading: str) -> CallToolR
 
 
 # ---- Server -----------------------------------------------------------------
+FONT_DOMAINS = ["https://fonts.googleapis.com", "https://fonts.gstatic.com"]
+
+
+def image_domains() -> list[str]:
+    """Hosts of the event photos. Claude only loads images from domains the card declares,
+    so every photo host in the pool has to be listed. Read at startup: restart after new data."""
+    origins = set()
+    for e in load_pool():
+        parts = urlsplit(e.get("image_url") or "")
+        if parts.scheme == "https" and parts.netloc:
+            origins.add(f"https://{parts.netloc}")
+    return sorted(origins)
+
+
 apps = Apps()
 # Card design: the "Miami Vice" brand by default; CITY_PICKS_CARDS=cards.html for the plain one.
 apps.add_html_resource(
@@ -364,7 +379,7 @@ apps.add_html_resource(
     (Path(__file__).parent / os.getenv("CITY_PICKS_CARDS", "cards-vice.html")).read_text(),
     title="Date Your City",
     prefers_border=False,
-    csp=ResourceCsp(resource_domains=["https://fonts.googleapis.com", "https://fonts.gstatic.com"]),
+    csp=ResourceCsp(resource_domains=FONT_DOMAINS + image_domains()),
 )
 apps.add_html_resource(
     ONBOARDING_URI,
