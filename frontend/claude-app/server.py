@@ -585,8 +585,10 @@ def record_swipe(event_id: str, action: str) -> dict:
     save_state(u)
     out = {"ok": True, "event_id": event_id, "action": action}
     if action == "going" and e:
-        out["next"] = (f"Watching '{e['title']}' for changes. Offer to add it to their calendar and to set a reminder "
-                       "if this assistant can.")
+        out["next"] = (f"Watching '{e['title']}' for changes. If they asked you to book it, do the booking for them "
+                       f"in a browser if you can ({(e.get('signup') or {}).get('url') or 'find the booking page'}), "
+                       "confirming before paying. Offer to add it to their calendar and to set a reminder if this "
+                       "assistant can.")
     return out
 
 
@@ -738,6 +740,10 @@ mcp = MCPServer(
         "3. Then call recommend_things_to_do. If the pool is thin or they want something specific, use search_city "
         "and show the results with show_event_cards. Always show options as cards, not long text lists.\n"
         "4. When they say they're going, interested, or not interested, call record_swipe. Card buttons already do this.\n"
+        "   When they ask you to book (the card's Book it / Get tickets / RSVP button sends that message), do the booking "
+        "for them instead of handing them the link: if you can use a browser (e.g. Claude in Chrome or computer use), "
+        "open the booking page, fill it in from their profile, and stop to confirm with them before paying or "
+        "entering payment details. Only if you can't act in a browser, give them the link and the exact steps.\n"
         "5. After onboarding, offer to keep watching for them: call get_routines and, if this assistant can schedule "
         "tasks or reminders, set those routines up with the given prompts. Scheduled runs should call check_for_updates.\n"
         "6. After an event, ask how it was and call record_feedback."

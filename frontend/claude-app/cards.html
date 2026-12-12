@@ -375,8 +375,10 @@ document.addEventListener("click", (ev) => {
   if (act === "go") {
     card.classList.add("going"); btn.textContent = "Going ✓"; btn.disabled = true;
     callTool("record_swipe", { event_id: e.id, action: "going" });
-    if (e.signup?.url) openLink(e.signup.url);
-    say(`I'm going to "${e.title}" (${when(e)}, ${where}). Add it to my calendar or set a reminder if you can.`);
+    const details = [when(e), where, price(e)[0]].filter(Boolean).join(", ");
+    say(e.signup?.type === "walk_in" || !e.signup?.url
+      ? `I'm going to "${e.title}" (${details}). Find out if I need to book or can just show up, then add it to my calendar or set a reminder if you can.`
+      : `Book "${e.title}" for me (${details}). ${e.signup.type === "rsvp" ? "RSVP" : "Booking"} page: ${e.signup.url}. Do it for me if you can use a browser, and check with me before paying. Then add it to my calendar or set a reminder if you can.`);
   }
 });
 
