@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Dale</title>
+  <defs>
+    <linearGradient id="head" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF2E88"/><stop offset="1" stop-color="#FFA23A"/>
+    </linearGradient>
+    <filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
+    <filter id="sparkglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0E0721"/>
+  <circle cx="246" cy="274" r="150" fill="#FF2E88" opacity="0.35" filter="url(#halo)"/>
+  <circle cx="246" cy="274" r="146" fill="url(#head)"/>
+  <!-- Spark in place of the hat: the AI touch -->
+  <g transform="translate(382 128)">
+    <path d="M0 -62 C6 -18 18 -6 62 0 C18 6 6 18 0 62 C-6 18 -18 6 -62 0 C-18 -6 -6 -18 0 -62 Z" fill="#00E5D0" opacity="0.55" filter="url(#sparkglow)"/>
+    <path d="M0 -62 C6 -18 18 -6 62 0 C18 6 6 18 0 62 C-6 18 -18 6 -62 0 C-18 -6 -6 -18 0 -62 Z" fill="#00E5D0"/>
+  </g>
+  <path transform="translate(436 206)" d="M0 -20 C2 -6 6 -2 20 0 C6 2 2 6 0 20 C-2 6 -6 2 -20 0 C-6 -2 -2 -6 0 -20 Z" fill="#00E5D0" opacity="0.8"/>
+  <!-- Happy eyes and smile -->
+  <g fill="none" stroke="#0E0721" stroke-width="16" stroke-linecap="round">
+    <path d="M180 270 Q201 244 222 270"/>
+    <path d="M270 270 Q291 244 312 270"/>
+    <path d="M196 320 Q246 360 296 320"/>
+  </g>
+</svg>
