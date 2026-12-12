@@ -5,3 +5,4 @@ __pycache__/
 .ipynb_checkpoints/
 .tavily/
 .DS_Store
+frontend/claude-app/state/

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Picks</title>
+<style>
+  :root {
+    --bg: var(--color-background-primary, #ffffff);
+    --card: var(--color-background-secondary, #f7f6f3);
+    --text: var(--color-text-primary, #1a1a19);
+    --muted: var(--color-text-secondary, #6b6a66);
+    --border: var(--color-border-primary, #e6e4de);
+    --accent: #e4572e;
+    --accent-ink: #ffffff;
+    --good: #2f8f5b;
+    --warn: #b7791f;
+    --bad: #c0392b;
+    --font: var(--font-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: var(--color-background-primary, #1c1c1b);
+      --card: var(--color-background-secondary, #262624);
+      --text: var(--color-text-primary, #f3f2ee);
+      --muted: var(--color-text-secondary, #a3a19b);
+      --border: var(--color-border-primary, #3a3936);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: var(--color-background-primary, #1c1c1b);
+    --card: var(--color-background-secondary, #262624);
+    --text: var(--color-text-primary, #f3f2ee);
+    --muted: var(--color-text-secondary, #a3a19b);
+    --border: var(--color-border-primary, #3a3936);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+  body { padding: 12px 0 14px; }
+  header { padding: 0 16px 10px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  header h1 { font-size: 15px; font-weight: 650; margin: 0; }
+  header .sub { font-size: 12.5px; color: var(--muted); }
+  .row {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 2px 16px 6px; scrollbar-width: thin;
+  }
+  .card {
+    flex: 0 0 264px; scroll-snap-align: start; background: var(--card);
+    border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column; transition: opacity .25s, transform .25s;
+  }
+  .card.passed { opacity: .35; transform: scale(.97); }
+  .card.going { outline: 2px solid var(--good); outline-offset: -2px; }
+  .hero { height: 118px; position: relative; display: grid; place-items: center; font-size: 40px; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .badge {
+    position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 600;
+    padding: 3px 8px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff;
+  }
+  .badge.status { left: auto; right: 8px; }
+  .badge.changed { background: var(--warn); }
+  .badge.sold_out, .badge.cancelled { background: var(--bad); }
+  .body { padding: 11px 13px 4px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .title { font-size: 14.5px; font-weight: 650; line-height: 1.25; margin: 0; }
+  .meta { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { font-size: 11px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .chip.free { color: var(--good); border-color: currentColor; }
+  .why {
+    font-size: 12.5px; line-height: 1.4; padding: 7px 9px; border-radius: 8px;
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  .why b { color: var(--accent); font-weight: 600; }
+  .src { font-size: 11px; color: var(--muted); margin-top: auto; }
+  .src a { color: inherit; }
+  .actions { display: flex; gap: 6px; padding: 10px 13px 12px; }
+  .actions button { white-space: nowrap; }
+  button {
+    font: inherit; font-size: 12.5px; font-weight: 600; border-radius: 9px; cursor: pointer;
+    padding: 7px 10px; border: 1px solid var(--border); background: transparent; color: var(--text);
+  }
+  button.go { flex: 1; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  button:disabled { opacity: .5; cursor: default; }
+  .empty { padding: 8px 16px; font-size: 13px; color: var(--muted); }
+  /* Onboarding */
+  form.onb { padding: 0 16px; display: flex; flex-direction: column; gap: 14px; max-width: 560px; }
+  .q label.ask { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opt { font-size: 12.5px; font-weight: 500; padding: 6px 10px; border-radius: 999px; }
+  .opt.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  input[type=text] {
+    width: 100%; font: inherit; font-size: 13px; padding: 8px 10px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+  }
+  .submit { align-self: flex-start; padding: 9px 16px; }
+  .hint { font-size: 12px; color: var(--muted); }
+  /* Update + check-ins */
+  .section { padding: 4px 16px 10px; }
+  .section h2 { font-size: 13px; margin: 6px 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .notice { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--warn); border-radius: 10px; padding: 9px 11px; font-size: 13px; margin-bottom: 8px; }
+  .notice b { display: block; margin-bottom: 2px; }
+  .checkin { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px; max-width: 560px; }
+  .stars button { border: none; font-size: 22px; padding: 0 2px; color: var(--muted); }
+  .stars button.on { color: #f2b01e; }
+  .row2 { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); align-items: center; }
+  .done { color: var(--good); font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body>
+<header><h1 id="heading">Finding things to do…</h1><span class="sub" id="sub"></span></header>
+<div id="app"></div>
+
+<script>
+// ---- Minimal MCP Apps bridge (JSON-RPC over postMessage) -------------------
+const pending = new Map();
+let nextId = 1;
+const rpc = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = nextId++;
+  pending.set(id, { resolve, reject });
+  window.parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+});
+const notify = (method, params = {}) =>
+  window.parent.postMessage({ jsonrpc: "2.0", method, params }, "*");
+
+window.addEventListener("message", (e) => {
+  const m = e.data;
+  if (!m || m.jsonrpc !== "2.0") return;
+  if (m.id != null && pending.has(m.id)) {
+    const p = pending.get(m.id); pending.delete(m.id);
+    m.error ? p.reject(m.error) : p.resolve(m.result);
+    return;
+  }
+  if (m.method === "ui/notifications/tool-result") render(m.params?.structuredContent);
+  else if (m.method === "ui/notifications/host-context-changed") applyContext(m.params);
+  else if (m.method === "ui/resource-teardown") window.parent.postMessage({ jsonrpc: "2.0", id: m.id, result: {} }, "*");
+});
+
+function applyContext(ctx = {}) {
+  if (ctx.theme) document.documentElement.dataset.theme = ctx.theme;
+  for (const [k, v] of Object.entries(ctx.styles?.variables || {}))
+    if (v) document.documentElement.style.setProperty(k, v);
+}
+
+async function connect() {
+  const res = await rpc("ui/initialize", {
+    protocolVersion: "2026-01-26",
+    appInfo: { name: "city-picks", version: "0.1.0" },
+    appCapabilities: { availableDisplayModes: ["inline"] },
+  });
+  applyContext(res?.hostContext);
+  notify("ui/notifications/initialized");
+  new ResizeObserver(() => notify("ui/notifications/size-changed", {
+    width: document.documentElement.scrollWidth,
+    height: document.documentElement.scrollHeight,
+  })).observe(document.body);
+}
+
+const say = (text) => rpc("ui/message", { role: "user", content: [{ type: "text", text }] }).catch(() => {});
+const openLink = (url) => rpc("ui/open-link", { url }).catch(() => window.open(url, "_blank"));
+
+// ---- Rendering ------------------------------------------------------------
+const GOAL = {
+  grow_professionally: ["💼", "#3b6fd8"], learn_skill: ["🧠", "#7a4fd6"], pure_fun: ["🎉", "#e4572e"],
+  get_cultured: ["🎨", "#c2417a"], date_night: ["🌅", "#d9822b"], local_gems: ["☕", "#8a6a3b"],
+  give_back: ["🌱", "#2f8f5b"],
+};
+const SOCIAL = { solo_friendly: "Solo friendly", bring_a_friend: "Bring a friend", meet_people: "Meet people", big_crowd: "Big crowd" };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function when(e) {
+  if (!e.start) return e.recurring || "Anytime";
+  const d = new Date(e.start);
+  const day = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+  const t = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  return `${day} · ${t}`;
+}
+function price(p) {
+  if (!p || p.is_free) return ["Free", "free"];
+  if (p.min == null && p.max == null) return ["Price varies", ""];
+  return [p.max && p.max !== p.min ? `$${p.min ?? 0}–$${p.max}` : `$${p.min ?? p.max}`, ""];
+}
+function ago(iso) {
+  if (!iso) return "";
+  const h = Math.round((Date.now() - new Date(iso)) / 36e5);
+  return h < 1 ? "checked just now" : h < 48 ? `checked ${h}h ago` : `checked ${Math.round(h / 24)}d ago`;
+}
+
+const $ = (id) => document.getElementById(id);
+const app = $("app");
+const setHeader = (h, sub = "") => { $("heading").textContent = h; $("sub").textContent = sub; };
+// Call a City Picks tool directly from the card (no chat turn). Falls back to a chat message.
+const callTool = (name, args, fallback) =>
+  rpc("tools/call", { name, arguments: args }).catch(() => fallback && say(fallback));
+const tellModel = (text) =>
+  rpc("ui/update-model-context", { content: [{ type: "text", text }] }).catch(() => {});
+
+function render(data) {
+  if (!data) return;
+  if (data.view === "onboarding") return renderOnboarding(data);
+  if (data.view === "update") return renderUpdate(data);
+  renderCards(data);
+}
+
+// ---- Cards ----------------------------------------------------------------
+let events = [];
+function cardHtml(e, i) {
+  const [icon, color] = GOAL[e.goals?.[0]] || ["📍", "#e4572e"];
+  const [ptxt, pcls] = price(e.price);
+  const status = e.status && e.status !== "scheduled" ? `<span class="badge status ${esc(e.status)}">${esc(e.status.replace("_", " "))}</span>` : "";
+  const img = e.image_url ? `<img src="${esc(e.image_url)}" alt="" onerror="this.remove()">` : "";
+  return `<article class="card" data-i="${i}">
+    <div class="hero" style="background:linear-gradient(135deg, ${color}, color-mix(in srgb, ${color} 55%, #000))">${icon}${img}
+      <span class="badge">${e.kind === "place" ? "Place" : "Event"}</span>${status}</div>
+    <div class="body">
+      <h2 class="title">${esc(e.title)}</h2>
+      <div class="meta">${esc(when(e))}<br>${esc(e.venue?.name)}${e.venue?.neighborhood ? " · " + esc(e.venue.neighborhood) : ""}</div>
+      <div class="chips"><span class="chip ${pcls}">${esc(ptxt)}</span>
+        ${e.social_level ? `<span class="chip">${esc(SOCIAL[e.social_level] || e.social_level)}</span>` : ""}
+        ${e.setting ? `<span class="chip">${esc(e.setting)}</span>` : ""}</div>
+      ${e.why ? `<div class="why"><b>Why you:</b> ${esc(e.why)}</div>` : `<div class="meta">${esc(e.description)}</div>`}
+      <div class="src">${e.source?.url ? `<a href="#" data-link="${esc(e.source.url)}">${esc(e.source.name || "Source")}</a>` : esc(e.source?.name || "")} ${esc(ago(e.source?.last_checked))}</div>
+    </div>
+    <div class="actions">
+      <button data-act="pass">Pass</button>
+      <button data-act="like" title="Save">♡</button>
+      <button data-act="more" title="More like this">More</button>
+      <button class="go" data-act="go" ${e.status === "cancelled" ? "disabled" : ""}>I'm going</button>
+    </div>
+  </article>`;
+}
+function renderCards(data) {
+  events = data.events || [];
+  setHeader(data.heading || "Picks for you", data.subheading || `${events.length} suggestions`);
+  app.innerHTML = events.length
+    ? `<div class="row">${events.map(cardHtml).join("")}</div>`
+    : `<div class="empty">Nothing matched. Try another goal or a wider time window.</div>`;
+}
+
+// ---- Onboarding -------------------------------------------------------------
+const LABEL = {
+  grow_professionally: "💼 Grow professionally", learn_skill: "🧠 Learn a skill", pure_fun: "🎉 Pure fun",
+  get_cultured: "🎨 Get cultured", date_night: "🌅 Date nights", local_gems: "☕ Local gems", give_back: "🌱 Give back",
+  free: "Free", under_25: "Under $25", under_75: "Under $75", any: "Anything",
+  solo_friendly: "Solo friendly", bring_a_friend: "Bring a friend", meet_people: "Meet new people", big_crowd: "Big crowds",
+  weekday_mornings: "Weekday mornings", weeknights: "Weeknights", weekend_days: "Weekend days", weekend_nights: "Weekend nights",
+  en: "English", es: "Español", both: "Both",
+};
+let answers = {};
+let questions = [];
+function renderOnboarding(data) {
+  questions = data.questions || [];
+  answers = { ...(data.profile || {}) };
+  setHeader("Let's get to know you", "A few quick questions, or just answer out loud");
+  app.innerHTML = `<form class="onb">${questions.map((q) => {
+    const v = answers[q.field];
+    let input;
+    if (q.options) {
+      input = `<div class="opts" data-field="${q.field}" data-type="${q.type}">${q.options.map((o) => {
+        const on = Array.isArray(v) ? v.includes(o) : v === o;
+        return `<button type="button" class="opt ${on ? "on" : ""}" data-val="${esc(o)}">${esc(LABEL[o] || (q.type === "number" ? o + " min" : o))}</button>`;
+      }).join("")}</div>`;
+    } else {
+      const val = Array.isArray(v) ? v.join(", ") : v ?? "";
+      input = `<input type="text" name="${q.field}" value="${esc(val)}" placeholder="${q.type === "list" ? "comma separated" : ""}">`;
+    }
+    return `<div class="q"><label class="ask">${esc(q.label || q.ask)}</label>${input}</div>`;
+  }).join("")}
+  <button class="go submit" type="submit">Save and show my picks</button>
+  <div class="hint">You can change any of this later by telling Claude.</div></form>`;
+}
+document.addEventListener("click", (ev) => {
+  const opt = ev.target.closest(".opt");
+  if (!opt) return;
+  const box = opt.parentElement, f = box.dataset.field, type = box.dataset.type;
+  const val = type === "number" ? +opt.dataset.val : opt.dataset.val;
+  if (type === "multi") {
+    const cur = new Set(answers[f] || []);
+    cur.has(val) ? cur.delete(val) : cur.add(val);
+    answers[f] = [...cur];
+  } else answers[f] = val;
+  box.querySelectorAll(".opt").forEach((b) => {
+    const bv = type === "number" ? +b.dataset.val : b.dataset.val;
+    b.classList.toggle("on", Array.isArray(answers[f]) ? answers[f].includes(bv) : answers[f] === bv);
+  });
+});
+document.addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const form = ev.target;
+  form.querySelectorAll("input[type=text]").forEach((i) => {
+    const q = questions.find((x) => x.field === i.name);
+    answers[i.name] = q?.type === "list" ? i.value.split(",").map((s) => s.trim()).filter(Boolean) : i.value.trim();
+  });
+  const fields = ["name", "goals", "interests", "home_neighborhood", "max_travel_minutes", "budget", "social", "availability", "language"];
+  const args = Object.fromEntries(fields.filter((k) => answers[k] != null && answers[k] !== "" && !(Array.isArray(answers[k]) && !answers[k].length)).map((k) => [k, answers[k]]));
+  if (!args.goals?.length) { form.querySelector(".hint").textContent = "Pick at least one goal."; return; }
+  form.querySelector(".submit").disabled = true;
+  await callTool("save_profile", args, `My profile: ${JSON.stringify(args)}. Please save it with save_profile.`);
+  form.querySelector(".hint").innerHTML = `<span class="done">Saved ✓</span>`;
+  say("I finished my profile. Show me my first picks, then tell me what you can keep an eye on for me.");
+});
+
+// ---- Update + "How was it?" ------------------------------------------------
+function renderUpdate(data) {
+  events = data.events || [];
+  setHeader(data.heading || "Your city update", data.notify ? "" : "All quiet");
+  const changes = (data.changes || []).map((c) => `<div class="notice"><b>${esc(c.title)}</b>${esc(c.changes.join("; "))}${
+    c.alternative ? `<br>Try instead: ${esc(c.alternative.title)}` : ""}</div>`).join("");
+  const checkins = (data.checkins || []).map((e) => `<div class="checkin" data-id="${esc(e.id)}">
+    <div><b>How was ${esc(e.title)}?</b></div>
+    <div class="stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-star="${n}">★</button>`).join("")}</div>
+    <input type="text" class="review" placeholder="A sentence for the organizers (optional)">
+    <div class="row2"><label><input type="checkbox" class="again"> I'd go again</label>
+      <label><input type="checkbox" class="share" checked> Share with the business</label>
+      <button class="go send" type="button" disabled>Send</button></div></div>`).join("");
+  app.innerHTML =
+    (changes ? `<div class="section"><h2>Changes to your plans</h2>${changes}</div>` : "") +
+    (checkins ? `<div class="section"><h2>How was it?</h2>${checkins}</div>` : "") +
+    (events.length ? `<div class="section"><h2>New for you</h2></div><div class="row">${events.map(cardHtml).join("")}</div>` : "") +
+    (!changes && !checkins && !events.length ? `<div class="empty">Nothing new. I'll keep watching.</div>` : "");
+}
+document.addEventListener("click", (ev) => {
+  const star = ev.target.closest("[data-star]");
+  const send = ev.target.closest(".send");
+  const box = ev.target.closest(".checkin");
+  if (!box) return;
+  if (star) {
+    box.dataset.rating = star.dataset.star;
+    box.querySelectorAll("[data-star]").forEach((b) => b.classList.toggle("on", +b.dataset.star <= +star.dataset.star));
+    box.querySelector(".send").disabled = false;
+  }
+  if (send) {
+    const args = {
+      event_id: box.dataset.id, rating: +box.dataset.rating, review: box.querySelector(".review").value,
+      would_go_again: box.querySelector(".again").checked, share_with_business: box.querySelector(".share").checked,
+    };
+    callTool("record_feedback", args, `Rate ${args.event_id}: ${args.rating}/5. ${args.review}`);
+    box.innerHTML = `<span class="done">Thanks! Your picks just got better.</span>`;
+  }
+});
+
+// ---- Card buttons ------------------------------------------------------------
+document.addEventListener("click", (ev) => {
+  const link = ev.target.closest("[data-link]");
+  if (link) { ev.preventDefault(); openLink(link.dataset.link); return; }
+  const btn = ev.target.closest("button[data-act]");
+  if (!btn) return;
+  const card = btn.closest(".card");
+  const e = events[+card.dataset.i];
+  const where = [e.venue?.name, e.venue?.neighborhood].filter(Boolean).join(", ");
+  const act = btn.dataset.act;
+  if (act === "pass") {
+    card.classList.add("passed");
+    callTool("record_swipe", { event_id: e.id, action: "pass" });
+    tellModel(`The user passed on "${e.title}".`);
+  }
+  if (act === "like") {
+    btn.textContent = "♥"; btn.disabled = true;
+    callTool("record_swipe", { event_id: e.id, action: "like" });
+    tellModel(`The user liked "${e.title}".`);
+  }
+  if (act === "more") say(`Show me more like "${e.title}" (${(e.goals || []).join(", ")}).`);
+  if (act === "go") {
+    card.classList.add("going"); btn.textContent = "Going ✓"; btn.disabled = true;
+    callTool("record_swipe", { event_id: e.id, action: "going" });
+    if (e.signup?.url) openLink(e.signup.url);
+    say(`I'm going to "${e.title}" (${when(e)}, ${where}). Add it to my calendar or set a reminder if you can.`);
+  }
+});
+
+// Inside Claude: talk to the host. Opened directly: preview with sample data (?view=onboarding|update|cards).
+if (window.parent !== window) connect();
+else {
+  const view = new URLSearchParams(location.search).get("view") || "cards";
+  fetch("../../shared/sample_events.json").then((r) => r.json()).then((d) => {
+    if (view === "onboarding") render({ view, profile: {}, questions: PREVIEW_QUESTIONS });
+    else if (view === "update") render({ view, notify: true, heading: "Your city update",
+      changes: [{ title: d.events[0].title, changes: ["start time moved to 9:00 AM"], alternative: { title: d.events[1].title } }],
+      checkins: [d.events[2]], events: d.events.slice(3) });
+    else render({ heading: "Preview", subheading: "sample data", events: d.events });
+  });
+}
+const PREVIEW_QUESTIONS = [
+  { field: "name", ask: "What should I call you?", type: "text" },
+  { field: "goals", ask: "What do you want more of right now?", type: "multi", options: Object.keys(GOAL) },
+  { field: "interests", ask: "Name a few things you love", type: "list" },
+  { field: "home_neighborhood", ask: "Which neighborhood do you usually start from?", type: "text" },
+  { field: "max_travel_minutes", ask: "How far will you go?", type: "number", options: [10, 20, 30, 45] },
+  { field: "budget", ask: "Usual budget?", type: "single", options: ["free", "under_25", "under_75", "any"] },
+  { field: "social", ask: "How social do you feel?", type: "single", options: Object.keys(SOCIAL) },
+  { field: "availability", ask: "When are you usually free?", type: "multi", options: ["weekday_mornings", "weeknights", "weekend_days", "weekend_nights"] },
+  { field: "language", ask: "English, Spanish, or both?", type: "single", options: ["en", "es", "both"] },
+];
+</script>
+</body>
+</html>
