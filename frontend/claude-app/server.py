@@ -350,15 +350,56 @@ def fallback_image(e: dict) -> str | None:
     return m["uris"][name]
 
 
+_inlined: dict[str, str | None] = {}  # image URL -> data URI (None: couldn't fetch)
+_allowed_hosts: set[str] | None = None
+
+
+def inline_image(url: str | None) -> str | None:
+    """Claude only loads images from domains the card declared at startup. A photo from anywhere else
+    (live search, Instagram, new data) is fetched here and sent inside the card as a data URI."""
+    global _allowed_hosts
+    if not url or url.startswith("data:"):
+        return url
+    if _allowed_hosts is None:
+        _allowed_hosts = set(image_domains())
+    parts = urlsplit(url)
+    if parts.scheme == "https" and f"https://{parts.netloc}" in _allowed_hosts:
+        return url
+    if url not in _inlined:
+        import httpx
+
+        try:
+            r = httpx.get(url, timeout=5, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0"})
+            kind = r.headers.get("content-type", "").split(";")[0]
+            ok = r.status_code == 200 and kind.startswith("image/") and len(r.content) <= 1_500_000
+            _inlined[url] = f"data:{kind};base64,{base64.b64encode(r.content).decode()}" if ok else None
+        except httpx.HTTPError:
+            _inlined[url] = None
+    return _inlined[url]
+
+
 def cards_result(events: list[dict], heading: str, subheading: str) -> CallToolResult:
-    events = [dict(e, fallback_image=fallback_image(e)) for e in events]
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(8) as pool:
+        photos = list(pool.map(lambda e: inline_image(e.get("image_url")), events))
+    # Inlined photos go in _meta, which only the card reads, so the image bytes stay out of the model's context.
+    inlined = {str(i): p for i, (e, p) in enumerate(zip(events, photos))  # keyed by card position
+               if p and p.startswith("data:") and not (e.get("image_url") or "").startswith("data:")}
+    events = [dict(e, image_url=e.get("image_url") if p else None, fallback_image=fallback_image(e))
+              for e, p in zip(events, photos)]
     lines = [f"- [{e.get('id')}] {e['title']} ({(e.get('venue') or {}).get('neighborhood') or CITY})" for e in events]
     text = f"{heading}: showing {len(events)} cards to the user.\n" + "\n".join(lines)
-    return ui_result("cards", text, heading=heading, subheading=subheading, events=events)
+    result = ui_result("cards", text, heading=heading, subheading=subheading, events=events)
+    if inlined:
+        result.meta = {**(result.meta or {}), "dale/images": inlined}
+    return result
 
 
 # ---- Server -----------------------------------------------------------------
 FONT_DOMAINS = ["https://fonts.googleapis.com", "https://fonts.gstatic.com"]
+# The detail view embeds a Google Map in an iframe; maps.google.com redirects to www.google.com.
+MAP_FRAME_DOMAINS = ["https://maps.google.com", "https://www.google.com"]
 
 
 def image_domains() -> list[str]:
@@ -379,13 +420,14 @@ apps.add_html_resource(
     (Path(__file__).parent / os.getenv("CITY_PICKS_CARDS", "cards-vice.html")).read_text(),
     title="Date Your City",
     prefers_border=False,
-    csp=ResourceCsp(resource_domains=FONT_DOMAINS + image_domains()),
+    csp=ResourceCsp(resource_domains=FONT_DOMAINS + image_domains(), frame_domains=MAP_FRAME_DOMAINS),
 )
 apps.add_html_resource(
     ONBOARDING_URI,
     (Path(__file__).parent / "onboarding.html").read_text(),
     title="Get to know you",
     prefers_border=False,
+    csp=ResourceCsp(resource_domains=["https://fonts.googleapis.com", "https://fonts.gstatic.com"]),
     permissions=ResourcePermissions(geolocation={}),  # "Use my location"; hosts may decline
 )
 
@@ -543,8 +585,10 @@ def record_swipe(event_id: str, action: str) -> dict:
     save_state(u)
     out = {"ok": True, "event_id": event_id, "action": action}
     if action == "going" and e:
-        out["next"] = (f"Watching '{e['title']}' for changes. Offer to add it to their calendar and to set a reminder "
-                       "if this assistant can.")
+        out["next"] = (f"Watching '{e['title']}' for changes. If they asked you to book it, do the booking for them "
+                       f"in a browser if you can ({(e.get('signup') or {}).get('url') or 'find the booking page'}), "
+                       "confirming before paying. Offer to add it to their calendar and to set a reminder if this "
+                       "assistant can.")
     return out
 
 
@@ -696,6 +740,10 @@ mcp = MCPServer(
         "3. Then call recommend_things_to_do. If the pool is thin or they want something specific, use search_city "
         "and show the results with show_event_cards. Always show options as cards, not long text lists.\n"
         "4. When they say they're going, interested, or not interested, call record_swipe. Card buttons already do this.\n"
+        "   When they ask you to book (the card's Book it / Get tickets / RSVP button sends that message), do the booking "
+        "for them instead of handing them the link: if you can use a browser (e.g. Claude in Chrome or computer use), "
+        "open the booking page, fill it in from their profile, and stop to confirm with them before paying or "
+        "entering payment details. Only if you can't act in a browser, give them the link and the exact steps.\n"
         "5. After onboarding, offer to keep watching for them: call get_routines and, if this assistant can schedule "
         "tasks or reminders, set those routines up with the given prompts. Scheduled runs should call check_for_updates.\n"
         "6. After an event, ask how it was and call record_feedback."

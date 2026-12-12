@@ -4,128 +4,153 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get to know you</title>
+<!-- Brand fonts, same as the cards. If the host blocks Google Fonts, the system stack takes over. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
+  /* "Miami Vice" brand, matching cards-vice.html: always dark, neon pink + teal. */
   :root {
-    --bg: var(--color-background-primary, #ffffff);
-    --card: var(--color-background-secondary, #f7f6f3);
-    --text: var(--color-text-primary, #1a1a19);
-    --muted: var(--color-text-secondary, #6b6a66);
-    --border: var(--color-border-primary, #e6e4de);
-    --accent: #e4572e;
-    --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
-    --good: #2f8f5b;
-    --font: var(--font-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: var(--color-background-primary, #1c1c1b); --card: var(--color-background-secondary, #262624);
-      --text: var(--color-text-primary, #f3f2ee); --muted: var(--color-text-secondary, #a3a19b);
-      --border: var(--color-border-primary, #3a3936);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: var(--color-background-primary, #1c1c1b); --card: var(--color-background-secondary, #262624);
-    --text: var(--color-text-primary, #f3f2ee); --muted: var(--color-text-secondary, #a3a19b);
-    --border: var(--color-border-primary, #3a3936);
+    --night: #0E0721; --card: #1A0F38; --line: #3B2470; --line-2: #4A3384;
+    --text: #F4EEFF; --soft: #E7DEFF; --muted: #B9AED6; --faint: #8E83AE;
+    --pink: #FF2E88; --teal: #00E5D0; --ink: #12062A; --pink-wash: #2A0F3E; --err: #FF8A8A;
+    --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+    --body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
-  .layout { display: flex; gap: 16px; }
-  .wrap { flex: 1; max-width: 620px; padding: 14px 16px 16px; }
-  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .bar { flex: 1; height: 5px; border-radius: 99px; background: var(--border); overflow: hidden; }
-  .bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .35s ease; }
-  .step-n { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-  .icon-btn { border: 1px solid var(--border); background: transparent; color: var(--muted); border-radius: 8px; font-size: 12px; padding: 4px 8px; cursor: pointer; }
-  h1 { font-size: 20px; line-height: 1.25; margin: 0 0 4px; font-weight: 700; letter-spacing: -.01em; }
-  .lede { font-size: 13.5px; color: var(--muted); margin: 0 0 16px; line-height: 1.45; }
-  .stage { min-height: 300px; animation: in .3s ease; }
-  @keyframes in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  html, body { margin: 0; background: var(--night); color: var(--text); font-family: var(--body); }
+  button { font: inherit; cursor: pointer; color: inherit; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .layout { display: flex; align-items: flex-start; }
+  .wrap { flex: 1; min-width: 0; max-width: 640px; padding: 16px 16px 18px; }
+
+  /* Top bar: back, brand, progress, full screen */
+  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .icon-btn { flex: none; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-2); background: transparent; color: var(--soft); display: grid; place-items: center; }
+  .icon-btn:hover { border-color: var(--muted); }
+  .icon-btn.gone { visibility: hidden; }
+  .brand { font: 800 11px/1 var(--display); letter-spacing: .08em; color: var(--pink); white-space: nowrap; }
+  .segs { flex: 1; display: flex; gap: 4px; }
+  .segs i { flex: 1; height: 4px; border-radius: 99px; background: var(--line); transition: background .25s; }
+  .segs i.done { background: var(--pink); }
+  .segs i.now { background: linear-gradient(90deg, var(--pink), var(--teal)); }
+  .stepn { font-size: 12px; color: var(--muted); white-space: nowrap; min-width: 40px; text-align: right; }
+
+  h1 { font: 700 20px/1.3 var(--display); margin: 0 0 6px; }
+  h1:focus, h2:focus { outline: none; }
+  .lede { font-size: 13.5px; color: var(--muted); margin: 0 0 16px; line-height: 1.5; }
+  .stage.anim { animation: in .28s ease; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .q { font-size: 13.5px; font-weight: 600; margin: 20px 0 8px; color: var(--soft); }
+  .q:first-child { margin-top: 0; }
+  .q small { font-weight: 400; color: var(--faint); margin-left: 6px; }
+
+  /* Goal tiles */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
   .tile {
-    border: 1.5px solid var(--border); background: var(--card); border-radius: 14px; padding: 12px; cursor: pointer;
-    text-align: left; font: inherit; color: var(--text); transition: transform .12s, border-color .15s, background .15s;
+    position: relative; text-align: left; border: 1.5px solid var(--line); background: var(--card); border-radius: 14px;
+    padding: 12px; min-height: 44px; transition: border-color .15s, background .15s, transform .1s;
   }
-  .tile:hover { transform: translateY(-1px); }
-  .tile .e { font-size: 24px; display: block; margin-bottom: 6px; }
-  .tile b { font-size: 13.5px; display: block; }
-  .tile small { font-size: 11.5px; color: var(--muted); }
-  .tile.on { border-color: var(--accent); background: var(--accent-soft); }
-  /* This or that */
-  .versus { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; }
-  .versus .tile { text-align: center; padding: 22px 12px; }
-  .versus .tile .e { font-size: 42px; }
-  .or { align-self: center; font-size: 12px; font-weight: 700; color: var(--muted); }
-  .pairs-n { display: flex; gap: 5px; justify-content: center; margin: 12px 0 4px; }
-  .pairs-n i { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
-  .pairs-n i.done { background: var(--accent); }
-  .skip { display: block; margin: 8px auto 0; border: none; background: none; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; text-decoration: underline; }
-  /* Sliders */
-  .slider { margin-bottom: 18px; }
-  .slider .lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; }
-  .slider .q { font-size: 13.5px; font-weight: 600; display: flex; justify-content: space-between; }
-  .slider .q span { color: var(--accent); }
-  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .tile:hover { border-color: var(--line-2); }
+  .tile:active { transform: scale(.98); }
+  .tile .e { font-size: 22px; display: block; margin-bottom: 6px; }
+  .tile b { display: block; font-size: 13.5px; padding-right: 22px; }
+  .tile small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+  .tile[aria-pressed="true"] { border-color: var(--pink); background: var(--pink-wash); }
+  .tile[aria-pressed="true"]::after {
+    content: "✓"; position: absolute; top: 9px; right: 9px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--pink); color: var(--ink); font-size: 12px; font-weight: 800; display: grid; place-items: center;
+  }
+
+  /* This or that: every pair on one screen, so changing your mind is one tap */
+  .pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: stretch; margin-bottom: 8px; }
+  .pair .tile { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+  .pair .tile .e { margin: 0; font-size: 22px; }
+  .pair .tile b { font-size: 13px; padding-right: 20px; }
+  .pair .tile[aria-pressed="false"].dim { opacity: .5; }
+  .or { align-self: center; font: 700 9.5px var(--display); color: var(--faint); letter-spacing: .1em; }
+
+  /* Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--soft); font-size: 13px; font-weight: 500; }
+  .chip:hover { border-color: var(--muted); }
+  .chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--ink); font-weight: 700; }
+
   input[type=text] {
-    width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    width: 100%; height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-2);
+    background: var(--card); color: var(--text); font: inherit; font-size: 15px;
   }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { font: inherit; font-size: 12.5px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
-  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .loc { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-  .note { font-size: 12px; color: var(--muted); }
-  .section-q { font-size: 13.5px; font-weight: 600; margin: 14px 0 8px; }
-  /* Week grid */
-  .week { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 6px; align-items: center; }
-  .week .h { font-size: 11.5px; color: var(--muted); text-align: center; }
-  .week .r { font-size: 12.5px; color: var(--muted); }
-  .slot { height: 54px; border-radius: 12px; border: 1.5px dashed var(--border); background: transparent; cursor: pointer; font-size: 20px; }
-  .slot.on { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+  input::placeholder { color: var(--faint); }
+  input:focus { outline: none; border-color: var(--teal); }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .note { font-size: 12.5px; color: var(--muted); }
+  .other { margin-top: 10px; }
+
   /* Footer */
-  .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 8px; }
-  .btn { font: inherit; font-size: 13.5px; font-weight: 600; border-radius: 10px; cursor: pointer; padding: 9px 16px; border: 1px solid var(--border); background: transparent; color: var(--text); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn:disabled { opacity: .45; cursor: default; }
-  .saved { font-size: 11.5px; color: var(--good); opacity: 0; transition: opacity .3s; }
-  .saved.show { opacity: 1; }
-  /* Reveal */
-  .persona { border-radius: 18px; padding: 20px; color: #fff; background: linear-gradient(135deg, var(--accent), #8e2de2); margin-bottom: 14px; }
-  .persona .e { font-size: 40px; }
-  .persona h2 { margin: 6px 0 4px; font-size: 22px; }
-  .persona p { margin: 0; font-size: 13.5px; opacity: .92; line-height: 1.45; }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-  .fact { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
-  .fact small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
-  .fact b { font-size: 13px; font-weight: 600; }
+  .need { font-size: 12.5px; color: var(--pink); margin-top: 16px; min-height: 18px; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+  .btn { height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line-2); background: transparent; color: var(--soft); font-weight: 600; font-size: 14px; }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { border: 0; background: var(--pink); color: var(--ink); font-weight: 700; min-width: 120px; }
+  .btn.primary[aria-disabled="true"] { background: var(--line); color: var(--muted); }
+  .btn.done, .btn.done:disabled { background: var(--teal); color: var(--ink); border: 0; }
+  .btn:disabled { cursor: default; }
+  .status { font-size: 12px; color: var(--faint); }
+  .status.ok { color: var(--teal); }
+  .status.err { color: var(--err); }
+  .status button { background: none; border: 0; color: var(--teal); text-decoration: underline; padding: 0; font-size: 12px; }
+  .talk { margin-top: 14px; font-size: 12px; color: var(--faint); }
+
+  /* Profile reveal */
+  .persona { border-radius: 18px; padding: 20px; color: #fff; margin-bottom: 14px;
+    background: linear-gradient(135deg, #FF2E88 0%, #7B2FF7 65%, #2B1B6B 100%); }
+  .persona .k { font: 500 9.5px var(--display); letter-spacing: .3em; opacity: .85; }
+  .persona .e { font-size: 34px; margin-top: 10px; }
+  .persona h2 { margin: 6px 0; font: 800 21px/1.25 var(--display); }
+  .persona p { margin: 0; font-size: 13.5px; line-height: 1.5; opacity: .95; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .fact { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .fact small { display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 3px; }
+  .fact b { font-size: 13px; font-weight: 600; color: var(--soft); line-height: 1.4; }
+  .fact b.empty { color: var(--faint); font-weight: 400; }
+  .edit { flex: none; background: none; border: 0; color: var(--teal); font-size: 12.5px; font-weight: 600; padding: 0 4px; min-height: 32px; }
   .cta { display: flex; flex-direction: column; gap: 8px; }
-  .cta .btn { width: 100%; padding: 11px; }
-  /* Live summary + preview log */
-  .live { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border); }
-  .live b { color: var(--text); font-weight: 600; }
-  .hostlog { width: 330px; flex: none; background: #111; color: #bdf5c9; font: 11px/1.45 ui-monospace, Menlo, monospace; padding: 12px; height: 100vh; overflow: auto; position: sticky; top: 0; }
-  .hostlog h3 { color: #fff; font: 600 12px var(--font); margin: 0 0 8px; }
+  .cta .btn { width: 100%; }
+
+  @media (prefers-reduced-motion: reduce) { .stage.anim { animation: none; } * { transition: none !important; } }
+  @media (max-width: 420px) { .brand { display: none; } .pair .tile b { font-size: 12.5px; } }
+
+  /* Preview only (outside Claude): what the card would send to the host */
+  .hostlog { width: 330px; flex: none; background: #000; color: #bdf5c9; font: 11px/1.45 ui-monospace, Menlo, monospace; padding: 12px; height: 100vh; overflow: auto; position: sticky; top: 0; }
+  .hostlog h3 { color: #fff; font: 600 12px var(--body); margin: 0 0 8px; }
   .hostlog div { border-bottom: 1px solid #222; padding: 6px 0; white-space: pre-wrap; word-break: break-word; }
   .hostlog .m { color: #ffcf6e; }
+  @media (max-width: 900px) { .layout { flex-direction: column; } .hostlog { width: 100%; height: 240px; position: static; } }
 </style>
 </head>
 <body>
 <div class="layout">
-  <div class="wrap">
+  <main class="wrap">
     <div class="top">
-      <button class="icon-btn" id="back" title="Back">←</button>
-      <div class="bar"><i id="progress"></i></div>
-      <span class="step-n" id="stepn"></span>
-      <span class="saved" id="saved">Saved ✓</span>
-      <button class="icon-btn" id="fs" title="Full screen">⤢</button>
+      <button class="icon-btn gone" id="back" aria-label="Back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <span class="brand">DATE YOUR CITY</span>
+      <div class="segs" id="segs" aria-hidden="true"></div>
+      <span class="stepn" id="stepn" aria-live="polite"></span>
+      <button class="icon-btn" id="fs" aria-label="Full screen">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </button>
     </div>
     <div id="stage" class="stage"></div>
-    <div class="foot" id="foot">
-      <span class="note" id="hint">You can also just talk to me. I'll keep up.</span>
-      <button class="btn primary" id="next">Next</button>
+    <div id="footwrap">
+      <div class="need" id="need" role="alert"></div>
+      <div class="foot">
+        <span class="status" id="status" aria-live="polite"></span>
+        <button class="btn primary" id="next">Next</button>
+      </div>
+      <div class="talk" id="talk"></div>
     </div>
-    <div class="live" id="live"></div>
-  </div>
+  </main>
 </div>
 
 <script>
@@ -144,24 +169,20 @@ window.addEventListener("message", (e) => {
   const m = e.data;
   if (!m || m.jsonrpc !== "2.0") return;
   if (m.id != null && pending.has(m.id)) {
-    const p = pending.get(m.id); pending.delete(m.id);
-    m.error ? p.reject(m.error) : p.resolve(m.result);
+    const pr = pending.get(m.id); pending.delete(m.id);
+    m.error ? pr.reject(m.error) : pr.resolve(m.result);
     return;
   }
   if (m.method === "ui/notifications/tool-result") prefill(m.params?.structuredContent?.profile);
   else if (m.method === "ui/notifications/host-context-changed") applyContext(m.params);
   else if (m.method === "ui/resource-teardown") post({ jsonrpc: "2.0", id: m.id, result: {} });
 });
-function applyContext(ctx = {}) {
-  if (ctx.theme) document.documentElement.dataset.theme = ctx.theme;
-  for (const [k, v] of Object.entries(ctx.styles?.variables || {})) if (v) document.documentElement.style.setProperty(k, v);
-  if (ctx.displayMode) displayMode = ctx.displayMode;
-}
 let displayMode = "inline";
+function applyContext(ctx = {}) { if (ctx.displayMode) displayMode = ctx.displayMode; }  // always dark: brand look
 async function connect() {
   const res = await rpc("ui/initialize", {
     protocolVersion: "2026-01-26",
-    appInfo: { name: "city-picks-onboarding", version: "0.1.0" },
+    appInfo: { name: "city-picks-onboarding", version: "0.2.0" },
     appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
   });
   applyContext(res?.hostContext);
@@ -172,33 +193,34 @@ async function connect() {
 }
 
 // What the card can do inside the host:
-const saveProfile = (args) => rpc("tools/call", { name: "save_profile", arguments: args });            // talk to our server, no chat turn
-const tellModel = (text) => rpc("ui/update-model-context", { content: [{ type: "text", text }] });     // model sees it on its next turn
+const withTimeout = (promise, ms) => Promise.race([promise, new Promise((_, no) => setTimeout(() => no(new Error("timeout")), ms))]);
+const saveProfile = (args) => withTimeout(rpc("tools/call", { name: "save_profile", arguments: args }), 10000);  // our server, no chat turn
+const tellModel = (text) => rpc("ui/update-model-context", { content: [{ type: "text", text }] });     // model sees it next turn
 const say = (text) => rpc("ui/message", { role: "user", content: [{ type: "text", text }] });          // post into the chat
 const goFullscreen = () => rpc("ui/request-display-mode", { mode: displayMode === "fullscreen" ? "inline" : "fullscreen" })
   .then((r) => { displayMode = r?.mode || displayMode; });
 
-// ---- Content -------------------------------------------------------------------
+// ---- Content (English / Spanish) ----------------------------------------------------
+const L = (en, es) => (p.language === "es" ? es : en);
 const GOALS = [
-  ["date_night", "🌅", "Date nights", "Dinner, sunsets, live music"],
-  ["give_back", "🌱", "Give back", "Cleanups, food banks, gardens"],
-  ["get_cultured", "🎨", "Get cultured", "Galleries, museums, film"],
-  ["pure_fun", "🎉", "Pure fun", "Concerts, trivia, festivals"],
-  ["learn_skill", "🧠", "Learn something", "Classes, clubs, workshops"],
-  ["grow_professionally", "💼", "Grow my career", "Talks, meetups, networking"],
-  ["local_gems", "☕", "Local gems", "Roasters, indie shops, hidden spots"],
+  ["date_night", "🌅", ["Date nights", "Citas"], ["Dinner, sunsets, live music", "Cenas, atardeceres, música en vivo"]],
+  ["give_back", "🌱", ["Give back", "Ayudar"], ["Cleanups, food banks, gardens", "Limpiezas, bancos de comida, huertos"]],
+  ["get_cultured", "🎨", ["Get cultured", "Cultura"], ["Galleries, museums, film", "Galerías, museos, cine"]],
+  ["pure_fun", "🎉", ["Pure fun", "Pura diversión"], ["Concerts, trivia, festivals", "Conciertos, trivia, festivales"]],
+  ["learn_skill", "🧠", ["Learn something", "Aprender algo"], ["Classes, clubs, workshops", "Clases, clubes, talleres"]],
+  ["grow_professionally", "💼", ["Grow my career", "Crecer profesionalmente"], ["Talks, meetups, networking", "Charlas, meetups, networking"]],
+  ["local_gems", "☕", ["Local gems", "Joyas locales"], ["Roasters, indie shops, hidden spots", "Cafeterías, tiendas indie, lugares escondidos"]],
 ];
+// Each side: emoji, label, interests it adds, goals it hints at (used for the persona only, never saved as goals).
 const PAIRS = [
-  [["🌇", "Rooftop at sunset", { interests: ["rooftops", "cocktails"], goals: ["date_night"] }],
-   ["🎷", "Jazz in a basement", { interests: ["jazz", "live music"], goals: ["get_cultured"] }]],
-  [["🏃", "Sunrise run club", { interests: ["running"], goals: ["learn_skill"], availability: ["weekday_mornings"] }],
-   ["🥞", "Long Sunday brunch", { interests: ["brunch", "food"], goals: ["local_gems"], availability: ["weekend_days"] }]],
-  [["🖼️", "Gallery opening", { interests: ["art"], goals: ["get_cultured"] }],
-   ["🎤", "Comedy night", { interests: ["comedy"], goals: ["pure_fun"] }]],
-  [["🌮", "Food truck crawl", { interests: ["street food"], goals: ["local_gems"] }],
-   ["🍷", "Chef's tasting menu", { interests: ["fine dining", "wine"], goals: ["date_night"] }]],
-  [["🌊", "Beach cleanup", { interests: ["ocean", "outdoors"], goals: ["give_back"] }],
-   ["🎧", "Warehouse DJ set", { interests: ["electronic music", "dancing"], goals: ["pure_fun"] }]],
+  [["🌇", ["Rooftop at sunset", "Rooftop al atardecer"], ["rooftops", "cocktails"], ["date_night"]],
+   ["🎷", ["Jazz in a basement", "Jazz en un sótano"], ["jazz", "live music"], ["get_cultured"]]],
+  [["🖼️", ["Gallery opening", "Inauguración de galería"], ["art"], ["get_cultured"]],
+   ["🎤", ["Comedy night", "Noche de comedia"], ["comedy"], ["pure_fun"]]],
+  [["🌮", ["Food truck crawl", "Ruta de food trucks"], ["street food"], ["local_gems"]],
+   ["🍷", ["Chef's tasting menu", "Menú degustación"], ["fine dining", "wine"], ["date_night"]]],
+  [["🌊", ["Beach cleanup", "Limpieza de playa"], ["ocean", "outdoors"], ["give_back"]],
+   ["🎧", ["Warehouse DJ set", "DJ en un warehouse"], ["electronic music", "dancing"], ["pure_fun"]]],
 ];
 const HOODS = {
   Brickell: [25.7617, -80.1918], Downtown: [25.7743, -80.1937], Wynwood: [25.801, -80.1994],
@@ -206,202 +228,306 @@ const HOODS = {
   "Little Haiti": [25.83, -80.195], "Miami Beach": [25.7907, -80.13], "Coconut Grove": [25.728, -80.243],
   "Coral Gables": [25.7215, -80.2684],
 };
-const SOCIAL = [["solo_friendly", "Just me"], ["bring_a_friend", "Me + a friend"], ["meet_people", "Meet new people"], ["big_crowd", "The bigger the better"]];
-const BUDGET = [["free", "Free"], ["under_25", "Under $25"], ["under_75", "Under $75"], ["any", "Treat myself"]];
+const SOCIAL = [["solo_friendly", ["Just me", "Solo yo"]], ["bring_a_friend", ["Me + a friend", "Con alguien"]],
+                ["meet_people", ["Meet new people", "Conocer gente"]], ["big_crowd", ["The bigger the better", "Mientras más, mejor"]]];
+const BUDGET = [["free", ["Free", "Gratis"]], ["under_25", ["Under $25", "Menos de $25"]],
+                ["under_75", ["Under $75", "Menos de $75"]], ["any", ["Treat myself", "Darme un gusto"]]];
+const TIMES = [["weekday_mornings", ["Weekday mornings", "Mañanas entre semana"]], ["weeknights", ["Weeknights", "Noches entre semana"]],
+               ["weekend_days", ["Weekend days", "Días de fin de semana"]], ["weekend_nights", ["Weekend nights", "Noches de fin de semana"]]];
 const TRAVEL = [10, 20, 30, 45];
-const SLOTS = [["weekday_mornings", "Weekdays", "☀️ Mornings"], ["weeknights", "Weekdays", "🌙 Evenings"],
-               ["weekend_days", "Weekends", "☀️ Days"], ["weekend_nights", "Weekends", "🌙 Nights"]];
+const LANGS = [["en", "English"], ["es", "Español"], ["both", "Both / Ambos"]];
+const tr = ([en, es]) => L(en, es);
+const labelOf = (list, v) => { const hit = list.find(([k]) => k === v); return hit ? tr(hit[1]) : ""; };
 
 // ---- State -------------------------------------------------------------------------
-const p = { name: "", language: "en", goals: [], interests: [], availability: [], social: "bring_a_friend",
-            budget: "under_25", home_neighborhood: "", max_travel_minutes: 20 };
-let pairIdx = 0;
-const answered = new Set();
-const pairsPicked = [];
+// No defaults for budget or company: the person picks them, so nothing is saved that they didn't choose.
+const p = { name: "", language: "en", goals: [], interests: [], availability: [], social: "", budget: "",
+            home_neighborhood: "", max_travel_minutes: 20 };
+const picks = {};            // pair index -> 0 | 1
+let extra = "";              // "anything else you love?"
+const touched = new Set();   // fields the person changed here; a late prefill never overwrites them
+const prefilled = new Set(); // fields that came saved from the server
+let interacted = false, step = 0, editing = false, failed = null;
+const REQUIRED = ["goals", "home_neighborhood", "budget"];   // mirrors server.py
+const filled = (v) => Array.isArray(v) ? v.length > 0 : v !== "" && v != null;
+
+function interests() {
+  const fromPairs = Object.entries(picks).flatMap(([i, side]) => PAIRS[i][side][2]);
+  const typed = extra.split(",").map((x) => x.trim()).filter(Boolean);
+  return [...new Set([...fromPairs, ...typed])];
+}
 function prefill(profile) {
   if (!profile) return;
-  Object.assign(p, Object.fromEntries(Object.entries(profile).filter(([, v]) => v != null && v !== "")));
-  draw();
+  for (const [k, v] of Object.entries(profile)) {
+    if (!(k in p) || touched.has(k) || !filled(v)) continue;
+    prefilled.add(k);
+    // Saved interests go in the "anything else" field, where the person can see and remove them.
+    if (k === "interests") extra = v.join(", "); else p[k] = v;
+  }
+  if (!interacted) {
+    // Returning person: finished profile -> straight to the summary; partial -> the first step with a gap.
+    const done = REQUIRED.every((f) => filled(p[f]));
+    step = done ? STEPS.length - 1
+      : Math.max(0, STEPS.findIndex((s) => (s.fields || []).some((f) => REQUIRED.includes(f) && !filled(p[f]))));
+  }
+  draw(!interacted);
 }
 
 // ---- Steps -----------------------------------------------------------------------------
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const chip = (key, v, label, on) => `<button class="chip" data-set="${key}" data-v="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
+const group = (id, label, inner) => `<div class="q" id="${id}">${label}</div><div class="chips" role="group" aria-labelledby="${id}">${inner}</div>`;
+
 const STEPS = [
-  { id: "hello", save: ["name", "language"], view: () => `
-      <h1>Let's date your city 💘</h1>
-      <p class="lede">Six quick taps so I can find things you'll actually love. Prefer to talk? Just answer out loud, I'll fill this in.</p>
-      <div class="section-q">What should I call you?</div>
-      <input type="text" id="name" placeholder="Your first name" value="${esc(p.name)}">
-      <div class="section-q">Language</div>
-      <div class="chips">${[["en", "English"], ["es", "Español"], ["both", "Both"]].map(([v, l]) =>
-        `<button class="chip ${p.language === v ? "on" : ""}" data-set="language" data-v="${v}">${l}</button>`).join("")}</div>` },
-  { id: "goals", save: ["goals"], valid: () => p.goals.length > 0, view: () => `
-      <h1>What do you want more of${p.name ? ", " + esc(p.name) : ""}?</h1>
-      <p class="lede">Pick as many as you like.</p>
-      <div class="grid">${GOALS.map(([v, e, t, s]) => `<button class="tile ${p.goals.includes(v) ? "on" : ""}" data-toggle="goals" data-v="${v}">
-        <span class="e">${e}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>` },
-  { id: "taste", save: ["interests"], view: () => {
-      if (pairIdx >= PAIRS.length) return `<h1>Got your taste 👌</h1><p class="lede">Anything else you love?</p>
-        <input type="text" id="extra" placeholder="e.g. salsa, vinyl, Cuban coffee">
-        <div class="section-q">So far</div><div class="chips">${p.interests.map((i) => `<span class="chip on">${esc(i)}</span>`).join("")}</div>`;
-      const [a, b] = PAIRS[pairIdx];
-      const tile = ([e, t], side) => `<button class="tile" data-pair="${side}"><span class="e">${e}</span><b>${t}</b></button>`;
-      return `<h1>This or that?</h1><p class="lede">Go with your gut.</p>
-        <div class="versus">${tile(a, 0)}<span class="or">OR</span>${tile(b, 1)}</div>
-        <div class="pairs-n">${PAIRS.map((_, i) => `<i class="${i < pairIdx ? "done" : ""}"></i>`).join("")}</div>
-        <button class="skip" data-pair="skip">Neither, skip</button>`;
-    }, valid: () => pairIdx >= PAIRS.length },
-  { id: "vibe", save: ["social", "budget"], view: () => {
-      const si = SOCIAL.findIndex(([v]) => v === p.social), bi = BUDGET.findIndex(([v]) => v === p.budget);
-      return `<h1>What's your vibe?</h1><p class="lede">Drag to set it. You can change it anytime.</p>
-        <div class="slider"><div class="q">Who's coming? <span id="sv">${SOCIAL[si][1]}</span></div>
-          <input type="range" min="0" max="3" value="${si}" data-range="social">
-          <div class="lbl"><span>Solo</span><span>Crowd</span></div></div>
-        <div class="slider"><div class="q">Usual budget <span id="bv">${BUDGET[bi][1]}</span></div>
-          <input type="range" min="0" max="3" value="${bi}" data-range="budget">
-          <div class="lbl"><span>Free</span><span>Treat myself</span></div></div>`;
+  { id: "hello", fields: ["name", "language"],
+    view: () => `
+      <h1>${L("Let's date your city 💘", "Enamórate de tu ciudad 💘")}</h1>
+      <p class="lede">${L("Five quick steps so I can find things you'll actually love.", "Cinco pasos rápidos para encontrar planes que de verdad te gusten.")}</p>
+      <label class="q" for="name" style="display:block">${L("What should I call you?", "¿Cómo te llamo?")} <small>${L("optional", "opcional")}</small></label>
+      <input type="text" id="name" autocomplete="given-name" placeholder="${L("Your first name", "Tu nombre")}" value="${esc(p.name)}">
+      ${group("q-lang", L("Language", "Idioma"), LANGS.map(([v, l]) => chip("language", v, l, p.language === v)).join(""))}` },
+  { id: "goals", fields: ["goals"], valid: () => p.goals.length > 0, need: () => L("Pick at least one.", "Elige al menos una."),
+    view: () => `
+      <h1>${L("What do you want more of", "¿Qué quieres más")}${p.name ? ", " + esc(p.name) : ""}?</h1>
+      <p class="lede">${L("Pick as many as you like.", "Elige todas las que quieras.")}</p>
+      <div class="grid" role="group" aria-label="${L("Goals", "Metas")}">${GOALS.map(([v, e, t, s]) =>
+        `<button class="tile" data-toggle="goals" data-v="${v}" aria-pressed="${p.goals.includes(v)}">
+          <span class="e" aria-hidden="true">${e}</span><b>${tr(t)}</b><small>${tr(s)}</small></button>`).join("")}</div>` },
+  { id: "taste", fields: ["interests"],
+    view: () => `
+      <h1>${L("This or that?", "¿Esto o aquello?")}</h1>
+      <p class="lede">${L("Go with your gut. Tap again to undo, or skip any.", "Sigue tu instinto. Toca otra vez para deshacer, o salta cualquiera.")}</p>
+      ${PAIRS.map((pair, i) => `<div class="pair" role="group" aria-label="${L("Pick", "Elige")} ${i + 1}">
+        ${pair.map(([e, t], side) => `<button class="tile ${picks[i] != null ? "dim" : ""}" data-pair="${i}" data-side="${side}" aria-pressed="${picks[i] === side}">
+          <span class="e" aria-hidden="true">${e}</span><b>${tr(t)}</b></button>`).join(`<span class="or">${L("OR", "O")}</span>`)}</div>`).join("")}
+      <label class="q" for="extra" style="display:block">${L("Anything else you love?", "¿Algo más que te encante?")} <small>${L("optional, comma separated", "opcional, separado por comas")}</small></label>
+      <input type="text" id="extra" placeholder="${L("e.g. salsa, vinyl, Cuban coffee", "ej. salsa, vinilos, café cubano")}" value="${esc(extra)}">` },
+  { id: "plans", fields: ["budget", "social", "availability"],
+    valid: () => !!p.budget && p.availability.length > 0,
+    need: () => [!p.budget && L("pick a budget", "elige un presupuesto"), !p.availability.length && L("pick at least one time", "elige al menos un horario")]
+      .filter(Boolean).join(L(" and ", " y ")).replace(/^./, (c) => c.toUpperCase()) + ".",
+    view: () => `
+      <h1>${L("How do you like to go out?", "¿Cómo te gusta salir?")}</h1>
+      <p class="lede">${L("You can change these anytime.", "Puedes cambiarlo cuando quieras.")}</p>
+      ${group("q-budget", L("Usual budget", "Presupuesto habitual"), BUDGET.map(([v, l]) => chip("budget", v, tr(l), p.budget === v)).join(""))}
+      ${group("q-time", L("When are you usually free?", "¿Cuándo sueles estar libre?") + ` <small>${L("pick any", "elige varios")}</small>`,
+        TIMES.map(([v, l]) => `<button class="chip" data-toggle="availability" data-v="${v}" aria-pressed="${p.availability.includes(v)}">${tr(l)}</button>`).join(""))}
+      ${group("q-social", L("Who's usually coming?", "¿Con quién sueles ir?") + ` <small>${L("optional", "opcional")}</small>`,
+        SOCIAL.map(([v, l]) => chip("social", v, tr(l), p.social === v)).join(""))}` },
+  { id: "where", fields: ["home_neighborhood", "max_travel_minutes"], valid: () => !!p.home_neighborhood.trim(),
+    need: () => L("Pick a neighborhood, or type yours.", "Elige un barrio, o escribe el tuyo."),
+    view: () => {
+      const other = p.home_neighborhood && !(p.home_neighborhood in HOODS) ? p.home_neighborhood : "";
+      return `
+      <h1>${L("Where do you usually start from?", "¿Desde dónde sueles salir?")}</h1>
+      <p class="lede">${L("I measure distance in minutes, not miles.", "Mido la distancia en minutos, no en millas.")}</p>
+      <div class="row" style="margin-bottom:12px"><button class="btn" id="geo">📍 ${L("Use my location", "Usar mi ubicación")}</button><span class="note" id="geonote" aria-live="polite"></span></div>
+      <div class="chips" role="group" aria-label="${L("Neighborhood", "Barrio")}">${Object.keys(HOODS).map((h) => chip("home_neighborhood", h, h, p.home_neighborhood === h)).join("")}</div>
+      <input type="text" class="other" id="other" aria-label="${L("Somewhere else", "Otro lugar")}" placeholder="${L("Somewhere else? Type it", "¿Otro lugar? Escríbelo")}" value="${esc(other)}">
+      ${group("q-travel", L("How far will you go?", "¿Hasta dónde vas?"), TRAVEL.map((m) => chip("max_travel_minutes", m, `${m} min`, p.max_travel_minutes === m)).join(""))}`;
     } },
-  { id: "where", save: ["home_neighborhood", "max_travel_minutes"], valid: () => !!p.home_neighborhood, view: () => `
-      <h1>Where do you usually start from?</h1><p class="lede">I measure distance in minutes, not miles.</p>
-      <div class="loc"><button class="btn" id="geo">📍 Use my location</button><span class="note" id="geonote"></span></div>
-      <div class="chips">${Object.keys(HOODS).map((h) => `<button class="chip ${p.home_neighborhood === h ? "on" : ""}" data-set="home_neighborhood" data-v="${h}">${h}</button>`).join("")}</div>
-      <div class="section-q">How far will you go?</div>
-      <div class="chips">${TRAVEL.map((m) => `<button class="chip ${p.max_travel_minutes === m ? "on" : ""}" data-set="max_travel_minutes" data-v="${m}" data-num>${m} min</button>`).join("")}</div>` },
-  { id: "when", save: ["availability"], valid: () => p.availability.length > 0, view: () => `
-      <h1>When are you usually free?</h1><p class="lede">Tap the times that work. I'll time suggestions and reminders around them.</p>
-      <div class="week"><span></span><span class="h">Weekdays</span><span class="h">Weekends</span>
-        ${[["☀️ Daytime", "weekday_mornings", "weekend_days"], ["🌙 Evenings", "weeknights", "weekend_nights"]].map(([l, a, b]) =>
-          `<span class="r">${l}</span>${[a, b].map((v) => `<button class="slot ${p.availability.includes(v) ? "on" : ""}" data-toggle="availability" data-v="${v}">${p.availability.includes(v) ? "✓" : ""}</button>`).join("")}`).join("")}
-      </div>` },
   { id: "reveal", view: () => {
       const [title, emoji, blurb] = persona();
-      const goals = p.goals.map((g) => GOALS.find(([v]) => v === g)?.[2]).filter(Boolean).join(", ");
-      return `<div class="persona"><div class="e">${emoji}</div><h2>${esc(p.name ? p.name + ", " : "")}${title}</h2><p>${blurb}</p></div>
+      const goals = p.goals.map((g) => GOALS.find(([v]) => v === g)).filter(Boolean).map(([, , t]) => tr(t)).join(", ");
+      const ints = interests();
+      const plans = [labelOf(BUDGET, p.budget), p.availability.map((a) => labelOf(TIMES, a)).join(", "), labelOf(SOCIAL, p.social)].filter(Boolean).join(" · ");
+      const fact = (label, value, to) => `<div class="fact"><div><small>${label}</small><b class="${value ? "" : "empty"}">${value ? esc(value) : L("Not set", "Sin definir")}</b></div>
+        <button class="edit" data-edit="${to}" aria-label="${L("Edit", "Editar")} ${esc(label)}">${L("Edit", "Editar")}</button></div>`;
+      return `<div class="persona"><div class="k">${L("YOUR CITY PROFILE", "TU PERFIL")}</div><div class="e" aria-hidden="true">${emoji}</div>
+          <h2>${esc(p.name ? p.name + ", " : "")}${title}</h2><p>${blurb}</p></div>
         <div class="facts">
-          <div class="fact"><small>Into</small><b>${esc(goals)}</b></div>
-          <div class="fact"><small>Loves</small><b>${esc(p.interests.slice(0, 4).join(", ") || "Trying new things")}</b></div>
-          <div class="fact"><small>Home base</small><b>${esc(p.home_neighborhood)} · ${p.max_travel_minutes} min</b></div>
-          <div class="fact"><small>Vibe</small><b>${esc(SOCIAL.find(([v]) => v === p.social)[1])} · ${esc(BUDGET.find(([v]) => v === p.budget)[1])}</b></div>
+          ${fact(L("Into", "Te gusta"), goals, "goals")}
+          ${fact(L("Loves", "Te encanta"), ints.slice(0, 5).join(", "), "taste")}
+          ${fact(L("Going out", "Para salir"), plans, "plans")}
+          ${fact(L("Home base", "Punto de partida"), p.home_neighborhood && `${p.home_neighborhood} · ${p.max_travel_minutes} min`, "where")}
+          ${fact(L("Name & language", "Nombre e idioma"), [p.name, LANGS.find(([v]) => v === p.language)?.[1]].filter(Boolean).join(" · "), "hello")}
         </div>
         <div class="cta">
-          <button class="btn primary" data-cta="picks">Show my first picks</button>
-          <button class="btn" data-cta="watch">Keep an eye out for me every week</button>
+          <button class="btn primary" data-cta="picks">${L("Show my first picks", "Muéstrame mis primeros planes")}</button>
+          <button class="btn" data-cta="watch">${L("Keep an eye out for me every week", "Avísame cada semana")}</button>
         </div>`;
     } },
 ];
+const LAST = STEPS.length - 2;   // last question step; the one after is the reveal
+
 function persona() {
-  const top = p.goals[0];
+  // Goals the person chose count double; this-or-that picks break ties.
+  const score = {};
+  p.goals.forEach((g, i) => { score[g] = (score[g] || 0) + 2 + (p.goals.length - i) * 0.01; });
+  Object.entries(picks).forEach(([i, side]) => PAIRS[i][side][3].forEach((g) => { score[g] = (score[g] || 0) + 1; }));
+  const top = Object.entries(score).sort((a, b) => b[1] - a[1])[0]?.[0];
   const night = p.availability.some((a) => a.endsWith("nights"));
   const map = {
-    date_night: ["the Romantic", "🌅", "Golden hours, good tables, and the kind of night you talk about later."],
-    give_back: ["the Good Neighbor", "🌱", "You make the city better and meet great people doing it."],
-    get_cultured: ["the Culture Hunter", "🎨", "Openings, screenings, and whatever the city is making right now."],
-    pure_fun: [night ? "the Night Owl" : "the Fun Seeker", "🎉", "If there's a good time happening, you want in."],
-    learn_skill: ["the Lifelong Learner", "🧠", "Always picking up something new: a class, a club, a craft."],
-    grow_professionally: ["the Connector", "💼", "The right room, the right people, the next opportunity."],
-    local_gems: ["the Local Insider", "☕", "You find the spots before everyone else does."],
+    date_night: [L("the Romantic", "el alma romántica"), "🌅", L("Golden hours, good tables, and the kind of night you talk about later.", "Atardeceres, buenas mesas y noches de las que se habla después.")],
+    give_back: [L("the Good Neighbor", "el buen vecino"), "🌱", L("You make the city better and meet great people doing it.", "Haces la ciudad mejor y conoces gente genial en el camino.")],
+    get_cultured: [L("the Culture Hunter", "el cazador de cultura"), "🎨", L("Openings, screenings, and whatever the city is making right now.", "Inauguraciones, estrenos y lo que la ciudad está creando ahora.")],
+    pure_fun: [night ? L("the Night Owl", "el ave nocturna") : L("the Fun Seeker", "el buscador de diversión"), "🎉", L("If there's a good time happening, you want in.", "Si hay un buen plan, te apuntas.")],
+    learn_skill: [L("the Lifelong Learner", "el eterno aprendiz"), "🧠", L("Always picking up something new: a class, a club, a craft.", "Siempre aprendiendo algo: una clase, un club, un oficio.")],
+    grow_professionally: [L("the Connector", "el conector"), "💼", L("The right room, the right people, the next opportunity.", "El lugar correcto, la gente correcta, la próxima oportunidad.")],
+    local_gems: [L("the Local Insider", "el conocedor local"), "☕", L("You find the spots before everyone else does.", "Encuentras los sitios antes que nadie.")],
   };
-  return map[top] || ["the Explorer", "🧭", "Open to anything. Let's see what the city has."];
+  return map[top] || [L("the Explorer", "el explorador"), "🧭", L("Open to anything. Let's see what the city has.", "Abierto a todo. A ver qué tiene la ciudad.")];
 }
 
-// ---- Rendering + flow -----------------------------------------------------------------------
-let step = 0;
+// ---- Rendering: the step is drawn once; taps only update what changed (no flicker, focus stays put) ----
 const $ = (id) => document.getElementById(id);
-function draw() {
-  const s = STEPS[step];
+function draw(animate = true) {
+  const s = STEPS[step], reveal = s.id === "reveal";
+  document.documentElement.lang = p.language === "es" ? "es" : "en";
   $("stage").innerHTML = s.view();
-  $("stage").style.animation = "none"; void $("stage").offsetWidth; $("stage").style.animation = "";
-  $("progress").style.width = `${(step / (STEPS.length - 1)) * 100}%`;
-  $("stepn").textContent = step < STEPS.length - 1 ? `${step + 1} of ${STEPS.length - 1}` : "Done";
-  $("back").style.visibility = step ? "visible" : "hidden";
-  $("foot").style.display = s.id === "reveal" ? "none" : "flex";
-  $("next").textContent = step === STEPS.length - 2 ? "See my profile" : "Next";
-  $("next").disabled = s.valid ? !s.valid() : false;
-  $("hint").style.visibility = step === 0 ? "visible" : "hidden";
-  $("live").style.display = s.id === "reveal" ? "none" : "";
-  live();
+  $("stage").classList.remove("anim");
+  if (animate) { void $("stage").offsetWidth; $("stage").classList.add("anim"); }
+  $("segs").innerHTML = STEPS.slice(0, -1).map((_, i) => `<i class="${i < step || reveal ? "done" : i === step ? "now" : ""}"></i>`).join("");
+  $("stepn").textContent = reveal ? L("Done", "Listo") : `${step + 1} / ${LAST + 1}`;
+  $("back").classList.toggle("gone", step === 0 || (reveal && !editing));
+  $("back").setAttribute("aria-label", editing ? L("Back to profile", "Volver al perfil") : L("Back", "Atrás"));
+  $("fs").setAttribute("aria-label", L("Full screen", "Pantalla completa"));
+  $("footwrap").hidden = reveal;
+  $("talk").textContent = L("Rather talk? Just answer in the chat and I'll fill this in.", "¿Prefieres hablar? Responde en el chat y lo completo yo.");
+  $("need").textContent = "";
+  refresh();
 }
-function live() {
-  const bits = [p.name && `name <b>${esc(p.name)}</b>`, p.goals.length && `goals <b>${p.goals.length}</b>`,
-    p.interests.length && `interests <b>${esc(p.interests.join(", "))}</b>`, p.home_neighborhood && `from <b>${esc(p.home_neighborhood)}</b>`]
-    .filter(Boolean);
-  $("live").innerHTML = bits.length ? "What I know so far: " + bits.join(" · ") : "";
+function refresh() {
+  const s = STEPS[step];
+  $("next").textContent = editing ? L("Save", "Guardar") : step === LAST ? L("See my profile", "Ver mi perfil") : L("Next", "Siguiente");
+  const ok = s.valid ? s.valid() : true;
+  $("next").setAttribute("aria-disabled", String(!ok));
+  if (ok) $("need").textContent = "";
+}
+function sync(key) {   // update pressed state for one field's buttons
+  document.querySelectorAll(`[data-set="${key}"], [data-toggle="${key}"]`).forEach((b) => {
+    const v = "num" in b.dataset || key === "max_travel_minutes" ? +b.dataset.v : b.dataset.v;
+    b.setAttribute("aria-pressed", String(Array.isArray(p[key]) ? p[key].includes(v) : p[key] === v));
+  });
+}
+
+// ---- Saving ---------------------------------------------------------------------------------
+function status(text, cls = "", retry = false) {
+  $("status").className = "status " + cls;
+  $("status").innerHTML = esc(text) + (retry ? ` <button id="retry">${L("Retry", "Reintentar")}</button>` : "");
 }
 async function persist(fields) {
-  const at = step + 1;
-  fields.forEach((f) => answered.add(f));
-  const args = Object.fromEntries(fields.map((f) => [f, p[f]]).filter(([, v]) => v !== "" && !(Array.isArray(v) && !v.length)));
+  const vals = { ...p, interests: interests() };
+  const args = Object.fromEntries(fields.map((f) => [f, vals[f]]).filter(([, v]) => filled(v)));
   if (!Object.keys(args).length) return;
+  status(L("Saving…", "Guardando…"));
   try {
     await saveProfile(args);
-    $("saved").classList.add("show"); setTimeout(() => $("saved").classList.remove("show"), 1200);
-  } catch {}
+    failed = null;
+    status(L("Saved ✓", "Guardado ✓"), "ok");
+    setTimeout(() => { if ($("status").textContent.startsWith(L("Saved", "Guardado"))) status(""); }, 1500);
+  } catch {
+    failed = { ...(failed || {}), ...args };
+    status(L("Couldn't save.", "No se pudo guardar."), "err", true);
+    return;
+  }
   // Keep the model in the loop, so the person can switch to talking at any point.
-  const known = Object.fromEntries([...answered].map((f) => [f, p[f]]));
-  tellModel(`City Picks onboarding: step ${at} of ${STEPS.length - 1} done in the card. Already answered: ${JSON.stringify(known)}. Don't re-ask these.`).catch(() => {});
+  // Only what the person actually answered (here or before), never untouched defaults like the 20 min travel time.
+  const known = Object.fromEntries([...new Set([...touched, ...prefilled])].map((k) => [k, vals[k]]).filter(([, v]) => filled(v)));
+  tellModel(`City Picks onboarding (card): saved so far ${JSON.stringify(known)}. Don't re-ask these.`).catch(() => {});
 }
-function addUnique(key, vals) { p[key] = [...new Set([...p[key], ...vals])]; }
+
+function readInputs() {
+  if ($("name")) { p.name = $("name").value.trim(); touched.add("name"); }
+  if ($("extra")) extra = $("extra").value;
+}
+function goNext() {
+  const s = STEPS[step];
+  readInputs();
+  if (s.valid && !s.valid()) {
+    $("need").textContent = s.need();
+    $("stage").querySelector("button, input")?.focus();
+    return;
+  }
+  if (s.fields) persist(s.fields);
+  step = editing ? STEPS.length - 1 : step + 1;
+  editing = false;
+  draw();
+  // Focus the new step's heading (screen readers announce it) rather than the first option,
+  // whose focus ring would look like a pre-selected answer.
+  const h = $("stage").querySelector("h1, h2");
+  if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
 
 document.addEventListener("click", async (ev) => {
   const t = ev.target.closest("button");
   if (!t) return;
+  interacted = true;
   if (t.id === "fs") return goFullscreen().catch(() => {});
-  if (t.id === "back") { step = Math.max(0, step - 1); if (STEPS[step].id === "taste") pairIdx = 0; return draw(); }
-  if (t.id === "next") {
-    const s = STEPS[step];
-    if (s.id === "hello") p.name = $("name").value.trim();
-    if (s.id === "taste") addUnique("interests", ($("extra")?.value || "").split(",").map((x) => x.trim()).filter(Boolean));
-    if (s.save) persist(s.save);
-    step++; return draw();
-  }
+  if (t.id === "retry" && failed) { const f = Object.keys(failed); failed = null; return persist(f); }
+  if (t.id === "back") { readInputs(); step = editing ? STEPS.length - 1 : Math.max(0, step - 1); editing = false; return draw(); }
+  if (t.id === "next") return goNext();
+  if (t.dataset.edit) { editing = true; step = STEPS.findIndex((s) => s.id === t.dataset.edit); return draw(); }
   if (t.dataset.set) {
-    p[t.dataset.set] = "num" in t.dataset ? +t.dataset.v : t.dataset.v;
-    if (t.dataset.set === "home_neighborhood") $("geonote") && ($("geonote").textContent = "");
-    return draw();
+    const k = t.dataset.set;
+    p[k] = k === "max_travel_minutes" ? +t.dataset.v : t.dataset.v;
+    touched.add(k);
+    if (k === "language") { readInputs(); draw(false); document.querySelector(`[data-set="language"][data-v="${p.language}"]`)?.focus(); return; }
+    if (k === "home_neighborhood") { if ($("other")) $("other").value = ""; if ($("geonote")) $("geonote").textContent = ""; }
+    sync(k); return refresh();
   }
   if (t.dataset.toggle) {
     const k = t.dataset.toggle, v = t.dataset.v;
     p[k] = p[k].includes(v) ? p[k].filter((x) => x !== v) : [...p[k], v];
-    return draw();
+    touched.add(k); sync(k); return refresh();
   }
   if (t.dataset.pair) {
-    if (t.dataset.pair !== "skip") {
-      const [, label, tags] = PAIRS[pairIdx][+t.dataset.pair];
-      pairsPicked.push(label);
-      addUnique("interests", tags.interests || []);
-    }
-    pairIdx++;
-    if (pairIdx === PAIRS.length) persist(["interests"]);
-    return draw();
+    const i = +t.dataset.pair, side = +t.dataset.side;
+    if (picks[i] === side) delete picks[i]; else picks[i] = side;
+    touched.add("interests");
+    t.parentElement.querySelectorAll(".tile").forEach((b) => {
+      b.setAttribute("aria-pressed", String(picks[i] === +b.dataset.side));
+      b.classList.toggle("dim", picks[i] != null);
+    });
+    return refresh();
   }
   if (t.id === "geo") {
     const note = $("geonote");
-    if (!navigator.geolocation) { note.textContent = "Location isn't available here. Pick one below."; return; }
-    note.textContent = "Finding you…";
+    if (!navigator.geolocation) { note.textContent = L("Location isn't available here. Pick one below.", "La ubicación no está disponible. Elige abajo."); return; }
+    note.textContent = L("Finding you…", "Buscándote…");
     navigator.geolocation.getCurrentPosition((pos) => {
       const { latitude: a, longitude: b } = pos.coords;
       const [hood] = Object.entries(HOODS).sort(([, x], [, y]) => Math.hypot(x[0] - a, x[1] - b) - Math.hypot(y[0] - a, y[1] - b))[0];
-      p.home_neighborhood = hood; draw(); $("geonote").textContent = `Looks like you're near ${hood}.`;
-    }, () => { note.textContent = "No permission. Pick one below."; }, { timeout: 8000 });
+      p.home_neighborhood = hood; touched.add("home_neighborhood");
+      if ($("other")) $("other").value = "";
+      sync("home_neighborhood"); refresh();
+      if ($("geonote")) $("geonote").textContent = L(`Looks like you're near ${hood}.`, `Parece que estás cerca de ${hood}.`);
+    }, () => { note.textContent = L("No permission. Pick one below.", "Sin permiso. Elige abajo."); }, { timeout: 8000 });
     return;
   }
-  if (t.dataset.cta === "picks") {
-    t.disabled = true; t.textContent = "On it…";
-    say(`I just finished my City Picks profile. Show me my first picks${p.availability.some((a) => a.startsWith("weekend")) ? " for this weekend" : ""}.`).catch(() => {});
-  }
-  if (t.dataset.cta === "watch") {
-    t.disabled = true; t.textContent = "Asked ✓";
-    say("Keep an eye out for me: set up the City Picks routines (get_routines) if you can schedule tasks.").catch(() => {});
+  if (t.dataset.cta) {
+    const label = t.textContent;
+    const text = t.dataset.cta === "picks"
+      ? `I just finished my City Picks profile. Show me my first picks${p.availability.some((a) => a.startsWith("weekend")) ? " for this weekend" : ""}.`
+      : "Keep an eye out for me: set up the City Picks routines (get_routines) if you can schedule tasks.";
+    t.disabled = true; t.textContent = L("Sending…", "Enviando…");
+    try {
+      await withTimeout(say(text), 10000);
+      t.classList.add("done");
+      t.textContent = t.dataset.cta === "picks" ? L("Asked ✓  Your picks are coming in the chat", "Listo ✓  Tus planes llegan en el chat")
+                                                : L("Asked ✓  I'll check in weekly", "Listo ✓  Te aviso cada semana");
+    } catch {
+      t.disabled = false; t.textContent = label + L(" (try again)", " (reintentar)");
+    }
   }
 });
 document.addEventListener("input", (ev) => {
-  const r = ev.target.closest("[data-range]");
-  if (!r) return;
-  if (r.dataset.range === "social") { p.social = SOCIAL[+r.value][0]; $("sv").textContent = SOCIAL[+r.value][1]; }
-  if (r.dataset.range === "budget") { p.budget = BUDGET[+r.value][0]; $("bv").textContent = BUDGET[+r.value][1]; }
+  interacted = true;
+  if (ev.target.id === "name") { p.name = ev.target.value.trim(); touched.add("name"); }
+  if (ev.target.id === "extra") { extra = ev.target.value; touched.add("interests"); }
+  if (ev.target.id === "other") {
+    p.home_neighborhood = ev.target.value.trim(); touched.add("home_neighborhood");
+    if ($("geonote")) $("geonote").textContent = "";
+    sync("home_neighborhood"); refresh();
+  }
+});
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter" && ev.target.matches("input[type=text]")) { ev.preventDefault(); goNext(); }
 });
 
 // ---- Preview outside Claude: a fake host that logs what the card would send --------------------
+// ?returning shows the summary a returning person sees; ?lang=es starts in Spanish; ?fail makes saves fail.
+const qs = new URLSearchParams(location.search);
 function previewHost(msg) {
   const log = document.querySelector(".hostlog") || (() => {
     const el = document.createElement("aside");
@@ -416,13 +542,18 @@ function previewHost(msg) {
     log.append(line); log.scrollTop = log.scrollHeight;
   }
   if (msg.id != null) {
-    const result = msg.method === "ui/request-display-mode" ? { mode: msg.params.mode } : {};
-    setTimeout(() => window.dispatchEvent(new MessageEvent("message", { data: { jsonrpc: "2.0", id: msg.id, result } })), 60);
+    const fail = qs.has("fail") && msg.method === "tools/call";
+    const reply = fail ? { error: { code: -1, message: "preview failure" } }
+      : { result: msg.method === "ui/request-display-mode" ? { mode: msg.params.mode } : {} };
+    setTimeout(() => window.dispatchEvent(new MessageEvent("message", { data: { jsonrpc: "2.0", id: msg.id, ...reply } })), 250);
   }
 }
 
+if (qs.get("lang") === "es") p.language = "es";
 draw();
 if (IN_HOST) connect();
+else if (qs.has("returning")) prefill({ name: "Ana", language: "en", goals: ["get_cultured", "date_night"], interests: ["jazz", "art"],
+  availability: ["weekend_nights"], social: "bring_a_friend", budget: "under_25", home_neighborhood: "Wynwood", max_travel_minutes: 20 });
 </script>
 </body>
 </html>

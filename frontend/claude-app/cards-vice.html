@@ -59,6 +59,8 @@
   .btn.book.done { background: var(--teal); }
   .btn:disabled { opacity: .55; cursor: default; }
   .empty { padding: 8px 16px; font-size: 13px; color: var(--muted); }
+  .setup { margin: 0 16px; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; display: flex; flex-direction: column; gap: 10px; max-width: 420px; }
+  .setup .btn { flex: none; }
   .hint { padding: 4px 16px 0; font-size: 11.5px; color: var(--faint); }
 
   /* Detail view (tap a card) */
@@ -77,6 +79,7 @@
   .facts dd.hot { color: var(--teal); font-weight: 600; }
   .desc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--soft); }
   .src { font-size: 11.5px; color: var(--faint); }
+  .detail .media .map { aspect-ratio: 4 / 3; border: 0; border-radius: 14px; width: 100%; display: block; background: var(--line); }
   .maplinks { display: flex; gap: 8px; flex-wrap: wrap; }
   .maplinks button { height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--night); color: var(--teal); font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
   .close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--night); color: var(--soft); display: grid; place-items: center; }
@@ -122,7 +125,7 @@ window.addEventListener("message", (e) => {
     m.error ? p.reject(m.error) : p.resolve(m.result);
     return;
   }
-  if (m.method === "ui/notifications/tool-result") render(m.params?.structuredContent);
+  if (m.method === "ui/notifications/tool-result") render(withPhotos(m.params));
   else if (m.method === "ui/resource-teardown") window.parent.postMessage({ jsonrpc: "2.0", id: m.id, result: {} }, "*");
 });
 
@@ -184,6 +187,13 @@ function ago(iso) {
   return h < 1 ? "checked just now" : h < 48 ? `checked ${h}h ago` : `checked ${Math.round(h / 24)}d ago`;
 }
 // Real photo first; if it's missing or blocked, the pre-generated illustration.
+// Photos from sites Claude doesn't allow arrive inlined in _meta (kept out of the model's context), by card position.
+function withPhotos(result) {
+  const data = result?.structuredContent;
+  const photos = result?._meta?.["dale/images"] || {};
+  (data?.events || []).forEach((e, i) => { if (photos[i]) e.image_url = photos[i]; });
+  return data;
+}
 function img(e) {
   const fb = e.fallback_image ? esc(e.fallback_image) : "";
   const src = e.image_url ? esc(e.image_url) : fb;
@@ -199,6 +209,10 @@ const nice = (vals) => vals.filter(Boolean).map((v) => {
 }).join(" · ");
 const place = (e) => [e.venue?.name, e.venue?.neighborhood].filter(Boolean).join(" · ");
 const mapQuery = (e) => [e.venue?.name, e.venue?.address || e.venue?.neighborhood, "Miami"].filter(Boolean).join(", ");
+// "Book it" asks Claude to do the booking (in a browser, if it has one) instead of sending the person to the page.
+const bookRequest = (e, details) => e.signup?.type === "walk_in" || !e.signup?.url
+  ? `I'm going to "${e.title}" (${details}). Find out if I need to book or can just show up, then add it to my calendar or set a reminder if you can.`
+  : `Book "${e.title}" for me (${details}). ${e.signup.type === "rsvp" ? "RSVP" : "Booking"} page: ${e.signup.url}. Do it for me if you can use a browser, and check with me before paying. Then add it to my calendar or set a reminder if you can.`;
 const bookLabel = (e) => e.signup?.type === "ticket" ? "Get tickets" : e.signup?.type === "rsvp" ? "RSVP" : "Book it";
 const alertTag = (e) => e.status && e.status !== "scheduled" ? `<span class="tag alert">${esc(e.status.replace("_", " "))}</span>` : "";
 
@@ -212,7 +226,23 @@ function render(data) {
   if (!data) return;
   lastData = data;
   if (data.view === "update") return renderUpdate(data);
+  if (data.view === "onboarding") return renderNeedProfile();
   renderCards(data);
+}
+
+// No profile yet: recommend_things_to_do can't rank anything, so point at the onboarding card.
+function renderNeedProfile() {
+  $("sub").textContent = "";
+  app.innerHTML = `<div class="setup">
+      <p class="title">First, let's get to know you</p>
+      <p class="why">Five quick steps (or just tell me in the chat) and your picks will fit you.</p>
+      <button class="btn book" data-setup>Set up my profile</button>
+    </div>`;
+  app.querySelector("[data-setup]").onclick = (ev) => {
+    ev.currentTarget.disabled = true;
+    ev.currentTarget.textContent = "Asked ✓";
+    say("Let's set up my City Picks profile first (start_onboarding).");
+  };
 }
 
 // ---- Cards --------------------------------------------------------------------
@@ -230,7 +260,7 @@ function cardHtml(e, i) {
     </div>
     <div class="actions">
       <button class="btn" data-act="pass">Pass</button>
-      <button class="btn book ${going ? "done" : ""}" data-act="go" ${e.status === "cancelled" || going ? "disabled" : ""}>${going ? "Booked ✓" : bookLabel(e)}</button>
+      <button class="btn book ${going ? "done" : ""}" data-act="go" ${e.status === "cancelled" || going ? "disabled" : ""}>${going ? "Going ✓" : bookLabel(e)}</button>
     </div>
   </article>`;
 }
@@ -259,6 +289,8 @@ function renderDetail(i) {
     <button class="close" data-act="back" aria-label="Back to picks">${ICON.close}</button>
     <div class="media">
       <div class="pic">${img(e)}</div>
+      <iframe class="map" title="Map of ${esc(e.venue?.name || "the venue")}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=${encodeURIComponent(mapQuery(e))}&z=15&output=embed"></iframe>
       <div class="maplinks">
         <button data-act="map">${ICON.pin} Open in Google Maps</button>
         <button data-act="directions">${ICON.route} Directions</button>
@@ -274,7 +306,7 @@ function renderDetail(i) {
       <div class="actions">
         <button class="btn" data-act="pass">Pass</button>
         <button class="save ${saved ? "on" : ""}" data-act="save" aria-label="${saved ? "Saved" : "Save for later"}" aria-pressed="${saved}">${ICON.bookmark}</button>
-        <button class="btn book ${going ? "done" : ""}" data-act="go" ${e.status === "cancelled" || going ? "disabled" : ""}>${going ? "Booked ✓" : bookLabel(e)}</button>
+        <button class="btn book ${going ? "done" : ""}" data-act="go" ${e.status === "cancelled" || going ? "disabled" : ""}>${going ? "Going ✓" : bookLabel(e)}</button>
       </div>
     </div>
   </section>`;
@@ -311,8 +343,7 @@ document.addEventListener("click", (ev) => {
   if (act === "go") {
     marks.going.add(e.id);
     callTool("record_swipe", { event_id: e.id, action: "going" });
-    if (e.signup?.url) openLink(e.signup.url);
-    say(`I'm going to "${e.title}" (${when(e, true)}, ${place(e)}). Add it to my calendar or set a reminder if you can.`);
+    say(bookRequest(e, `${when(e, true)}, ${place(e)}, ${price(e.price)}`));
     return refresh();
   }
 });
