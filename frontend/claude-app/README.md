@@ -54,7 +54,38 @@ those need the model to do something next.
 }
 ```
 
-**claude.ai** (web or mobile). Claude needs a public HTTPS URL:
+**claude.ai** (web or mobile). The hosted server runs on Railway, so your computer doesn't need to be on. Go to Settings → Connectors → Add custom connector and enter:
+
+```
+https://dale-mcp-production.up.railway.app/mcp
+```
+
+### Hosting on Railway
+
+The `dale-mcp` project on Railway runs one service, `dale-mcp`, deployed from the CLI (no GitHub link). To ship changes, run this from the repo root:
+
+```bash
+railway up --service dale-mcp      # uploads the folder (respects .gitignore), builds, deploys
+railway logs --service dale-mcp    # check it started
+```
+
+The service is configured with Railway variables, set with `railway variables --service dale-mcp --set KEY=value`:
+
+| Variable | Value | Why |
+|---|---|---|
+| `RAILPACK_START_CMD` | `python frontend/claude-app/server.py --http` | Railway's builder can't detect a start command for this layout |
+| `RAILPACK_PYTHON_VERSION` | `3.13` | `requires-python` alone doesn't pick a version |
+| `HOST` | `0.0.0.0` | the server binds to `127.0.0.1` unless this is set |
+| `CITY_PICKS_STATE` | `/data/users.json` | profiles live on the `/data` volume, so they survive redeploys |
+| `TAVILY_API_KEY` | from `.env` | used by `search_city` |
+
+Railway sets `PORT` and `RAILWAY_PUBLIC_DOMAIN` itself. The server reads both, so `MCP_ALLOWED_HOSTS` isn't needed there.
+
+The connector icon comes from `brand/dale-icon-128.png`. The server sends it in `serverInfo.icons` and also serves it at `/favicon.ico` for clients that use the domain's favicon. claude.ai caches the icon when the connector is added, so remove and re-add the connector after you change it.
+
+### Local server over a tunnel
+
+To test local changes from claude.ai before deploying, expose your machine with a tunnel:
 
 ```bash
 uv run frontend/claude-app/server.py --http          # serves http://127.0.0.1:8000/mcp
@@ -63,7 +94,7 @@ cloudflared tunnel --url http://127.0.0.1:8000       # prints https://<name>.try
 MCP_ALLOWED_HOSTS=<name>.trycloudflare.com uv run frontend/claude-app/server.py --http
 ```
 
-Then go to Settings → Connectors → Add custom connector and enter `https://<name>.trycloudflare.com/mcp`.
+Then add `https://<name>.trycloudflare.com/mcp` as a custom connector (use a different name from the hosted Dale connector).
 
 Try: *"I'm in Brickell, want a date night or to give back this weekend, under $25. What should I do?"*
 

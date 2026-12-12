@@ -29,7 +29,7 @@ from dotenv import load_dotenv
 from mcp.server.apps import Apps, ResourceCsp, ResourcePermissions
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
-from mcp.types import CallToolResult, TextContent
+from mcp.types import CallToolResult, Icon, TextContent
 from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -728,8 +728,14 @@ def how_was_it() -> str:
     return "Use City Picks: call check_for_updates, then ask me how each past event went and save it with record_feedback."
 
 
+BRAND = Path(__file__).parent / "brand"
+_ICON_PNG = (BRAND / "dale-icon-128.png").read_bytes()
+
 mcp = MCPServer(
     "city-picks",
+    title="Dale",
+    # Shown next to the connector in clients that read serverInfo.icons. A data: URI works behind any tunnel.
+    icons=[Icon(src="data:image/png;base64," + base64.b64encode(_ICON_PNG).decode(), mime_type="image/png", sizes=["128x128"])],
     instructions=(
         f"City Picks helps people date their city ({CITY}): it learns who they are, then suggests things to do.\n"
         f"Use it whenever someone talks about free time or going out ({TRIGGERS}), even if they don't name it.\n"
@@ -756,15 +762,24 @@ for _fn, _kw in _prompts:
     mcp.prompt(**_kw)(_fn)
 
 
+# Clients that don't read serverInfo.icons fall back to the server domain's favicon.
+@mcp.custom_route("/favicon.ico", methods=["GET"])
+async def favicon(_request):
+    from starlette.responses import Response
+    return Response(_ICON_PNG, media_type="image/png")
+
+
 if __name__ == "__main__":
     if "--http" in sys.argv:
         # Add your tunnel hostname (e.g. abc.trycloudflare.com) to MCP_ALLOWED_HOSTS.
         # MCP_ALLOWED_HOSTS=* accepts any Host header: for tunnels whose hostname rotates (dev only).
         extra = [h for h in os.getenv("MCP_ALLOWED_HOSTS", "").split(",") if h]
+        if os.getenv("RAILWAY_PUBLIC_DOMAIN"):  # set by Railway once the service has a domain
+            extra.append(os.environ["RAILWAY_PUBLIC_DOMAIN"])
         security = TransportSecuritySettings(
             enable_dns_rebinding_protection="*" not in extra,
             allowed_hosts=["127.0.0.1:*", "localhost:*", *extra],
         )
-        mcp.run("streamable-http", host="127.0.0.1", port=int(os.getenv("PORT", 8000)), transport_security=security)
+        mcp.run("streamable-http", host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", 8000)), transport_security=security)
     else:
         mcp.run()
