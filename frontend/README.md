@@ -56,6 +56,8 @@ Card tips:
 - `price_level: "unknown"`: hide the price.
 - `kind: "ongoing"`: show "Through Jan 15" from `available_until`. Good candidates for "save for later".
 - `status: "sold_out"` items are already filtered out by the API.
+- `image_url: null` (about 2 in 3 events): show a placeholder picked by the first `format` (concert, market, class…).
+- `image_expires: true`: Instagram/Facebook image; if it fails to load, fall back to the placeholder.
 
 ## Decisions to make
 
