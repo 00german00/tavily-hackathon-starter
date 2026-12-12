@@ -5,3 +5,6 @@ __pycache__/
 .ipynb_checkpoints/
 .tavily/
 .DS_Store
+
+# Raw search results from data/collect.py (re-creatable, can be large)
+data/raw/
