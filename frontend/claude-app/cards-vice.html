@@ -209,6 +209,10 @@ const nice = (vals) => vals.filter(Boolean).map((v) => {
 }).join(" · ");
 const place = (e) => [e.venue?.name, e.venue?.neighborhood].filter(Boolean).join(" · ");
 const mapQuery = (e) => [e.venue?.name, e.venue?.address || e.venue?.neighborhood, "Miami"].filter(Boolean).join(", ");
+// "Book it" asks Claude to do the booking (in a browser, if it has one) instead of sending the person to the page.
+const bookRequest = (e, details) => e.signup?.type === "walk_in" || !e.signup?.url
+  ? `I'm going to "${e.title}" (${details}). Find out if I need to book or can just show up, then add it to my calendar or set a reminder if you can.`
+  : `Book "${e.title}" for me (${details}). ${e.signup.type === "rsvp" ? "RSVP" : "Booking"} page: ${e.signup.url}. Do it for me if you can use a browser, and check with me before paying. Then add it to my calendar or set a reminder if you can.`;
 const bookLabel = (e) => e.signup?.type === "ticket" ? "Get tickets" : e.signup?.type === "rsvp" ? "RSVP" : "Book it";
 const alertTag = (e) => e.status && e.status !== "scheduled" ? `<span class="tag alert">${esc(e.status.replace("_", " "))}</span>` : "";
 
@@ -256,7 +260,7 @@ function cardHtml(e, i) {
     </div>
     <div class="actions">
       <button class="btn" data-act="pass">Pass</button>
-      <button class="btn book ${going ? "done" : ""}" data-act="go" ${e.status === "cancelled" || going ? "disabled" : ""}>${going ? "Booked ✓" : bookLabel(e)}</button>
+      <button class="btn book ${going ? "done" : ""}" data-act="go" ${e.status === "cancelled" || going ? "disabled" : ""}>${going ? "Going ✓" : bookLabel(e)}</button>
     </div>
   </article>`;
 }
@@ -302,7 +306,7 @@ function renderDetail(i) {
       <div class="actions">
         <button class="btn" data-act="pass">Pass</button>
         <button class="save ${saved ? "on" : ""}" data-act="save" aria-label="${saved ? "Saved" : "Save for later"}" aria-pressed="${saved}">${ICON.bookmark}</button>
-        <button class="btn book ${going ? "done" : ""}" data-act="go" ${e.status === "cancelled" || going ? "disabled" : ""}>${going ? "Booked ✓" : bookLabel(e)}</button>
+        <button class="btn book ${going ? "done" : ""}" data-act="go" ${e.status === "cancelled" || going ? "disabled" : ""}>${going ? "Going ✓" : bookLabel(e)}</button>
       </div>
     </div>
   </section>`;
@@ -339,8 +343,7 @@ document.addEventListener("click", (ev) => {
   if (act === "go") {
     marks.going.add(e.id);
     callTool("record_swipe", { event_id: e.id, action: "going" });
-    if (e.signup?.url) openLink(e.signup.url);
-    say(`I'm going to "${e.title}" (${when(e, true)}, ${place(e)}). Add it to my calendar or set a reminder if you can.`);
+    say(bookRequest(e, `${when(e, true)}, ${place(e)}, ${price(e.price)}`));
     return refresh();
   }
 });
