@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="236" viewBox="0 0 528 236">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2b53"/>
+      <stop offset="1" stop-color="#2c3d6e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="528" height="236" fill="url(#bg)"/>
+
+  <!-- Side walls / curtains -->
+  <path d="M60 0H150V200H60Z" fill="#b8401f"/>
+  <path d="M378 0H468V200H378Z" fill="#b8401f"/>
+  <path d="M88 0V200M114 0V200M136 0V200M392 0V200M414 0V200M440 0V200" stroke="#e4572e" stroke-width="3" opacity="0.7"/>
+  <path d="M100 0C110 60 120 120 152 160L152 0Z" fill="#e4572e"/>
+  <path d="M428 0C418 60 408 120 376 160L376 0Z" fill="#e4572e"/>
+
+  <!-- Screen -->
+  <rect x="150" y="30" width="228" height="124" rx="4" fill="#fff4e0"/>
+  <rect x="160" y="40" width="208" height="104" fill="#f8c27a"/>
+  <rect x="160" y="40" width="208" height="54" fill="#f2a541"/>
+  <circle cx="264" cy="96" r="28" fill="#e4572e"/>
+  <rect x="160" y="100" width="208" height="44" fill="#1b9aaa"/>
+  <path d="M160 112C190 106 210 118 240 112S300 106 330 112S360 116 368 112" stroke="#8fd3da" stroke-width="3" fill="none"/>
+  <path d="M160 128C190 122 214 134 244 128S304 122 334 128S360 132 368 128" stroke="#8fd3da" stroke-width="3" fill="none"/>
+
+  <!-- Palm silhouette on screen -->
+  <path d="M206 100C208 82 212 66 220 52" stroke="#2f8f5b" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M220 52C206 44 194 48 186 58C200 52 210 54 220 52Z" fill="#2f8f5b"/>
+  <path d="M220 52C232 42 246 44 252 54C240 50 230 50 220 52Z" fill="#2f8f5b"/>
+  <path d="M220 52C214 40 216 32 222 26C224 36 224 44 220 52Z" fill="#2f8f5b"/>
+  <path d="M220 52C228 58 232 68 230 78C226 66 222 60 220 52Z" fill="#2f8f5b"/>
+
+  <!-- Valance -->
+  <path d="M90 0H438V24C426 34 410 34 398 24C386 34 370 34 358 24C346 34 330 34 318 24C306 34 290 34 278 24C266 34 250 34 238 24C226 34 210 34 198 24C186 34 170 34 158 24C146 34 130 34 118 24C106 34 96 32 90 24Z" fill="#e4572e"/>
+
+  <!-- Projector beam -->
+  <path d="M264 236L156 34H372Z" fill="#fff4e0" opacity="0.1"/>
+
+  <!-- Back row seats -->
+  <rect x="0" y="176" width="528" height="60" fill="#16213f"/>
+  <g fill="#e4572e">
+    <rect x="96" y="168" width="44" height="30" rx="10"/>
+    <rect x="148" y="168" width="44" height="30" rx="10"/>
+    <rect x="200" y="168" width="44" height="30" rx="10"/>
+    <rect x="284" y="168" width="44" height="30" rx="10"/>
+    <rect x="336" y="168" width="44" height="30" rx="10"/>
+    <rect x="388" y="168" width="44" height="30" rx="10"/>
+  </g>
+
+  <!-- Audience (faceless) -->
+  <g fill="#1d2b53">
+    <circle cx="170" cy="158" r="13"/>
+    <path d="M148 200C148 180 158 172 170 172S192 180 192 200Z"/>
+    <circle cx="222" cy="162" r="12"/>
+    <path d="M202 200C202 182 211 175 222 175S242 182 242 200Z"/>
+    <circle cx="306" cy="160" r="13"/>
+    <path d="M284 200C284 180 294 173 306 173S328 180 328 200Z"/>
+    <circle cx="358" cy="156" r="14"/>
+    <path d="M335 200C335 179 346 171 358 171S381 179 381 200Z"/>
+  </g>
+
+  <!-- Hair accent -->
+  <path d="M344 152C346 140 370 138 372 152C364 146 352 146 344 152Z" fill="#f2a541"/>
+
+  <!-- Popcorn bucket -->
+  <g>
+    <circle cx="246" cy="164" r="6" fill="#fff4e0"/>
+    <circle cx="254" cy="160" r="7" fill="#fff4e0"/>
+    <circle cx="262" cy="165" r="6" fill="#fff4e0"/>
+    <circle cx="252" cy="168" r="6" fill="#fff4e0"/>
+    <path d="M240 168H268L264 200H244Z" fill="#fff4e0"/>
+    <path d="M246 168H252L251 200H247Z" fill="#e4572e"/>
+    <path d="M258 168H264L261 200H256Z" fill="#e4572e"/>
+  </g>
+
+  <!-- Front row seats -->
+  <g fill="#b8401f">
+    <rect x="70" y="206" width="56" height="34" rx="12"/>
+    <rect x="134" y="206" width="56" height="34" rx="12"/>
+    <rect x="198" y="206" width="56" height="34" rx="12"/>
+    <rect x="274" y="206" width="56" height="34" rx="12"/>
+    <rect x="338" y="206" width="56" height="34" rx="12"/>
+    <rect x="402" y="206" width="56" height="34" rx="12"/>
+  </g>
+
+  <!-- Floor lights -->
+  <g fill="#f2a541">
+    <circle cx="40" cy="226" r="3"/>
+    <circle cx="488" cy="226" r="3"/>
+    <circle cx="264" cy="228" r="3"/>
+  </g>
+</svg>

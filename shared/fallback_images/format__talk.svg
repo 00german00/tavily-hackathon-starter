@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="236" viewBox="0 0 528 236">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4e0"/>
+      <stop offset="1" stop-color="#fbd9a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="528" height="236" fill="url(#bg)"/>
+  <!-- edge palms -->
+  <g fill="#2f8f5b" opacity="0.35">
+    <path d="M30 236 L38 120 L44 120 L40 236 Z"/>
+    <path d="M41 122 Q10 100 -10 120 Q15 108 41 126 Z"/>
+    <path d="M41 122 Q70 96 95 112 Q68 106 41 126 Z"/>
+    <path d="M41 122 Q30 90 5 82 Q32 100 41 126 Z"/>
+    <path d="M488 236 L494 128 L500 128 L496 236 Z"/>
+    <path d="M497 130 Q470 106 444 120 Q472 114 497 134 Z"/>
+    <path d="M497 130 Q525 104 548 118 Q522 112 497 134 Z"/>
+    <path d="M497 130 Q510 96 530 88 Q505 108 497 134 Z"/>
+  </g>
+  <!-- stage -->
+  <rect x="0" y="160" width="528" height="76" fill="#f2a541"/>
+  <rect x="0" y="160" width="528" height="8" fill="#e4572e"/>
+  <!-- screen -->
+  <rect x="248" y="36" width="178" height="104" rx="6" fill="#1d2b53"/>
+  <rect x="256" y="44" width="162" height="88" rx="3" fill="#bfe6ea"/>
+  <circle cx="300" cy="84" r="18" fill="#f2a541"/>
+  <path d="M256 104 Q276 96 296 104 T336 104 T376 104 T418 104 L418 132 L256 132 Z" fill="#1b9aaa"/>
+  <rect x="352" y="60" width="10" height="30" rx="2" fill="#e4572e"/>
+  <rect x="368" y="70" width="10" height="20" rx="2" fill="#2f8f5b"/>
+  <rect x="384" y="54" width="10" height="36" rx="2" fill="#1d2b53"/>
+  <rect x="334" y="140" width="6" height="20" fill="#1d2b53"/>
+  <!-- speaker -->
+  <circle cx="184" cy="76" r="14" fill="#c97a4a"/>
+  <path d="M174 66 Q184 56 197 68 Q190 63 178 70 Z" fill="#1d2b53"/>
+  <path d="M160 122 Q160 94 184 92 Q208 94 208 122 Z" fill="#2f8f5b"/>
+  <path d="M202 100 L232 78 L237 84 L208 110 Z" fill="#2f8f5b"/>
+  <circle cx="236" cy="79" r="6" fill="#c97a4a"/>
+  <!-- mic -->
+  <path d="M190 118 Q194 100 196 92" stroke="#1d2b53" stroke-width="3" fill="none"/>
+  <circle cx="196" cy="90" r="4" fill="#1d2b53"/>
+  <!-- podium -->
+  <path d="M152 116 L216 116 L210 166 L158 166 Z" fill="#e4572e"/>
+  <rect x="148" y="110" width="72" height="9" rx="3" fill="#1d2b53"/>
+  <circle cx="184" cy="138" r="8" fill="#fff4e0" opacity="0.8"/>
+  <!-- speech bubble -->
+  <rect x="104" y="42" width="52" height="30" rx="12" fill="#fff"/>
+  <path d="M140 70 L152 82 L134 72 Z" fill="#fff"/>
+  <circle cx="119" cy="57" r="4" fill="#1b9aaa"/>
+  <circle cx="130" cy="57" r="4" fill="#1b9aaa"/>
+  <circle cx="141" cy="57" r="4" fill="#1b9aaa"/>
+  <!-- audience -->
+  <g>
+    <ellipse cx="110" cy="236" rx="30" ry="24" fill="#1d2b53"/>
+    <circle cx="110" cy="200" r="14" fill="#8a5a3c"/>
+    <ellipse cx="170" cy="240" rx="30" ry="24" fill="#1b9aaa"/>
+    <circle cx="170" cy="204" r="14" fill="#e0a47a"/>
+    <path d="M156 202 Q170 182 184 202 Q178 192 170 192 Q160 194 156 202 Z" fill="#1d2b53"/>
+    <ellipse cx="232" cy="236" rx="30" ry="24" fill="#e4572e"/>
+    <circle cx="232" cy="200" r="14" fill="#c97a4a"/>
+    <ellipse cx="296" cy="240" rx="30" ry="24" fill="#2f8f5b"/>
+    <circle cx="296" cy="204" r="14" fill="#6e4430"/>
+    <ellipse cx="358" cy="236" rx="30" ry="24" fill="#1d2b53"/>
+    <circle cx="358" cy="200" r="14" fill="#e0a47a"/>
+    <path d="M344 198 Q358 178 372 198 L372 212 Q368 196 358 194 Q348 196 344 212 Z" fill="#e4572e"/>
+    <ellipse cx="420" cy="240" rx="30" ry="24" fill="#1b9aaa"/>
+    <circle cx="420" cy="204" r="14" fill="#c97a4a"/>
+  </g>
+</svg>

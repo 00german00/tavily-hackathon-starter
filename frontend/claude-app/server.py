@@ -16,6 +16,7 @@ Run:
   uv run frontend/claude-app/server.py --http     # http://127.0.0.1:8000/mcp (claude.ai / ChatGPT via a tunnel)
 """
 
+import base64
 import json
 import os
 import sys
@@ -24,7 +25,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
-from mcp.server.apps import Apps
+from mcp.server.apps import Apps, ResourceCsp, ResourcePermissions
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import CallToolResult, TextContent
@@ -34,8 +35,13 @@ ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
 
 CITY = "Miami"
+# Phrases that should make the host reach for City Picks. They go into tool descriptions, which is what
+# the model (and lazy tool search) matches against.
+TRIGGERS = ("what should I do, things to do, plans for tonight or the weekend, I'm bored, date night, "
+            "meet people, make friends, volunteer or give back, concerts, shows, food, events near me")
 TZ = ZoneInfo("America/New_York")
 UI_URI = "ui://city-picks/cards.html"
+ONBOARDING_URI = "ui://city-picks/onboarding.html"
 # The data side drops real events here; until then we use the shared mock file.
 POOL_FILES = [ROOT / "shared" / "events.json", ROOT / "data" / "events.json", ROOT / "shared" / "sample_events.json"]
 if os.getenv("CITY_PICKS_POOL"):  # point at another events file (tests, demos)
@@ -43,6 +49,8 @@ if os.getenv("CITY_PICKS_POOL"):  # point at another events file (tests, demos)
 # One profile per user id. Without auth we serve a single local user (CITY_PICKS_USER).
 STATE_FILE = Path(os.getenv("CITY_PICKS_STATE", Path(__file__).parent / "state" / "users.json"))
 USER_ID = os.getenv("CITY_PICKS_USER", "me")
+# Pre-generated illustrations for cards without an image (data/fallback_images.py).
+FALLBACK_DIR = ROOT / "shared" / "fallback_images"
 
 GOALS = ["grow_professionally", "learn_skill", "pure_fun", "get_cultured", "date_night", "local_gems", "give_back"]
 BUDGETS = ["free", "under_25", "under_75", "any"]
@@ -112,6 +120,7 @@ class Event(BaseModel):
     title: str
     description: str | None = None
     goals: list[str] = []
+    format: list[str] = []  # taxonomy `format` values; picks the fallback image when there's no image_url
     start: str | None = None
     end: str | None = None
     recurring: str | None = None
@@ -210,7 +219,7 @@ def why_for(e: dict, p: dict) -> str:
     hits = [g.replace("_", " ") for g in e.get("goals", []) if g in p.get("goals", [])]
     parts = [f"Fits your {' + '.join(hits)} goal" if hits else "Something new to try"]
     hood = p.get("home_neighborhood", "")
-    if hood and (e.get("venue") or {}).get("neighborhood", "").lower() == hood.lower():
+    if hood and ((e.get("venue") or {}).get("neighborhood") or "").lower() == hood.lower():
         parts.append(f"right in {hood}")
     if is_free(e):
         parts.append("and it's free")
@@ -244,7 +253,7 @@ def rank(pool: list[dict], p: dict, u: dict, when: str) -> list[dict]:
         score += sum(learned.get(g, 0) for g in e.get("goals", []))
         score += sum(1 for i in interests if i in text)
         hood = p.get("home_neighborhood", "").lower()
-        score += 1 if hood and (e.get("venue") or {}).get("neighborhood", "").lower() == hood else 0
+        score += 1 if hood and ((e.get("venue") or {}).get("neighborhood") or "").lower() == hood else 0
         score += 0.5 if p.get("social") in SOCIAL_MATCH and SOCIAL_MATCH[p["social"]](e) else 0
         scored.append((score, e))
     return [dict(e, why=e.get("why") or why_for(e, p)) for _, e in sorted(scored, key=lambda x: -x[0])]
@@ -272,7 +281,37 @@ def ui_result(view: str, text: str, **data) -> CallToolResult:
     )
 
 
+_fallbacks: dict | None = None
+
+
+def fallback_image(e: dict) -> str | None:
+    """Data URI of the pre-generated image for this event: format first, then setting, then goal."""
+    global _fallbacks
+    if _fallbacks is None:
+        f = FALLBACK_DIR / "manifest.json"
+        _fallbacks = json.loads(f.read_text()) if f.exists() else {"priority": [], "images": {}}
+        _fallbacks["uris"] = {}
+    m = _fallbacks
+    name = None
+    for field in m["priority"]:
+        vals = e.get(field) or []
+        for v in [vals] if isinstance(vals, str) else vals:
+            if f"{field}:{v}" in m["images"]:
+                name = m["images"][f"{field}:{v}"]
+                break
+        if name:
+            break
+    name = name or m["images"].get("default:default")
+    if not name:
+        return None
+    if name not in m["uris"]:
+        svg = (FALLBACK_DIR / name).read_bytes()
+        m["uris"][name] = "data:image/svg+xml;base64," + base64.b64encode(svg).decode()
+    return m["uris"][name]
+
+
 def cards_result(events: list[dict], heading: str, subheading: str) -> CallToolResult:
+    events = [dict(e, fallback_image=fallback_image(e)) for e in events]
     lines = [f"- [{e.get('id')}] {e['title']} ({(e.get('venue') or {}).get('neighborhood') or CITY})" for e in events]
     text = f"{heading}: showing {len(events)} cards to the user.\n" + "\n".join(lines)
     return ui_result("cards", text, heading=heading, subheading=subheading, events=events)
@@ -280,11 +319,20 @@ def cards_result(events: list[dict], heading: str, subheading: str) -> CallToolR
 
 # ---- Server -----------------------------------------------------------------
 apps = Apps()
+# Card design: the "Miami Vice" brand by default; CITY_PICKS_CARDS=cards.html for the plain one.
 apps.add_html_resource(
     UI_URI,
-    (Path(__file__).parent / "cards.html").read_text(),
-    title="City Picks",
+    (Path(__file__).parent / os.getenv("CITY_PICKS_CARDS", "cards-vice.html")).read_text(),
+    title="Date Your City",
     prefers_border=False,
+    csp=ResourceCsp(resource_domains=["https://fonts.googleapis.com", "https://fonts.gstatic.com"]),
+)
+apps.add_html_resource(
+    ONBOARDING_URI,
+    (Path(__file__).parent / "onboarding.html").read_text(),
+    title="Get to know you",
+    prefers_border=False,
+    permissions=ResourcePermissions(geolocation={}),  # "Use my location"; hosts may decline
 )
 
 # Plain tools and prompts are collected here and registered on the server at the bottom, after every
@@ -302,8 +350,8 @@ def prompt(**kw):
 
 
 # 1. Get to know you ----------------------------------------------------------
-@tool(description="Get this person's saved profile, whether onboarding is done, and a summary of their activity. "
-          "Call this first in any conversation about things to do.")
+@tool(description=f"City Picks ({CITY}): get this person's saved profile, whether onboarding is done, and their "
+          f"activity. Call this first whenever they ask about going out or free time: {TRIGGERS}.")
 def get_profile() -> dict:
     u = load_state()
     p = u["profile"]
@@ -318,7 +366,7 @@ def get_profile() -> dict:
 
 
 @apps.tool(
-    resource_uri=UI_URI,
+    resource_uri=ONBOARDING_URI,
     name="start_onboarding",
     description="Start getting to know the person. Shows an onboarding form card and returns the questions. "
     "In voice mode, ask them aloud one at a time instead and call save_profile with the answers.",
@@ -365,7 +413,8 @@ def save_profile(
     resource_uri=UI_URI,
     name="recommend_things_to_do",
     description=f"Recommend things to do in {CITY} for this person, ranked with their profile and past swipes and "
-    "ratings, shown as swipeable cards. when: tonight | this_weekend | upcoming | any. "
+    f"ratings, shown as swipeable cards. Use for any ask like: {TRIGGERS}. "
+    "when: tonight | this_weekend | upcoming | any. "
     "goals/budget override the profile for this request only.",
 )
 def recommend_things_to_do(
@@ -408,7 +457,9 @@ def show_event_cards(events: list[Event], heading: str = "Picks for you", subhea
     return cards_result(out, heading, subheading or f"{len(out)} live finds")
 
 
-@tool(description=f"Search the web for current events, places and businesses in {CITY} (Tavily).")
+@tool(description=f"Search the web for current events, places and businesses in {CITY} (Tavily). Use when "
+          "the person wants something specific or recent that recommend_things_to_do doesn't cover, then show "
+          "the results with show_event_cards.")
 def search_city(query: str, max_results: int = 6) -> list[dict]:
     key = os.getenv("TAVILY_API_KEY")
     if not key:
@@ -583,6 +634,7 @@ mcp = MCPServer(
     "city-picks",
     instructions=(
         f"City Picks helps people date their city ({CITY}): it learns who they are, then suggests things to do.\n"
+        f"Use it whenever someone talks about free time or going out ({TRIGGERS}), even if they don't name it.\n"
         "1. At the start of a conversation about plans or things to do, call get_profile.\n"
         "2. If onboarding_complete is false, get to know them first: call start_onboarding. It shows a form card. "
         "In voice mode, or if they prefer talking, ask its questions one at a time, conversationally, and call "
@@ -605,8 +657,12 @@ for _fn, _kw in _prompts:
 if __name__ == "__main__":
     if "--http" in sys.argv:
         # Add your tunnel hostname (e.g. abc.trycloudflare.com) to MCP_ALLOWED_HOSTS.
+        # MCP_ALLOWED_HOSTS=* accepts any Host header: for tunnels whose hostname rotates (dev only).
         extra = [h for h in os.getenv("MCP_ALLOWED_HOSTS", "").split(",") if h]
-        security = TransportSecuritySettings(allowed_hosts=["127.0.0.1:*", "localhost:*", *extra])
+        security = TransportSecuritySettings(
+            enable_dns_rebinding_protection="*" not in extra,
+            allowed_hosts=["127.0.0.1:*", "localhost:*", *extra],
+        )
         mcp.run("streamable-http", host="127.0.0.1", port=int(os.getenv("PORT", 8000)), transport_security=security)
     else:
         mcp.run()

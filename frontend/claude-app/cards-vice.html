@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date Your City</title>
+<!-- Brand fonts. If the host blocks Google Fonts, the system stack below takes over. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* "Miami Vice" brand: always dark, neon pink + teal. */
+  :root {
+    --night: #0E0721; --card: #1A0F38; --line: #3B2470; --line-2: #4A3384;
+    --text: #F4EEFF; --soft: #E7DEFF; --muted: #B9AED6; --faint: #8E83AE;
+    --pink: #FF2E88; --teal: #00E5D0; --ink: #12062A; --pink-wash: #2A0F3E;
+    --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+    --body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--night); color: var(--text); font-family: var(--body); }
+  body { padding: 16px 0 18px; }
+  button { font: inherit; cursor: pointer; }
+  a { color: var(--teal); }
+
+  header { padding: 0 16px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand h1 { margin: 0; font: 800 16px/1 var(--display); letter-spacing: .04em; color: var(--pink); }
+  .brand span { font: 500 10px var(--display); letter-spacing: .3em; color: var(--teal); }
+  .sub { font-size: 12.5px; color: var(--muted); }
+
+  .row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 16px 8px; scrollbar-color: var(--line-2) transparent; }
+  .card {
+    flex: 0 0 264px; scroll-snap-align: start; background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+    box-shadow: 0 12px 32px rgba(255, 46, 136, .14); transition: opacity .25s, transform .25s, border-color .2s;
+  }
+  .card:hover { border-color: var(--line-2); }
+  .card.passed { opacity: .35; transform: scale(.97); }
+  .card.going { border-color: var(--teal); }
+
+  .hero { position: relative; height: 168px; background: var(--line); }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tag { position: absolute; top: 10px; left: 10px; font: 700 10.5px var(--body); letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; background: var(--night); color: var(--teal); }
+  .tag.alert { left: auto; right: 54px; background: var(--pink); color: var(--ink); }
+  .save { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--night); color: var(--pink); display: grid; place-items: center; }
+  .save svg { fill: none; }
+  .save.on svg { fill: currentColor; }
+
+  .body { padding: 14px 14px 0; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .title { margin: 0; font: 700 15px/1.3 var(--display); }
+  .why { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--soft); }
+  .why b { color: var(--pink); font-weight: 700; }
+  .when { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+  .when b { color: var(--teal); font-weight: 600; }
+
+  .actions { display: flex; gap: 8px; padding: 12px 14px 14px; }
+  .btn { height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line-2); background: transparent; font-weight: 600; font-size: 13px; color: var(--soft); white-space: nowrap; }
+  .btn.book { flex: 1; border: 0; background: var(--pink); color: var(--ink); font-weight: 700; letter-spacing: .02em; }
+  .btn.book.done { background: var(--teal); }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .empty { padding: 8px 16px; font-size: 13px; color: var(--muted); }
+  .hint { padding: 4px 16px 0; font-size: 11.5px; color: var(--faint); }
+
+  /* Detail view (tap a card) */
+  .detail { margin: 0 16px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px; display: flex; flex-wrap: wrap; gap: 20px; position: relative; }
+  .detail .media { flex: 1 1 280px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .detail .media .pic { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--line); }
+  .detail .media .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .detail .info { flex: 999 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding-right: 40px; }
+  .detail .tag { position: static; align-self: flex-start; }
+  .detail h2 { margin: 0; font: 800 22px/1.2 var(--display); }
+  .detail .whybox { padding: 12px 14px; border-radius: 12px; background: var(--pink-wash); font-size: 13.5px; line-height: 1.5; color: #FFE3F1; }
+  .detail .whybox b { color: var(--pink); }
+  .facts { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 10px; font-size: 13px; line-height: 1.4; margin: 0; }
+  .facts dt { color: var(--faint); }
+  .facts dd { margin: 0; }
+  .facts dd.hot { color: var(--teal); font-weight: 600; }
+  .desc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--soft); }
+  .src { font-size: 11.5px; color: var(--faint); }
+  .maplinks { display: flex; gap: 8px; flex-wrap: wrap; }
+  .maplinks button { height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--night); color: var(--teal); font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+  .close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--night); color: var(--soft); display: grid; place-items: center; }
+  .detail .actions { padding: 4px 0 0; }
+  .detail .save { position: static; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line-2); background: transparent; }
+
+  /* Update view */
+  .section { padding: 4px 16px 10px; }
+  .section h2 { font: 700 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin: 6px 0 10px; }
+  .notice { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; color: var(--soft); }
+  .notice b { display: block; margin-bottom: 3px; color: var(--pink); }
+  .checkin { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
+  .stars button { border: 0; background: none; font-size: 24px; padding: 0 2px; color: var(--line-2); }
+  .stars button.on { color: var(--pink); }
+  .checkin input[type=text] { width: 100%; font: inherit; font-size: 13px; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--night); color: var(--text); }
+  .row2 { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); align-items: center; }
+  .thanks { color: var(--teal); font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>DATE YOUR CITY</h1><span>MIAMI</span></div>
+  <span class="sub" id="sub"></span>
+</header>
+<div id="app"></div>
+
+<script>
+// ---- MCP Apps bridge (JSON-RPC over postMessage) ---------------------------
+const pending = new Map();
+let nextId = 1;
+const rpc = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = nextId++;
+  pending.set(id, { resolve, reject });
+  window.parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+});
+const notify = (method, params = {}) => window.parent.postMessage({ jsonrpc: "2.0", method, params }, "*");
+
+window.addEventListener("message", (e) => {
+  const m = e.data;
+  if (!m || m.jsonrpc !== "2.0") return;
+  if (m.id != null && pending.has(m.id)) {
+    const p = pending.get(m.id); pending.delete(m.id);
+    m.error ? p.reject(m.error) : p.resolve(m.result);
+    return;
+  }
+  if (m.method === "ui/notifications/tool-result") render(m.params?.structuredContent);
+  else if (m.method === "ui/resource-teardown") window.parent.postMessage({ jsonrpc: "2.0", id: m.id, result: {} }, "*");
+});
+
+async function connect() {
+  await rpc("ui/initialize", {
+    protocolVersion: "2026-01-26",
+    appInfo: { name: "date-your-city", version: "0.2.0" },
+    appCapabilities: { availableDisplayModes: ["inline"] },
+  });
+  notify("ui/notifications/initialized");
+  new ResizeObserver(() => notify("ui/notifications/size-changed", {
+    width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight,
+  })).observe(document.body);
+}
+
+const say = (text) => rpc("ui/message", { role: "user", content: [{ type: "text", text }] }).catch(() => {});
+const openLink = (url) => rpc("ui/open-link", { url }).catch(() => window.open(url, "_blank"));
+const callTool = (name, args, fallback) => rpc("tools/call", { name, arguments: args }).catch(() => fallback && say(fallback));
+const tellModel = (text) => rpc("ui/update-model-context", { content: [{ type: "text", text }] }).catch(() => {});
+
+// ---- Helpers ----------------------------------------------------------------
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const GOAL = { grow_professionally: "Grow", learn_skill: "Learn", pure_fun: "Pure fun", get_cultured: "Get cultured", date_night: "Date night", local_gems: "Local gem", give_back: "Give back" };
+const SOCIAL = { solo_friendly: "Solo friendly", bring_a_friend: "Bring a friend", meet_people: "Meet people", big_crowd: "Big crowd" };
+const ICON = {
+  bookmark: '<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+  close: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  pin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  route: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></svg>',
+};
+
+function when(e, long) {
+  if (!e.start) return e.recurring || "Anytime";
+  const d = new Date(e.start);
+  const day = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+  const t = (x) => new Date(x).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  const today = new Date().toDateString() === d.toDateString();
+  return `${today ? "Tonight" : day} · ${t(e.start)}${long && e.end ? " – " + t(e.end) : ""}`;
+}
+function price(p) {
+  if (!p || p.is_free || (p.min === 0 && !p.max)) return "Free";
+  if (p.min == null && p.max == null) return "Price varies";
+  return p.max && p.max !== p.min ? `$${p.min ?? 0}–$${p.max}` : `$${p.min ?? p.max}`;
+}
+function ago(iso) {
+  if (!iso) return "";
+  const h = Math.round((Date.now() - new Date(iso)) / 36e5);
+  return h < 1 ? "checked just now" : h < 48 ? `checked ${h}h ago` : `checked ${Math.round(h / 24)}d ago`;
+}
+// Real photo first; if it's missing or blocked, the pre-generated illustration.
+function img(e) {
+  const fb = e.fallback_image ? esc(e.fallback_image) : "";
+  const src = e.image_url ? esc(e.image_url) : fb;
+  if (!src) return "";
+  const onerr = e.image_url && fb ? `this.onerror=()=>this.remove();this.src='${fb}'` : "this.remove()";
+  return `<img src="${src}" alt="" loading="lazy" onerror="${onerr}">`;
+}
+// Taxonomy values arrive as strings or lists ("venue_hall"): make them readable.
+const list = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+const nice = (vals) => vals.filter(Boolean).map((v) => {
+  const s = String(v).replace(/_/g, " ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}).join(" · ");
+const place = (e) => [e.venue?.name, e.venue?.neighborhood].filter(Boolean).join(" · ");
+const mapQuery = (e) => [e.venue?.name, e.venue?.address || e.venue?.neighborhood, "Miami"].filter(Boolean).join(", ");
+const bookLabel = (e) => e.signup?.type === "ticket" ? "Get tickets" : e.signup?.type === "rsvp" ? "RSVP" : "Book it";
+const alertTag = (e) => e.status && e.status !== "scheduled" ? `<span class="tag alert">${esc(e.status.replace("_", " "))}</span>` : "";
+
+// ---- State ------------------------------------------------------------------
+const $ = (id) => document.getElementById(id);
+const app = $("app");
+let events = [], lastData = null;
+const marks = { passed: new Set(), saved: new Set(), going: new Set() };
+
+function render(data) {
+  if (!data) return;
+  lastData = data;
+  if (data.view === "update") return renderUpdate(data);
+  renderCards(data);
+}
+
+// ---- Cards --------------------------------------------------------------------
+function cardHtml(e, i) {
+  const saved = marks.saved.has(e.id), going = marks.going.has(e.id);
+  return `<article class="card ${marks.passed.has(e.id) ? "passed" : ""} ${going ? "going" : ""}" data-i="${i}" tabindex="0" aria-label="${esc(e.title)}: open details">
+    <div class="hero">${img(e)}
+      <span class="tag">${esc(GOAL[e.goals?.[0]] || (e.kind === "place" ? "Place" : "Event"))}</span>${alertTag(e)}
+      <button class="save ${saved ? "on" : ""}" data-act="save" aria-label="${saved ? "Saved" : "Save for later"}" aria-pressed="${saved}">${ICON.bookmark}</button>
+    </div>
+    <div class="body">
+      <h2 class="title">${esc(e.title)}</h2>
+      ${e.why ? `<p class="why"><b>Why you </b>${esc(e.why)}</p>` : `<p class="why">${esc(e.description)}</p>`}
+      <div class="when"><b>${esc(when(e))}</b><span>${esc([e.venue?.neighborhood, price(e.price)].filter(Boolean).join(" · "))}</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn" data-act="pass">Pass</button>
+      <button class="btn book ${going ? "done" : ""}" data-act="go" ${e.status === "cancelled" || going ? "disabled" : ""}>${going ? "Booked ✓" : bookLabel(e)}</button>
+    </div>
+  </article>`;
+}
+function renderCards(data) {
+  events = data.events || [];
+  $("sub").textContent = data.subheading || `${events.length} picks for you`;
+  app.innerHTML = events.length
+    ? `<div class="row">${events.map(cardHtml).join("")}</div><div class="hint">Tap a card for details and the map. The bookmark saves it for later.</div>`
+    : `<div class="empty">Nothing matched. Try another goal or a wider time window.</div>`;
+}
+
+// ---- Detail (tap a card) ------------------------------------------------------
+function renderDetail(i) {
+  const e = events[i];
+  const saved = marks.saved.has(e.id), going = marks.going.has(e.id);
+  const tags = [GOAL[e.goals?.[0]], e.kind === "place" ? "Place" : "Event"].filter(Boolean).join(" · ");
+  const facts = [
+    ["When", when(e, true), "hot"],
+    ["Where", [e.venue?.name, e.venue?.address].filter(Boolean).join(", ") || e.venue?.neighborhood],
+    ["Cost", price(e.price)],
+    ["Vibe", nice([...list(e.vibe), e.crowd_size && e.crowd_size !== "unknown" ? `${e.crowd_size} crowd` : null, SOCIAL[e.social_level]])],
+    ["Setting", nice(list(e.setting))],
+  ].filter(([, v]) => v);
+  app.innerHTML = `<section class="detail" data-i="${i}" aria-label="${esc(e.title)} details">
+    <button class="close" data-act="back" aria-label="Back to picks">${ICON.close}</button>
+    <div class="media">
+      <div class="pic">${img(e)}</div>
+      <div class="maplinks">
+        <button data-act="map">${ICON.pin} Open in Google Maps</button>
+        <button data-act="directions">${ICON.route} Directions</button>
+      </div>
+    </div>
+    <div class="info">
+      <span class="tag">${esc(tags)}</span>
+      <h2>${esc(e.title)}</h2>
+      ${e.why ? `<div class="whybox"><b>Why you: </b>${esc(e.why)}</div>` : ""}
+      <dl class="facts">${facts.map(([k, v, c]) => `<dt>${k}</dt><dd class="${c || ""}">${esc(v)}</dd>`).join("")}</dl>
+      ${e.description ? `<p class="desc">${esc(e.description)}</p>` : ""}
+      <span class="src">${e.source?.url ? `From <a href="#" data-link="${esc(e.source.url)}">${esc(e.source.name || "source")}</a>` : esc(e.source?.name || "")} ${esc(ago(e.source?.last_checked))}</span>
+      <div class="actions">
+        <button class="btn" data-act="pass">Pass</button>
+        <button class="save ${saved ? "on" : ""}" data-act="save" aria-label="${saved ? "Saved" : "Save for later"}" aria-pressed="${saved}">${ICON.bookmark}</button>
+        <button class="btn book ${going ? "done" : ""}" data-act="go" ${e.status === "cancelled" || going ? "disabled" : ""}>${going ? "Booked ✓" : bookLabel(e)}</button>
+      </div>
+    </div>
+  </section>`;
+  window.scrollTo(0, 0);
+}
+
+// ---- Actions ------------------------------------------------------------------
+document.addEventListener("click", (ev) => {
+  const link = ev.target.closest("[data-link]");
+  if (link) { ev.preventDefault(); openLink(link.dataset.link); return; }
+  const host = ev.target.closest("[data-i]");
+  if (!host) return;
+  const i = +host.dataset.i, e = events[i];
+  const act = ev.target.closest("[data-act]")?.dataset.act;
+  const inDetail = host.classList.contains("detail");
+  const refresh = () => (inDetail ? renderDetail(i) : renderCards(lastData));
+
+  if (!act) { if (!inDetail) renderDetail(i); return; }           // tap card body -> details
+  if (act === "back") return renderCards(lastData);
+  if (act === "map") return openLink(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery(e))}`);
+  if (act === "directions") return openLink(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQuery(e))}`);
+  if (act === "pass") {
+    marks.passed.add(e.id);
+    callTool("record_swipe", { event_id: e.id, action: "pass" });
+    tellModel(`The user passed on "${e.title}".`);
+    return renderCards(lastData);
+  }
+  if (act === "save") {
+    const on = !marks.saved.has(e.id);
+    on ? marks.saved.add(e.id) : marks.saved.delete(e.id);
+    if (on) { callTool("record_swipe", { event_id: e.id, action: "like" }); tellModel(`The user saved "${e.title}" for later.`); }
+    return refresh();
+  }
+  if (act === "go") {
+    marks.going.add(e.id);
+    callTool("record_swipe", { event_id: e.id, action: "going" });
+    if (e.signup?.url) openLink(e.signup.url);
+    say(`I'm going to "${e.title}" (${when(e, true)}, ${place(e)}). Add it to my calendar or set a reminder if you can.`);
+    return refresh();
+  }
+});
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter" && ev.target.classList?.contains("card")) renderDetail(+ev.target.dataset.i);
+});
+
+// ---- Update + "How was it?" -----------------------------------------------------
+function renderUpdate(data) {
+  events = data.events || [];
+  $("sub").textContent = data.notify ? "Your city update" : "All quiet";
+  const changes = (data.changes || []).map((c) => `<div class="notice"><b>${esc(c.title)}</b>${esc(c.changes.join("; "))}${
+    c.alternative ? `<br>Try instead: ${esc(c.alternative.title)}` : ""}</div>`).join("");
+  const checkins = (data.checkins || []).map((e) => `<div class="checkin" data-id="${esc(e.id)}">
+    <div><b>How was ${esc(e.title)}?</b></div>
+    <div class="stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-star="${n}" aria-label="${n} stars">★</button>`).join("")}</div>
+    <input type="text" class="review" aria-label="Review" placeholder="A sentence for the organizers (optional)">
+    <div class="row2"><label><input type="checkbox" class="again"> I'd go again</label>
+      <label><input type="checkbox" class="share" checked> Share with the business</label>
+      <button class="btn book send" type="button" disabled>Send</button></div></div>`).join("");
+  app.innerHTML =
+    (changes ? `<div class="section"><h2>Changes to your plans</h2>${changes}</div>` : "") +
+    (checkins ? `<div class="section"><h2>How was it?</h2>${checkins}</div>` : "") +
+    (events.length ? `<div class="section"><h2>New for you</h2></div><div class="row">${events.map(cardHtml).join("")}</div>` : "") +
+    (!changes && !checkins && !events.length ? `<div class="empty">Nothing new. I'll keep watching.</div>` : "");
+}
+document.addEventListener("click", (ev) => {
+  const box = ev.target.closest(".checkin");
+  if (!box) return;
+  const star = ev.target.closest("[data-star]");
+  if (star) {
+    box.dataset.rating = star.dataset.star;
+    box.querySelectorAll("[data-star]").forEach((b) => b.classList.toggle("on", +b.dataset.star <= +star.dataset.star));
+    box.querySelector(".send").disabled = false;
+  }
+  if (ev.target.closest(".send")) {
+    const args = {
+      event_id: box.dataset.id, rating: +box.dataset.rating, review: box.querySelector(".review").value,
+      would_go_again: box.querySelector(".again").checked, share_with_business: box.querySelector(".share").checked,
+    };
+    callTool("record_feedback", args, `Rate ${args.event_id}: ${args.rating}/5. ${args.review}`);
+    box.innerHTML = `<span class="thanks">Thanks! Your picks just got better.</span>`;
+  }
+});
+
+// Inside Claude: talk to the host. Opened directly: preview with real data (?pool=sample for the mock file).
+if (window.parent !== window) connect();
+else {
+  const file = new URLSearchParams(location.search).get("pool") === "sample" ? "sample_events.json" : "events.json";
+  fetch(`../../shared/${file}`).then((r) => r.json()).then((d) =>
+    render({ view: "cards", subheading: "Preview · Brickell · this weekend", events: (d.events || d).slice(0, 6) }));
+}
+</script>
+</body>
+</html>

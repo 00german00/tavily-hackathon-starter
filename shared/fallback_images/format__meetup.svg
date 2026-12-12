@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="236" viewBox="0 0 528 236">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4e0"/>
+      <stop offset="1" stop-color="#fbd9a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="528" height="236" fill="url(#bg)"/>
+  <circle cx="264" cy="96" r="70" fill="#f2a541" opacity="0.35"/>
+  <!-- palms at edges -->
+  <g fill="#2f8f5b">
+    <path d="M46 200 Q52 140 40 96 L46 95 Q60 140 54 200 Z" fill="#1d2b53" opacity="0.7"/>
+    <path d="M43 96 Q20 80 0 92 Q22 70 43 92 Z"/>
+    <path d="M43 96 Q60 72 88 78 Q62 64 41 90 Z"/>
+    <path d="M43 94 Q30 66 10 60 Q40 58 46 90 Z"/>
+    <path d="M482 200 Q476 150 490 110 L484 108 Q468 150 474 200 Z" fill="#1d2b53" opacity="0.7"/>
+    <path d="M487 110 Q510 94 528 104 Q508 84 486 106 Z"/>
+    <path d="M487 110 Q468 88 442 94 Q468 78 489 104 Z"/>
+    <path d="M486 108 Q500 82 520 76 Q490 72 484 104 Z"/>
+  </g>
+  <!-- ground -->
+  <rect x="0" y="190" width="528" height="46" fill="#1b9aaa" opacity="0.85"/>
+  <rect x="0" y="190" width="528" height="6" fill="#1d2b53" opacity="0.25"/>
+  <!-- speech bubbles -->
+  <g>
+    <rect x="150" y="30" width="66" height="34" rx="14" fill="#fff4e0"/>
+    <path d="M168 62 L162 76 L182 62 Z" fill="#fff4e0"/>
+    <circle cx="170" cy="47" r="4" fill="#e4572e"/>
+    <circle cx="183" cy="47" r="4" fill="#e4572e"/>
+    <circle cx="196" cy="47" r="4" fill="#e4572e"/>
+    <rect x="304" y="22" width="74" height="36" rx="15" fill="#1d2b53"/>
+    <path d="M352 56 L362 72 L338 56 Z" fill="#1d2b53"/>
+    <rect x="318" y="34" width="46" height="5" rx="2.5" fill="#f2a541"/>
+    <rect x="318" y="44" width="30" height="5" rx="2.5" fill="#fff4e0"/>
+  </g>
+  <!-- person center (behind table) -->
+  <circle cx="264" cy="84" r="17" fill="#a0673f"/>
+  <path d="M247 80 Q248 62 264 62 Q281 62 281 80 Q273 70 262 72 Q252 72 247 80 Z" fill="#1d2b53"/>
+  <path d="M234 190 L234 132 Q234 108 264 108 Q294 108 294 132 L294 190 Z" fill="#e4572e"/>
+  <!-- person left -->
+  <circle cx="170" cy="98" r="17" fill="#d9a47a"/>
+  <path d="M152 98 Q150 76 170 76 Q190 76 188 94 Q176 84 158 92 L156 112 Q150 106 152 98 Z" fill="#e4572e"/>
+  <path d="M140 190 L140 144 Q140 120 170 120 Q200 120 200 144 L200 190 Z" fill="#2f8f5b"/>
+  <path d="M192 140 Q212 146 226 150 L224 160 Q206 158 188 152 Z" fill="#2f8f5b"/>
+  <!-- person right -->
+  <circle cx="358" cy="98" r="17" fill="#6b4226"/>
+  <circle cx="358" cy="80" r="9" fill="#1d2b53"/>
+  <path d="M341 96 Q342 82 358 82 Q375 82 375 96 Q366 88 358 89 Q348 89 341 96 Z" fill="#1d2b53"/>
+  <path d="M328 190 L328 144 Q328 120 358 120 Q388 120 388 144 L388 190 Z" fill="#1d2b53"/>
+  <path d="M336 140 Q316 146 304 150 L306 160 Q322 158 340 152 Z" fill="#1d2b53"/>
+  <!-- table -->
+  <rect x="258" y="160" width="12" height="34" fill="#1d2b53"/>
+  <rect x="236" y="190" width="56" height="6" rx="3" fill="#1d2b53"/>
+  <ellipse cx="264" cy="160" rx="62" ry="10" fill="#fff4e0"/>
+  <ellipse cx="264" cy="163" rx="62" ry="8" fill="#f2a541" opacity="0.35"/>
+  <!-- cups -->
+  <rect x="226" y="144" width="12" height="14" rx="2" fill="#1b9aaa"/>
+  <rect x="260" y="142" width="12" height="16" rx="2" fill="#e4572e"/>
+  <path d="M272 146 Q279 148 272 154" fill="none" stroke="#e4572e" stroke-width="2.5"/>
+  <rect x="290" y="144" width="12" height="14" rx="2" fill="#f2a541"/>
+  <!-- hands -->
+  <circle cx="228" cy="154" r="5" fill="#d9a47a"/>
+  <circle cx="302" cy="154" r="5" fill="#6b4226"/>
+</svg>

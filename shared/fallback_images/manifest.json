@@ -1,0 +1,58 @@
+{
+  "priority": [
+    "format",
+    "setting",
+    "goals"
+  ],
+  "skip": {
+    "setting": [
+      "indoor",
+      "outdoor",
+      "weather_dependent"
+    ]
+  },
+  "images": {
+    "default:default": "default__default.svg",
+    "format:class": "format__class.svg",
+    "format:concert": "format__concert.svg",
+    "format:exhibition": "format__exhibition.svg",
+    "format:festival": "format__festival.svg",
+    "format:fitness": "format__fitness.svg",
+    "format:hackathon": "format__hackathon.svg",
+    "format:market": "format__market.svg",
+    "format:meetup": "format__meetup.svg",
+    "format:networking": "format__networking.svg",
+    "format:party": "format__party.svg",
+    "format:screening": "format__screening.svg",
+    "format:show": "format__show.svg",
+    "format:sports_game": "format__sports_game.svg",
+    "format:talk": "format__talk.svg",
+    "format:tasting": "format__tasting.svg",
+    "format:tour": "format__tour.svg",
+    "format:volunteer": "format__volunteer.svg",
+    "format:workshop": "format__workshop.svg",
+    "goals:date_night": "goals__date_night.svg",
+    "goals:get_cultured": "goals__get_cultured.svg",
+    "goals:give_back": "goals__give_back.svg",
+    "goals:grow_professionally": "goals__grow_professionally.svg",
+    "goals:learn_skill": "goals__learn_skill.svg",
+    "goals:local_gems": "goals__local_gems.svg",
+    "goals:pure_fun": "goals__pure_fun.svg",
+    "setting:arena": "setting__arena.svg",
+    "setting:bar": "setting__bar.svg",
+    "setting:beach": "setting__beach.svg",
+    "setting:cafe": "setting__cafe.svg",
+    "setting:cinema": "setting__cinema.svg",
+    "setting:club": "setting__club.svg",
+    "setting:gallery": "setting__gallery.svg",
+    "setting:museum": "setting__museum.svg",
+    "setting:park": "setting__park.svg",
+    "setting:private_home": "setting__private_home.svg",
+    "setting:restaurant": "setting__restaurant.svg",
+    "setting:rooftop": "setting__rooftop.svg",
+    "setting:store": "setting__store.svg",
+    "setting:studio": "setting__studio.svg",
+    "setting:venue_hall": "setting__venue_hall.svg",
+    "setting:waterfront": "setting__waterfront.svg"
+  }
+}
