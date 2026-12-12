@@ -1,6 +1,8 @@
-# Date Your City
+# Dale
 
-> Working title. The app helps you **date your city**: it gets to know you, then suggests local things to do, one swipe at a time.
+> **Dale. Date your city.** The app gets to know you, then suggests local things to do, one swipe at a time.
+
+**Why "Dale":** in Miami, *¡dale!* means "let's go, go for it", which is exactly what we want people to say to their city. It's also a person's name, which fits the idea of dating your city.
 
 Built for the Tavily Build Day, **Open lane**: Claude + Tavily, applied to a local problem in Miami.
 
@@ -104,7 +106,8 @@ We work in parallel and merge through pull requests.
 
 ## Open questions
 
-- [ ] Final name (Offscript, Dale, Date Your City, Sidequest…)
+- [x] Name: **Dale**
+- [ ] Check that the name is free: app stores, domain, Instagram handle
 - [ ] Frontend stack (web app is the fastest to demo)
 - [ ] How the frontend gets data: a static JSON file first, then a small API
 - [ ] Personal agent: in scope or not?

@@ -6,7 +6,8 @@ The resident's experience: get to know me → swipe → sign up → how was it?
 
 ## Screens
 
-- [ ] **Welcome:** one line on "date your city", a start button
+- [ ] **Welcome:** "Dale. Date your city." and a start button
+- [ ] Swipe right / "I'm going" button can say **Dale →**
 - [ ] **Onboarding** (3–5 quick steps), saves a `UserProfile`:
   - [ ] Goals (pick one or more)
   - [ ] Interests
