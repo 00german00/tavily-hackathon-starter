@@ -112,6 +112,10 @@ async def search_for(tavily: AsyncTavilyClient, e: dict, sem: asyncio.Semaphore)
 
 # --- 3. Claude fills the gaps -------------------------------------------------------
 
+# check.py flag -> the missing detail to ask for.
+FLAG_FIELDS = {"no_venue": "venue", "no_neighborhood": "neighborhood", "no_signup_link": "signup_link",
+               "no_end_date": "end date", "low_confidence": "confirm date, time and place"}
+
 FILL_FIELDS = {
     "start": "ISO 8601 with Miami offset, e.g. 2026-12-13T20:00:00-05:00",
     "end": "same format or null",
@@ -122,6 +126,7 @@ FILL_FIELDS = {
     "price_max": "number in USD or null",
     "price_level": "one of: " + ", ".join(TAXONOMY["price_level"]["values"]),
     "signup_url": "URL to buy tickets / RSVP, or null",
+    "available_until": "last day (YYYY-MM-DD) for exhibitions, films and other ongoing items, or null",
     "crowd_size": "one of: " + ", ".join(TAXONOMY["crowd_size"]["values"]),
     "duration": "one of: " + ", ".join(TAXONOMY["duration"]["values"]),
     "status": "one of: scheduled, changed, sold_out, cancelled",
@@ -181,6 +186,8 @@ def merge(e: dict, upd: dict, url: str, now: str) -> list[str]:
 
     take("start", not has_time(e["start"]) and e["kind"] == "event", upd.get("start"), lambda v: e.update(start=v))
     take("end", not e["end"], upd.get("end"), lambda v: e.update(end=v))
+    take("available_until", e["kind"] == "ongoing" and not e.get("available_until"), upd.get("available_until"),
+         lambda v: e.update(available_until=v))
     take("venue_name", not e["venue"]["name"], upd.get("venue_name"), lambda v: e["venue"].update(name=v))
     take("address", not e["venue"]["address"], upd.get("venue_address"), lambda v: e["venue"].update(address=v))
     take("neighborhood", not e["venue"]["neighborhood"], upd.get("neighborhood"),
@@ -216,12 +223,16 @@ async def main_async(args: argparse.Namespace) -> None:
     todo = []
     for e in events:
         e["completeness"], missing = completeness(e)
-        if e["completeness"] < args.threshold:
-            todo.append((e, missing))
-    todo.sort(key=lambda t: t[0]["completeness"])
+        # Flags from check.py: things worth another look even when the score is fine.
+        recheck = [FLAG_FIELDS[f] for f in e.get("flags", []) if f in FLAG_FIELDS and FLAG_FIELDS[f] not in missing]
+        if e["completeness"] < args.threshold or recheck:
+            todo.append((e, missing + recheck))
+    todo.sort(key=lambda t: (not t[0].get("flags"), t[0]["completeness"]))  # flagged first
     todo = todo[: args.max] if args.max else todo
     avg = sum(e["completeness"] for e in events) / max(len(events), 1)
-    print(f"{len(events)} events, average completeness {avg:.2f}; {len(todo)} under {args.threshold} to enrich.")
+    flagged = sum(1 for e, _ in todo if e.get("flags"))
+    print(f"{len(events)} events, average completeness {avg:.2f}; {len(todo)} to enrich "
+          f"(under {args.threshold}, or flagged by check.py: {flagged}).")
     if args.dry_run:
         for e, missing in todo:
             print(f"  {e['completeness']:.2f}  {e['title'][:55]:55}  missing: {', '.join(missing)}")

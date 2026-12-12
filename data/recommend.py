@@ -47,7 +47,12 @@ HOODS = {
     "south beach": (25.780, -80.131), "north beach": (25.858, -80.121), "bal harbour": (25.892, -80.127),
     "north miami": (25.890, -80.186), "aventura": (25.956, -80.139), "miami gardens": (25.942, -80.245),
     "hialeah": (25.857, -80.278), "doral": (25.819, -80.355), "kendall": (25.679, -80.317),
-    "homestead": (25.468, -80.477),
+    "homestead": (25.468, -80.477), "pinecrest": (25.667, -80.308), "north miami beach": (25.933, -80.163),
+    "south miami": (25.707, -80.293), "miami shores": (25.863, -80.192), "sunset harbour": (25.795, -80.143),
+    "glenvar heights": (25.707, -80.326), "upper east side": (25.835, -80.184), "surfside": (25.878, -80.125),
+    "sunny isles beach": (25.943, -80.123), "cutler bay": (25.578, -80.346), "palmetto bay": (25.621, -80.324),
+    "miami lakes": (25.909, -80.309), "westchester": (25.748, -80.327), "virginia key": (25.736, -80.155),
+    "sweetwater": (25.763, -80.373), "north bay village": (25.846, -80.154),
 }
 PRICE_ORDER = ["free", "$", "$$", "$$$", "$$$$"]
 LEARN_FIELDS = ["format", "setting", "audience", "vibe", "topics", "special", "food_drink",
