@@ -2,7 +2,9 @@
 
 Runs Tavily searches by goal (city-wide), by neighborhood, and by niche interest
 (hackathons, wine tastings, pottery classes...), including searches limited to the
-sites where niche events get posted (Luma, Devpost, Meetup, Eventbrite...).
+sites where niche events get posted (Luma, Devpost, Meetup, Eventbrite...), and
+public posts on social media (Instagram, X, TikTok, Linktree) and nightlife sites
+(Resident Advisor, Dice, Posh, Fever).
 Saves everything raw to data/raw/<timestamp>/ so later steps (extract, check, tag)
 can be re-run without paying for the searches again.
 
@@ -11,7 +13,8 @@ Run:
     uv run data/collect.py --limit 3            # quick test: first 3 queries
     uv run data/collect.py                      # full run
     uv run data/collect.py --goals give_back date_night --depth advanced
-    uv run data/collect.py --goals --neighborhoods --interests hackathons wine   # niche only
+    uv run data/collect.py --goals --neighborhoods --interests hackathons wine --channels   # niche only
+    uv run data/collect.py --goals --neighborhoods --interests --channels social_media     # social only
 
 Credits: "basic" search = 1 credit per query, "advanced" = 2.
 """
@@ -85,11 +88,35 @@ INTERESTS: dict[str, dict] = {
     "languages":     {"goal": "learn_skill", "terms": ["language exchange"], "platform": "social"},
 }
 
+# Channels: public posts and listings on social media and nightlife sites.
+# Tavily searches indexed public posts (it can't browse a hashtag page like the app does).
+# Social posts are messy (dates in images, "this Saturday"), so later steps should trust them less.
+CHANNELS: dict[str, dict] = {
+    "social_media": {
+        "sites": ["instagram.com", "x.com", "tiktok.com", "linktr.ee"],
+        "terms": [
+            "#miamievents this weekend",
+            "Miami pop-up this weekend",
+            "Miami weekend lineup things to do",
+            "Miami event rescheduled OR cancelled",  # feeds the change check later
+        ],
+        "goal": None,
+        "time_range": "week",  # posts go stale fast
+    },
+    "nightlife": {
+        "sites": ["ra.co", "dice.fm", "posh.vip", "feverup.com"],
+        "terms": ["Miami party", "Miami live music", "Miami DJ set"],
+        "goal": "pure_fun",
+        "time_range": "month",
+    },
+}
+
 # ---------------------------------------------------------------------------
 
 
-def build_queries(goals: list[str], neighborhoods: list[str], interests: list[str], month: str) -> list[dict]:
-    """Each query: {id, query, goal, interest, neighborhood, include_domains}."""
+def build_queries(goals: list[str], neighborhoods: list[str], interests: list[str],
+                  channels: list[str], month: str) -> list[dict]:
+    """Each query: {id, query, goal, interest, channel, neighborhood, include_domains, time_range}."""
     queries = []
     for goal in goals:
         for term in GOAL_QUERIES[goal]:
@@ -107,10 +134,17 @@ def build_queries(goals: list[str], neighborhoods: list[str], interests: list[st
             queries.append({"query": f"{spec['terms'][0]} Miami", "goal": spec["goal"], "interest": name,
                             "include_domains": PLATFORMS[spec["platform"]]})
 
+    for name in channels:
+        spec = CHANNELS[name]
+        for term in spec["terms"]:
+            queries.append({"query": term, "goal": spec["goal"], "channel": name,
+                            "include_domains": spec["sites"], "time_range": spec["time_range"]})
+
     unique: dict[str, dict] = {}
     for q in queries:
-        for key in ("goal", "interest", "neighborhood", "include_domains"):
+        for key in ("goal", "interest", "channel", "neighborhood", "include_domains"):
             q.setdefault(key, None)
+        q.setdefault("time_range", "month")
         q["id"] = slug(q["query"] + ("-sites" if q["include_domains"] else ""))
         unique.setdefault(q["id"], q)  # the same search from a goal and an interest runs once
     return list(unique.values())
@@ -125,7 +159,7 @@ async def run_query(client: AsyncTavilyClient, q: dict, depth: str, sem: asyncio
         "query": q["query"],
         "search_depth": depth,
         "max_results": 10,
-        "time_range": "month",  # pages published in the last month
+        "time_range": q["time_range"],  # only pages published recently
         "country": "united states",
     }
     if q["include_domains"]:
@@ -160,7 +194,8 @@ def save(results: list[dict], started: datetime) -> Path:
                 "found_by": [],
             })
             page["found_by"].append({"query": r["query"], "goal": r["goal"], "interest": r["interest"],
-                                     "neighborhood": r["neighborhood"], "sites_only": bool(r["include_domains"])})
+                                     "channel": r["channel"], "neighborhood": r["neighborhood"],
+                                     "sites_only": bool(r["include_domains"])})
             page["score"] = max(page["score"] or 0, item.get("score") or 0)
     page_list = sorted(pages.values(), key=lambda p: -(p["score"] or 0))
     (out / "pages.json").write_text(json.dumps(page_list, indent=2, ensure_ascii=False))
@@ -178,7 +213,7 @@ def save(results: list[dict], started: datetime) -> Path:
 async def main_async(args: argparse.Namespace) -> None:
     started = datetime.now(MIAMI_TZ)
     month = started.strftime("%B %Y")
-    queries = build_queries(args.goals, args.neighborhoods, args.interests, month)
+    queries = build_queries(args.goals, args.neighborhoods, args.interests, args.channels, month)
     if args.limit:
         queries = queries[: args.limit]
 
@@ -208,6 +243,7 @@ def main() -> None:
     parser.add_argument("--goals", nargs="*", default=list(GOAL_QUERIES), choices=list(GOAL_QUERIES))
     parser.add_argument("--neighborhoods", nargs="*", default=NEIGHBORHOODS)
     parser.add_argument("--interests", nargs="*", default=list(INTERESTS), choices=list(INTERESTS))
+    parser.add_argument("--channels", nargs="*", default=list(CHANNELS), choices=list(CHANNELS))
     parser.add_argument("--depth", choices=["basic", "advanced"], default="basic")
     parser.add_argument("--limit", type=int, help="Only run the first N searches (for testing).")
     parser.add_argument("--dry-run", action="store_true", help="Print the searches without running them.")
